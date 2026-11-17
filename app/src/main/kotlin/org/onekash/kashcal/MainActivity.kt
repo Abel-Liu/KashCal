@@ -391,6 +391,46 @@ class MainActivity : FragmentActivity() {
                     }
                 }
 
+                val openEventEditor = { event: Event, occurrenceTs: Long? ->
+                    editingEventId = event.id
+                    editingDeviceEventId = null
+                    eventOccurrenceTs = when {
+                        event.originalEventId != null -> event.originalInstanceTime ?: occurrenceTs ?: event.startTs
+                        event.rrule != null -> occurrenceTs ?: event.startTs
+                        else -> null
+                    }
+                    newEventStartTs = null
+                    duplicateFromEvent = null
+                    duplicateFromDeviceCalendarId = null
+                    showQuickViewSheet = false
+                    quickViewEvent = null
+                    quickViewOccurrenceTs = null
+                    showEventFormSheet = true
+                }
+                val openDeviceEventEditor = { event: DisplayEvent.Device ->
+                    val instance = event.instance
+                    editingDeviceEventId = instance.originalId ?: instance.eventId
+                    deviceEventOccurrenceTs = when {
+                        instance.originalId != null -> instance.originalInstanceTime ?: event.startTs
+                        instance.hasRrule -> event.startTs
+                        else -> null
+                    }
+                    deviceEventIsAllDay = instance.isAllDay
+                    editingEventId = null
+                    newEventStartTs = null
+                    duplicateFromEvent = null
+                    duplicateFromDeviceCalendarId = null
+                    showDeviceQuickViewSheet = false
+                    deviceQuickViewEvent = null
+                    showEventFormSheet = true
+                }
+                val canWriteDeviceCalendar = {
+                    androidx.core.content.ContextCompat.checkSelfPermission(
+                        this@MainActivity,
+                        Manifest.permission.WRITE_CALENDAR,
+                    ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                }
+
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
 
                 var icsImportFile by remember { mutableStateOf<IcsImportFile?>(null) }
@@ -592,15 +632,21 @@ class MainActivity : FragmentActivity() {
                     onClearNavigateToMonth = { homeViewModel.clearNavigateToMonth() },
                     // Event callbacks
                     onEventClick = { event, occurrenceTs ->
-                        Log.d(TAG, "Event clicked: ${event.title}, occurrenceTs=$occurrenceTs")
-                        quickViewEvent = event
-                        quickViewOccurrenceTs = occurrenceTs
-                        showQuickViewSheet = true
+                        if (uiState.calendars.find { it.id == event.calendarId }?.isReadOnly == true) {
+                            quickViewEvent = event
+                            quickViewOccurrenceTs = occurrenceTs
+                            showQuickViewSheet = true
+                        } else {
+                            openEventEditor(event, occurrenceTs)
+                        }
                     },
-                    onDeviceEventClick = { deviceEvent ->
-                        Log.d(TAG, "Device event clicked: ${deviceEvent.title}")
-                        deviceQuickViewEvent = deviceEvent
-                        showDeviceQuickViewSheet = true
+                    onDeviceEventClick = { event ->
+                        if (!event.isReadOnly && canWriteDeviceCalendar()) {
+                            openDeviceEventEditor(event)
+                        } else {
+                            deviceQuickViewEvent = event
+                            showDeviceQuickViewSheet = true
+                        }
                     },
                     onCreateEvent = {
                         Log.d(TAG, "Create event clicked")
@@ -842,36 +888,7 @@ class MainActivity : FragmentActivity() {
                             quickViewEvent = null
                             quickViewOccurrenceTs = null
                         },
-                        onEdit = {
-                            // One Edit path: the form opens on the tapped
-                            // occurrence of a series or exception, and on the
-                            // event itself with no occurrenceTs otherwise. The
-                            // scope (THIS_EVENT, THIS_AND_FUTURE, ALL_EVENTS)
-                            // is chosen at save time.
-                            val isRecurring = event.rrule != null
-                            val isException = event.originalEventId != null
-                            showQuickViewSheet = false
-                            editingEventId = event.id
-                            eventOccurrenceTs = when {
-                                // One-off: no occurrence ts. A non-null value
-                                // routes saveEvent through editSingleOccurrence,
-                                // which throws on a non-recurring master.
-                                !isRecurring && !isException -> null
-                                // Exception: the original instance time
-                                // anchors the exception lookup.
-                                isException -> event.originalInstanceTime
-                                    ?: quickViewOccurrenceTs
-                                    ?: event.startTs
-                                // Recurring master: the user's tapped
-                                // occurrence drives the form date and
-                                // the scope-sheet's occurrenceTs.
-                                else -> quickViewOccurrenceTs ?: event.startTs
-                            }
-                            newEventStartTs = null
-                            quickViewEvent = null
-                            quickViewOccurrenceTs = null
-                            showEventFormSheet = true
-                        },
+                        onEdit = { openEventEditor(event, quickViewOccurrenceTs) },
                         onEditOccurrence = { /* unused after save-time scope */ },
                         onDeleteSingle = {
                             // - One-off: delete the row.
@@ -1172,11 +1189,6 @@ class MainActivity : FragmentActivity() {
 
                 // Device Event Quick View Sheet
                 if (showDeviceQuickViewSheet && deviceQuickViewEvent != null) {
-                    val hasWriteCalendarPermission = androidx.core.content.ContextCompat.checkSelfPermission(
-                        this@MainActivity,
-                        android.Manifest.permission.WRITE_CALENDAR
-                    ) == android.content.pm.PackageManager.PERMISSION_GRANTED
-
                     // Render the re-read event when it still matches the active occurrence; fall
                     // back to the tapped snapshot until the re-read lands or when it missed.
                     val deviceSnapshot = deviceQuickViewEvent!!
@@ -1204,7 +1216,7 @@ class MainActivity : FragmentActivity() {
                     DeviceEventQuickViewSheet(
                         displayEvent = deviceDisplayEvent,
                         showEventEmojis = uiState.showEventEmojis,
-                        hasWritePermission = hasWriteCalendarPermission,
+                        hasWritePermission = canWriteDeviceCalendar(),
                         isWritableCalendar = !deviceDisplayEvent.isReadOnly,
                         attendees = deviceQuickViewAttendees?.models ?: emptyList(),
                         isCurrentUserOnList = deviceQuickViewAttendees?.isCurrentUserOnList ?: false,
@@ -1227,30 +1239,7 @@ class MainActivity : FragmentActivity() {
                             showDeviceQuickViewSheet = false
                             deviceQuickViewEvent = null
                         },
-                        onEdit = {
-                            // One Edit path, as in the Room quick view: the
-                            // form opens on the tapped occurrence of a series
-                            // or exception, else with no occurrenceTs. The
-                            // scope is chosen at save time.
-                            val event = deviceDisplayEvent
-                            val isException = event.instance.originalId != null
-                            val isRecurringMaster = event.instance.hasRrule && !isException
-                            val masterEventId = event.instance.originalId ?: event.instance.eventId
-                            editingDeviceEventId = masterEventId
-                            deviceEventOccurrenceTs = when {
-                                // One-off: no occurrence ts.
-                                !isRecurringMaster && !isException -> null
-                                isException -> event.instance.originalInstanceTime ?: event.startTs
-                                else -> event.startTs
-                            }
-                            deviceEventIsAllDay = event.instance.isAllDay
-                            showDeviceQuickViewSheet = false
-                            deviceQuickViewEvent = null
-                            editingEventId = null
-                            duplicateFromEvent = null
-                            duplicateFromDeviceCalendarId = null
-                            showEventFormSheet = true
-                        },
+                        onEdit = { openDeviceEventEditor(deviceDisplayEvent) },
                         onEditOccurrence = { /* unused after save-time scope */ },
                         onDelete = {
                             // Mirrors the Room quick view's onDeleteSingle:
