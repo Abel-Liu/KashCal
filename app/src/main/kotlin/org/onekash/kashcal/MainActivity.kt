@@ -760,7 +760,7 @@ class MainActivity : FragmentActivity() {
                     // View picker callback
                     onViewSelect = { mode -> homeViewModel.setViewMode(mode) },
                     // Year overlay callbacks
-                    onMonthHeaderClick = { homeViewModel.toggleYearOverlay() },
+                    onMonthHeaderClick = { homeViewModel.setViewMode(org.onekash.kashcal.ui.viewmodels.ViewMode.YEAR) },
                     onAgendaWeekBarToggle = {
                         homeViewModel.setAgendaWeekBarExpanded(!homeViewModel.uiState.value.agendaWeekBarExpanded)
                     },

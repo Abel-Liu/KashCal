@@ -80,13 +80,15 @@ fun YearViewContent(
     onMonthClick: (year: Int, month: Int) -> Unit,
     onYearChanged: (year: Int) -> Unit,
     onBackToMonth: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    initialYear: Int? = null,
 ) {
     val today = remember { Calendar.getInstance() }
     val currentYear = remember { today.get(Calendar.YEAR) }
 
     val pagerState = rememberPagerState(
-        initialPage = YearPagerUtils.CENTER_PAGE,
+        initialPage = YearPagerUtils.yearToPage(initialYear ?: currentYear, currentYear)
+            .coerceIn(0, YearPagerUtils.TOTAL_PAGES - 1),
         pageCount = { YearPagerUtils.TOTAL_PAGES }
     )
     val scope = rememberCoroutineScope()

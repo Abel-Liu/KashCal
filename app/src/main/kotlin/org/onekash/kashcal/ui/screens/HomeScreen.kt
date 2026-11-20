@@ -691,6 +691,7 @@ fun HomeScreen(
                         }
                         uiState.viewMode == ViewMode.YEAR -> {
                             YearViewContent(
+                                initialYear = uiState.viewingYear,
                                 eventDots = uiState.eventDots,
                                 firstDayOfWeek = uiState.firstDayOfWeek,
                                 pendingNavigateToToday = uiState.pendingNavigateToToday,
