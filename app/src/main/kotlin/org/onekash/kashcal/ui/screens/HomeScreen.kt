@@ -37,6 +37,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
@@ -984,6 +985,14 @@ fun HomeScreen(
                                 }
                             }
 
+                            val monthPageHeight = with(LocalDensity.current) {
+                                val lunarHeight = if (LocalShowChineseLunarDate.current) {
+                                    lunarDateStyle.lineHeight.toDp() + 4.dp
+                                } else 0.dp
+                                val cellHeight = (if (isCompactHeight) 32.dp else 44.dp) + lunarHeight
+                                MaterialTheme.typography.labelSmall.lineHeight.toDp() + cellHeight * 6
+                            }
+
                             val transitionAlpha = if (hideForTransition) 0f else 1f
 
                             // Day pager state sits above the landscape/portrait branch so it
@@ -1005,10 +1014,10 @@ fun HomeScreen(
                                         .fillMaxSize()
                                         .alpha(transitionAlpha)
                                 ) {
-                                    HorizontalPager(
+                                    VerticalPager(
                                         state = pagerState,
-                                        modifier = Modifier.weight(0.45f),
-                                        verticalAlignment = Alignment.Top,
+                                        modifier = Modifier.weight(0.45f).fillMaxHeight(),
+                                        horizontalAlignment = Alignment.Start,
                                         userScrollEnabled = true
                                     ) { page ->
                                         val (pageYear, pageMonth) = MonthPagerUtils.pageToYearMonth(page, todayYear, todayMonth)
@@ -1055,10 +1064,10 @@ fun HomeScreen(
                                         .fillMaxSize()
                                         .alpha(transitionAlpha)
                                 ) {
-                                    HorizontalPager(
+                                    VerticalPager(
                                         state = pagerState,
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalAlignment = Alignment.Top,
+                                        modifier = Modifier.fillMaxWidth().height(monthPageHeight),
+                                        horizontalAlignment = Alignment.Start,
                                         userScrollEnabled = true
                                     ) { page ->
                                         val (pageYear, pageMonth) = MonthPagerUtils.pageToYearMonth(page, todayYear, todayMonth)
