@@ -37,6 +37,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.PageSize
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -986,12 +987,23 @@ fun HomeScreen(
                                 }
                             }
 
-                            val monthPageHeight = with(LocalDensity.current) {
+                            val monthRowCount = remember(
+                                pagerState.settledPage, todayYear, todayMonth, uiState.firstDayOfWeek
+                            ) {
+                                val (year, month) = MonthPagerUtils.pageToYearMonth(
+                                    pagerState.settledPage, todayYear, todayMonth
+                                )
+                                MonthGrid.compute(year, month, uiState.firstDayOfWeek).weeks.count { row ->
+                                    row.any { it.position == MonthGrid.DayPosition.MonthDate }
+                                }
+                            }
+                            val (monthPageHeight, monthSwipePageHeight) = with(LocalDensity.current) {
                                 val lunarHeight = if (LocalShowChineseLunarDate.current) {
                                     lunarDateStyle.lineHeight.toDp() + 4.dp
                                 } else 0.dp
                                 val cellHeight = (if (isCompactHeight) 32.dp else 44.dp) + lunarHeight
-                                MaterialTheme.typography.labelSmall.lineHeight.toDp() + cellHeight * 6
+                                val headerHeight = MaterialTheme.typography.labelSmall.lineHeight.toDp()
+                                (headerHeight + cellHeight * monthRowCount) to (headerHeight + cellHeight * 6)
                             }
 
                             val transitionAlpha = if (hideForTransition) 0f else 1f
@@ -1067,7 +1079,10 @@ fun HomeScreen(
                                 ) {
                                     VerticalPager(
                                         state = pagerState,
-                                        modifier = Modifier.fillMaxWidth().height(monthPageHeight),
+                                        modifier = Modifier.fillMaxWidth().animateContentSize().height(monthPageHeight),
+                                        // Keep swipe distances stable while the viewport shrinks to the
+                                        // settled month's rows; six-row pages retain all their content.
+                                        pageSize = PageSize.Fixed(monthSwipePageHeight),
                                         horizontalAlignment = Alignment.Start,
                                         userScrollEnabled = true
                                     ) { page ->
