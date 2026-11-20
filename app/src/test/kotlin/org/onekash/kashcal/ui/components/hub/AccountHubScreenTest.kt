@@ -130,20 +130,9 @@ class AccountHubScreenTest {
     }
 
     @Test
-    fun `hero edit then save persists normalized initials`() {
-        val cb = Callbacks()
-        render(userInitials = "KC", callbacks = cb)
-
-        // Tap the avatar to enter edit mode.
-        composeTestRule.onNodeWithContentDescription("Edit your initials").performClick()
-        composeTestRule.waitForIdle()
-
-        // Replace the draft and save; the input is normalized to two uppercase letters.
-        composeTestRule.onNodeWithText("KC").performTextClearance()
-        composeTestRule.onNodeWithText("Initials").performTextInput("ann")
-        composeTestRule.onNodeWithText("Save").performClick()
-
-        assertEquals("AN", cb.initials)
+    fun avatarEditorIsAbsentFromTheMenu() {
+        render(userInitials = "KC")
+        composeTestRule.onNodeWithContentDescription("Edit your initials").assertDoesNotExist()
     }
 
     @Test

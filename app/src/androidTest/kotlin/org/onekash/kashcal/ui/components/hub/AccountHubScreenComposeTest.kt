@@ -63,15 +63,9 @@ class AccountHubScreenComposeTest {
     }
 
     @Test
-    fun editingInitialsInlineSavesNormalizedValue() {
-        var saved: String? = null
-        setHub(userInitials = "", onInitialsChange = { saved = it })
-
-        // Tap the hero avatar to enter edit mode, type, and save.
-        composeTestRule.onNodeWithContentDescription("Edit your initials").performClick()
-        composeTestRule.onNodeWithText("Initials").performTextInput("john")
-        composeTestRule.onNodeWithText("Save").performClick()
-
-        assert(saved == "JO") { "Expected normalized 'JO' but was $saved" }
+    fun avatarEditorIsAbsentFromTheMenu() {
+        setHub(userInitials = "KC")
+        composeTestRule.onNodeWithContentDescription("Edit your initials").assertDoesNotExist()
     }
+
 }

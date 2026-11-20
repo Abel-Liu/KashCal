@@ -157,14 +157,7 @@ fun AccountHubScreen(
                 .padding(padding)
                 .verticalScroll(rememberScrollState()),
         ) {
-            HubHero(
-                initials = userInitials,
-                onInitialsChange = onInitialsChange,
-            )
-
-            // Accounts & settings is a centered pill under the avatar so it reads as an action
-            // on "you", not a stray row above the sections. Outlined: a solid primary button
-            // dominated the hub. Its accent label matches the section headers below.
+            // Account settings starts the menu.
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
