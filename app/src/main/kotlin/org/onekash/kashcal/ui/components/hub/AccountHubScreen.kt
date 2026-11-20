@@ -24,7 +24,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AppShortcut
 import androidx.compose.material.icons.filled.BrightnessMedium
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MailOutline
 import androidx.compose.material.icons.filled.ManageAccounts
@@ -200,12 +199,6 @@ fun AccountHubScreen(
                 icon = Icons.Default.MailOutline,
                 onClick = onInvitesClick,
                 badge = { formatBadgeCount(pendingInvitesCount)?.let { Badge { Text(it) } } },
-            )
-            // No count badge: rows stay for days, so a count would sit unchanged.
-            HubDrawerItem(
-                label = stringResource(R.string.recent_changes_title),
-                icon = Icons.Default.History,
-                onClick = onRecentChangesClick,
             )
             HubDrawerItem(
                 label = stringResource(R.string.print_your_week),

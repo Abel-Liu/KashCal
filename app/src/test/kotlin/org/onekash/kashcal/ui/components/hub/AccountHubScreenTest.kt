@@ -105,8 +105,8 @@ class AccountHubScreenTest {
         composeTestRule.onNodeWithText("Accounts & Settings").performClick()
         assertEquals(1, cb.settings)
 
-        composeTestRule.onNodeWithText("Recent changes").performClick()
-        assertEquals(1, cb.recentChanges)
+        composeTestRule.onNodeWithText("Recent changes").assertDoesNotExist()
+        assertEquals(0, cb.recentChanges)
 
         // No row's tap fired a sibling's callback.
         assertEquals(1, cb.invites)
@@ -115,15 +115,9 @@ class AccountHubScreenTest {
     }
 
     @Test
-    fun `recent changes sits directly below invites with no count badge`() {
+    fun `recent changes has no menu entry`() {
         render(pendingInvitesCount = 3)
-
-        val invites = composeTestRule.onNodeWithText("Invites").getUnclippedBoundsInRoot()
-        val recent = composeTestRule.onNodeWithText("Recent changes").getUnclippedBoundsInRoot()
-        val printWeek = composeTestRule.onNodeWithText("Print your week").getUnclippedBoundsInRoot()
-        assertTrue("below Invites", recent.top > invites.top)
-        assertTrue("above Print your week", recent.top < printWeek.top)
-        // Invites shows its count; Recent changes adds no second badge.
+        composeTestRule.onNodeWithText("Recent changes").assertDoesNotExist()
         composeTestRule.onAllNodesWithText("3").assertCountEquals(1)
     }
 
