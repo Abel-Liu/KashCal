@@ -106,7 +106,7 @@ fun CalendarDrawer(
 
             // ===== View Mode Items (compact) =====
             items(
-                items = viewOptions,
+                items = viewOptions.filter { it.mode != ViewMode.PLANNER },
                 key = { "view_${it.mode.key}" }
             ) { option ->
                 val isSelected = currentViewMode == option.mode
