@@ -56,6 +56,8 @@ class ContactEventRenameReminderTest {
     private val today = LocalDate.now(ZoneOffset.UTC)
     private val todayUtc = today.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
     private var contactName = "Ann"
+    private var contactDate: String? = null
+    private var contactType = 0
     private var calendarId = 0L
 
     @Before
@@ -80,7 +82,7 @@ class ContactEventRenameReminderTest {
                     ContactsContract.CommonDataKinds.Event.START_DATE,
                     ContactsContract.CommonDataKinds.Event.TYPE
                 )
-            ).apply { addRow(arrayOf("ann-key", contactName, "1990-%02d-%02d".format(today.monthValue, today.dayOfMonth), 0)) }
+            ).apply { addRow(arrayOf("ann-key", contactName, contactDate ?: "1990-%02d-%02d".format(today.monthValue, today.dayOfMonth), contactType)) }
         }
     }
 
@@ -198,4 +200,18 @@ class ContactEventRenameReminderTest {
     @Test
     fun `Snooze on a showing anniversary notification works after a contact rename`() =
         snoozeSurvivesRename(ContactEventType.ANNIVERSARY)
+    @Test
+    fun `a lunar birthday added today gets its 9 AM reminder`() {
+        contactDate = today.format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
+        contactType = ContactLunarBirthday.REALME_LUNAR_TYPE
+        todaysReminderIsArmedWhenAdded(ContactEventType.BIRTHDAY)
+    }
+
+    @Test
+    fun `today's lunar birthday reminder survives a contact rename`() {
+        contactDate = today.format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
+        contactType = ContactLunarBirthday.REALME_LUNAR_TYPE
+        todaysReminderSurvivesRename(ContactEventType.BIRTHDAY)
+    }
+
 }

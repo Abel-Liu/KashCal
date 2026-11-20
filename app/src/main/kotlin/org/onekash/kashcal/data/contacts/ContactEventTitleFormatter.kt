@@ -14,7 +14,7 @@ object ContactEventTitleFormatter {
     fun format(event: Event, occurrenceTs: Long?): String {
         val eventType = ContactEventType.fromCaldavUrl(event.caldavUrl) ?: return event.title
         if (occurrenceTs == null) return event.title
-        val year = ContactEventUtils.decodeEventYear(event.description)
+        val year = yearForTitle(event, occurrenceTs)
         return eventType.formatTitle(event.title, year, occurrenceTs)
     }
 
@@ -22,7 +22,18 @@ object ContactEventTitleFormatter {
     fun format(event: Event, occurrenceTs: Long?, resources: Resources): String {
         val eventType = ContactEventType.fromCaldavUrl(event.caldavUrl) ?: return event.title
         if (occurrenceTs == null) return event.title
-        val year = ContactEventUtils.decodeEventYear(event.description)
+        val year = yearForTitle(event, occurrenceTs)
         return eventType.formatTitleI18n(event.title, year, occurrenceTs, resources)
+    }
+
+    private fun yearForTitle(event: Event, occurrenceTs: Long): Int? {
+        if (event.caldavUrl?.endsWith(":lunar") == true) {
+            return ContactLunarBirthday.birthYearForTitle(
+                event.description,
+                occurrenceTs,
+                ContactEventUtils.calculateYearsSince(0, occurrenceTs)
+            )
+        }
+        return ContactEventUtils.decodeEventYear(event.description)
     }
 }

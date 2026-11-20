@@ -30,6 +30,41 @@ private val lunarMonthStarts by lazy {
     }
 }
 
+private val lunarYearStarts by lazy {
+    lunarMonthStarts.indices.filter { lunarMonthStarts[it].month == 1 }.associateBy {
+        LocalDate.ofEpochDay(lunarMonthStarts[it].epochDay).year
+    }
+}
+
+/** A numeric lunar date; a negative month denotes its leap month. */
+internal data class ChineseLunarDate(val year: Int, val month: Int, val day: Int)
+
+internal fun chineseLunarDate(date: LocalDate): ChineseLunarDate? {
+    if (date.year !in 1901..2100) return null
+    val index = lunarMonthIndex(date.toEpochDay())
+    val start = lunarMonthStarts[index]
+    // Before Lunar New Year, the civil date belongs to the previous lunar year.
+    val newYear = (index downTo 0).firstOrNull { lunarMonthStarts[it].month == 1 }
+    val year = newYear?.let { LocalDate.ofEpochDay(lunarMonthStarts[it].epochDay).year }
+        ?: 1900
+    return ChineseLunarDate(year, start.month, (date.toEpochDay() - start.epochDay).toInt() + 1)
+}
+
+/** Birthday policy: absent leap month -> regular month; absent day 30 -> month end. */
+internal fun chineseLunarBirthdayDate(year: Int, month: Int, day: Int): LocalDate? {
+    if (year !in 1901..2100 || abs(month) !in 1..12 || day !in 1..30) return null
+    val start = lunarYearStarts[year] ?: return null
+    val end = lunarYearStarts[year + 1] ?: lunarMonthStarts.size
+    val index = (start until end).firstOrNull { lunarMonthStarts[it].month == month }
+        ?: (start until end).firstOrNull { lunarMonthStarts[it].month == abs(month) }
+        ?: return null
+    val monthStart = lunarMonthStarts[index].epochDay
+    val nextStart = lunarMonthStarts.getOrNull(index + 1)?.epochDay
+    // The final table month is incomplete: never infer dates beyond the published range.
+    val offset = if (nextStart != null) minOf(day.toLong(), nextStart - monthStart) - 1 else day - 1L
+    return LocalDate.ofEpochDay(monthStart + offset).takeIf { it.year in 1901..2100 }
+}
+
 internal data class ChineseLunarDisplayLabel(val text: String, val isObservance: Boolean = false)
 
 internal fun chineseLunarLabel(date: LocalDate, showFestivals: Boolean = false): String? =

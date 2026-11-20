@@ -313,6 +313,56 @@ class ContactBirthdayRepositoryTest {
         coVerify { eventsDao.deleteById(100L) }
     }
 
+    @Test
+    fun `syncEvents imports realme lunar birthday and unchanged resync is idempotent`() = runTest {
+        coEvery { accountRepository.getAccountByProviderAndEmail(any(), any()) } returns testAccount
+        coEvery { calendarsDao.getByAccountIdOnce(10L) } returns listOf(testCalendar)
+        coEvery { dataStore.getBirthdayReminder() } returns 0
+        var sourceType = 1000
+        var sourceDate = "20000912"
+        val inserted = slot<Event>()
+        coEvery { eventsDao.insert(capture(inserted)) } returns 100L
+        every { contentResolver.query(any(), any(), any(), any(), any()) } answers {
+            val args = arg<Array<String>>(3)
+            assertTrue(args.contains("3"))
+            assertTrue(args.contains("1000"))
+            mockk<Cursor>(relaxed = true).also { c ->
+                every { c.getColumnIndex(ContactsContract.Data.LOOKUP_KEY) } returns 0
+                every { c.getColumnIndex(ContactsContract.Data.DISPLAY_NAME) } returns 1
+                every { c.getColumnIndex(ContactsContract.CommonDataKinds.Event.START_DATE) } returns 2
+                every { c.getColumnIndex(ContactsContract.CommonDataKinds.Event.TYPE) } returns 3
+                every { c.moveToNext() } returnsMany listOf(true, false)
+                every { c.getString(0) } returns "lunar-key"
+                every { c.getString(1) } returns "测试"
+                every { c.getString(2) } returns sourceDate
+                every { c.getInt(3) } returns sourceType
+            }
+        }
+        assertEquals(ContactEventSyncResult.Success(1, 0, 0), repository.syncEvents())
+        val event = inserted.captured.copy(id = 100L)
+        assertEquals("contact_birthday:lunar-key:8-15:lunar", event.caldavUrl)
+        assertEquals("FREQ=YEARLY;COUNT=1", event.rrule)
+        assertTrue(requireNotNull(event.rdate).split(',').contains("20251006"))
+        assertEquals(listOf("PT0M"), event.reminders)
+        assertEquals("birthYear:2000\nlunarBirthday:8-15", event.description)
+        assertTrue(event.isAllDay)
+        coVerify { occurrenceGenerator.generateOccurrences(match { it.id == 100L }, any(), any()) }
+        coEvery { eventsDao.getAllMasterEventsForCalendar(20L) } returns listOf(event)
+        assertEquals(ContactEventSyncResult.Success(0, 0, 0), repository.syncEvents())
+        coVerify(exactly = 0) { eventsDao.update(any()) }
+
+        // Switching the source to Gregorian replaces the lunar identity and cancels its alarms.
+        sourceType = ContactsContract.CommonDataKinds.Event.TYPE_BIRTHDAY
+        sourceDate = "2000-09-12"
+        coEvery { eventsDao.insert(capture(inserted)) } returns 101L
+        assertEquals(ContactEventSyncResult.Success(1, 0, 1), repository.syncEvents())
+        assertEquals("contact_birthday:lunar-key:9-12", inserted.captured.caldavUrl)
+        assertEquals(ContactEventUtils.YEARLY_RRULE, inserted.captured.rrule)
+        assertNull(inserted.captured.rdate)
+        coVerify { reminderScheduler.cancelRemindersForEvent(100L) }
+        coVerify { eventsDao.deleteById(100L) }
+    }
+
     // ==================== getCaldavUrl ====================
 
     @Test

@@ -23,10 +23,11 @@ import org.onekash.kashcal.util.DateTimeUtils
 import java.util.UUID
 
 /** A contact's birthday or anniversary as read from the Contacts Provider. */
-data class ContactEventEntry(
+internal data class ContactEventEntry(
     val lookupKey: String,
     val displayName: String,
-    val date: ContactEventDate
+    val date: ContactEventDate,
+    val lunarBirthday: ContactLunarBirthday? = null
 )
 
 /**
@@ -162,34 +163,29 @@ abstract class BaseContactEventRepository(
             var updated = 0
             var deleted = 0
 
-            val expectedReminders = if (reminderMinutes != KashCalDataStore.REMINDER_OFF) {
-                listOf(ContactEventUtils.minutesToIsoDuration(reminderMinutes))
-            } else {
-                null
-            }
             val now = System.currentTimeMillis()
             val oneYearAgo = now - (365L * 24 * 60 * 60 * 1000)
             val twoYearsAhead = now + (2L * 365 * 24 * 60 * 60 * 1000)
 
             val processedCaldavUrls = mutableSetOf<String>()
             for (contact in contactEvents) {
-                val caldavUrl = eventType.getCaldavUrl(contact.lookupKey, contact.date.month, contact.date.day)
+                val caldavUrl = contactCaldavUrl(contact)
                 processedCaldavUrls.add(caldavUrl)
 
                 val existingEvent = existingByCaldavUrl[caldavUrl]
                 if (existingEvent != null) {
-                    // A DTSTART that differs from [ContactEventUtils.getStartTimestamp] is
-                    // rewritten, which repairs events stored with a later start year.
-                    val expectedStartTs = ContactEventUtils.getStartTimestamp(contact.date.month, contact.date.day, contact.date.year)
-                    val startTsNeedsMigration = existingEvent.startTs != expectedStartTs
-
+                    val expected = createEvent(contact, calendarId, existingEvent.id, reminderMinutes)
                     val needsUpdate = existingEvent.title != contact.displayName ||
                             ContactEventUtils.decodeEventYear(existingEvent.description) != contact.date.year ||
-                            existingEvent.reminders != expectedReminders ||
-                            startTsNeedsMigration
+                            existingEvent.reminders != expected.reminders ||
+                            existingEvent.startTs != expected.startTs ||
+                            (contact.lunarBirthday != null && (
+                                existingEvent.description != expected.description ||
+                                    existingEvent.rrule != expected.rrule || existingEvent.rdate != expected.rdate
+                                ))
 
                     if (needsUpdate) {
-                        val updatedEvent = createEvent(contact, calendarId, existingEvent.id, reminderMinutes)
+                        val updatedEvent = expected.copy(uid = existingEvent.uid)
                         eventsDao.update(updatedEvent)
                         occurrenceGenerator.regenerateOccurrences(updatedEvent)
                         scheduleRemindersForEvent(updatedEvent, calendar.color, isModified = true)
@@ -247,8 +243,15 @@ abstract class BaseContactEventRepository(
             ContactsContract.CommonDataKinds.Event.TYPE
         )
 
-        val selection = "${ContactsContract.Data.MIMETYPE} = ? AND ${ContactsContract.CommonDataKinds.Event.TYPE} = ?"
-        val selectionArgs = arrayOf(
+        val includeLunar = eventType == ContactEventType.BIRTHDAY
+        val typeColumn = ContactsContract.CommonDataKinds.Event.TYPE
+        val selection = "${ContactsContract.Data.MIMETYPE} = ? AND " +
+            if (includeLunar) "$typeColumn IN (?, ?)" else "$typeColumn = ?"
+        val selectionArgs = if (includeLunar) arrayOf(
+            ContactsContract.CommonDataKinds.Event.CONTENT_ITEM_TYPE,
+            eventType.contactEventTypeId.toString(),
+            ContactLunarBirthday.REALME_LUNAR_TYPE.toString()
+        ) else arrayOf(
             ContactsContract.CommonDataKinds.Event.CONTENT_ITEM_TYPE,
             eventType.contactEventTypeId.toString()
         )
@@ -267,6 +270,7 @@ abstract class BaseContactEventRepository(
                 val lookupKeyIndex = it.getColumnIndex(ContactsContract.Data.LOOKUP_KEY)
                 val displayNameIndex = it.getColumnIndex(ContactsContract.Data.DISPLAY_NAME)
                 val dateIndex = it.getColumnIndex(ContactsContract.CommonDataKinds.Event.START_DATE)
+                val typeIndex = it.getColumnIndex(ContactsContract.CommonDataKinds.Event.TYPE)
 
                 while (it.moveToNext()) {
                     val lookupKey = it.getString(lookupKeyIndex)
@@ -274,9 +278,14 @@ abstract class BaseContactEventRepository(
                     val dateString = it.getString(dateIndex)
 
                     if (lookupKey != null && displayName != null) {
-                        val dateInfo = ContactEventUtils.parseContactDate(dateString)
+                        val isLunar = includeLunar && typeIndex >= 0 &&
+                            it.getInt(typeIndex) == ContactLunarBirthday.REALME_LUNAR_TYPE
+                        val lunar = if (isLunar) ContactLunarBirthday.parse(dateString) else null
+                        val dateInfo = if (isLunar) {
+                            lunar?.let { birthday -> ContactEventDate(birthday.month, birthday.day, birthday.year) }
+                        } else ContactEventUtils.parseContactDate(dateString)
                         if (dateInfo != null) {
-                            entries.add(ContactEventEntry(lookupKey, displayName, dateInfo))
+                            entries.add(ContactEventEntry(lookupKey, displayName, dateInfo, lunar))
                         }
                     }
                 }
@@ -287,6 +296,10 @@ abstract class BaseContactEventRepository(
 
         return entries
     }
+
+    private fun contactCaldavUrl(contact: ContactEventEntry): String =
+        eventType.getCaldavUrl(contact.lookupKey, contact.date.month, contact.date.day) +
+            if (contact.lunarBirthday != null) ":lunar" else ""
 
     /**
      * Builds the yearly all-day event for [contact]; the year, if known, is encoded in the
@@ -302,7 +315,8 @@ abstract class BaseContactEventRepository(
         reminderMinutes: Int = KashCalDataStore.REMINDER_OFF
     ): Event {
         val date = contact.date
-        val startTs = ContactEventUtils.getStartTimestamp(date.month, date.day, date.year)
+        val startTs = contact.lunarBirthday?.startTs
+            ?: ContactEventUtils.getStartTimestamp(date.month, date.day, date.year)
         val endTs = DateTimeUtils.utcMidnightToEndOfDay(startTs)
 
         val reminders = if (reminderMinutes != KashCalDataStore.REMINDER_OFF) {
@@ -316,13 +330,14 @@ abstract class BaseContactEventRepository(
             uid = if (existingId == 0L) "${UUID.randomUUID()}${eventType.uidSuffix}" else "",
             calendarId = calendarId,
             title = contact.displayName,
-            description = ContactEventUtils.encodeEventYear(date.year),
+            description = contact.lunarBirthday?.description ?: ContactEventUtils.encodeEventYear(date.year),
             startTs = startTs,
             endTs = endTs,
             timezone = "UTC",
             isAllDay = true,
-            rrule = ContactEventUtils.YEARLY_RRULE,
-            caldavUrl = eventType.getCaldavUrl(contact.lookupKey, date.month, date.day),
+            rrule = contact.lunarBirthday?.rrule ?: ContactEventUtils.YEARLY_RRULE,
+            rdate = contact.lunarBirthday?.rdate,
+            caldavUrl = contactCaldavUrl(contact),
             syncStatus = SyncStatus.SYNCED, // Read-only, no push needed
             dtstamp = System.currentTimeMillis(),
             reminders = reminders

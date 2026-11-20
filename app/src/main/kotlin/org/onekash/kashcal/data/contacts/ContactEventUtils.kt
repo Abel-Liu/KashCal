@@ -8,7 +8,7 @@ import java.util.TimeZone
 /**
  * A birthday or anniversary date parsed from a contact.
  *
- * @param month 1-12
+ * @param month 1-12 for Gregorian dates; lunar entries use a negative value for a leap month
  * @param day 1-31
  * @param year the event year, or null when the contact has none or it is outside the range
  *   [ContactEventUtils.parseContactDate] keeps

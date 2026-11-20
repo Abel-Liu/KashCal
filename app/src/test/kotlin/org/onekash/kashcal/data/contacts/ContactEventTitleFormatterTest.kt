@@ -94,4 +94,24 @@ class ContactEventTitleFormatterTest {
         val result = ContactEventTitleFormatter.format(event, null)
         assertEquals("Alice", result)
     }
+    @Test
+    fun `lunar December birthday in January uses lunar age in all device zones`() {
+        val event = createEvent(
+            title = "Alice",
+            caldavUrl = "contact_birthday:abc:12-15:lunar",
+            description = "birthYear:2000\nlunarBirthday:12-15"
+        )
+        val ts = java.time.LocalDate.of(2027, 1, 22).atStartOfDay(java.time.ZoneOffset.UTC)
+            .toInstant().toEpochMilli()
+        val savedZone = java.util.TimeZone.getDefault()
+        try {
+            for (zone in listOf("Asia/Shanghai", "America/Los_Angeles", "Pacific/Kiritimati")) {
+                java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone(zone))
+                assertEquals("Alice's 26th Birthday", ContactEventTitleFormatter.format(event, ts))
+            }
+        } finally {
+            java.util.TimeZone.setDefault(savedZone)
+        }
+    }
+
 }
