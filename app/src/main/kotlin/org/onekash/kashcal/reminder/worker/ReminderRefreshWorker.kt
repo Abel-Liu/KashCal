@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit
  * - Were missed because the refill after a fired reminder did not run
  * - Belong to a repeating series whose stored occurrences had run out
  *
- * The periodic run ([schedule]) runs daily, needs no network and waits while the battery is low.
+ * The periodic run ([schedule]) runs hourly, needs no network and waits while the battery is low.
  */
 @HiltWorker
 class ReminderRefreshWorker @AssistedInject constructor(
@@ -51,7 +51,7 @@ class ReminderRefreshWorker @AssistedInject constructor(
         const val WORK_NAME = "reminder_refresh"
         const val TAG_REMINDER_REFRESH = "reminder_refresh"
 
-        const val REFRESH_INTERVAL_HOURS = 24L
+        const val REFRESH_INTERVAL_HOURS = 1L
 
         // Retries before a run gives up and leaves the next period to try again
         private const val MAX_RETRY_ATTEMPTS = 3
@@ -61,8 +61,8 @@ class ReminderRefreshWorker @AssistedInject constructor(
         private const val MIGRATION_VERSION_TZ_FIX = 1
 
         /**
-         * Enqueues the daily refresh. KEEP leaves an already enqueued spec, and its settings,
-         * in place.
+         * Enqueues the hourly refresh. UPDATE applies the interval and constraints to existing
+         * installs without resetting their periodic schedule.
          */
         fun schedule(context: Context) {
             val constraints = Constraints.Builder()
@@ -84,7 +84,7 @@ class ReminderRefreshWorker @AssistedInject constructor(
             WorkManager.getInstance(context)
                 .enqueueUniquePeriodicWork(
                     WORK_NAME,
-                    ExistingPeriodicWorkPolicy.KEEP,
+                    ExistingPeriodicWorkPolicy.UPDATE,
                     request
                 )
 
@@ -160,17 +160,10 @@ class ReminderRefreshWorker @AssistedInject constructor(
             if (runAttemptCount < MAX_RETRY_ATTEMPTS) {
                 Result.retry()
             } else {
-                // Never end in failure. Failure is terminal for a periodic work spec:
-                // WorkManager stops scheduling it and only re-arming with KEEP revives
-                // it, so one stretch of bad runs would stop the reminder scan until the
-                // next app start. The next period is the retry.
+                // Leave the next periodic run to retry after repeated transient failures.
                 //
                 // This applies to the one-shots from `runNow` too, because no caller
-                // reads this worker's result. Telling the periodic run
-                // apart by tag, as the sync workers do, would be worse: `schedule` arms
-                // with KEEP, so a tag added now never reaches a spec that is already
-                // enqueued, and the installs still carrying an untagged one are the ones
-                // this protects.
+                // reads this worker's result.
                 Result.success()
             }
         }

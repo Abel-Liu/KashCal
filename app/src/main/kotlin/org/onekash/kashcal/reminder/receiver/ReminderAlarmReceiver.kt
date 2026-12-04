@@ -172,7 +172,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
      * Only reminders due within the window hold an alarm, so each fire arms the next ones.
      * It runs inside this broadcast, not as a background job, which the system can defer or a
      * later request can replace. It runs last, after the notification is posted and the row
-     * marked fired, so a slow or failed refill costs only the refill; the daily refresh arms
+     * marked fired, so a slow or failed refill costs only the refill; the hourly refresh arms
      * anything it missed.
      */
     private suspend fun refillReminderWindow(reminderScheduler: ReminderScheduler) {
@@ -181,7 +181,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                 reminderScheduler.scheduleUpcomingReminders()
             }
             if (refilled == null) {
-                Log.w(TAG, "Refill after a fired reminder ran out of time; the daily refresh arms the rest")
+                Log.w(TAG, "Refill after a fired reminder ran out of time; the hourly refresh arms the rest")
             }
         } catch (e: CancellationException) {
             throw e

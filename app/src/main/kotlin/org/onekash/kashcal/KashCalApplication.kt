@@ -210,7 +210,7 @@ class KashCalApplication : Application(), Configuration.Provider {
             // feature off instead.
             calendarProviderManager.initialize()
 
-            // Daily refresh that arms reminders that entered the scheduling window.
+            // Hourly refresh that arms reminders that entered the scheduling window.
             ReminderRefreshWorker.schedule(this)
 
             // Register the KashCal account for CalendarProvider intent routing (#76). Off the
@@ -254,7 +254,7 @@ class KashCalApplication : Application(), Configuration.Provider {
                 utcSeriesZoneRepair.run()
             }
 
-            // Repeating series stay expanded ahead of today even when the daily reminder
+            // Repeating series stay expanded ahead of today even when the hourly reminder
             // refresh was held back (OccurrenceHorizonInitializer). No try/catch: the pass
             // catches and logs.
             applicationScope.launch {

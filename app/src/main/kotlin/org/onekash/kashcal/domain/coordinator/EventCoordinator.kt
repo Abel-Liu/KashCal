@@ -851,7 +851,7 @@ class EventCoordinator @Inject constructor(
      * Keeps every repeating series expanded ahead of [nowMs], forward only, for the readers that
      * work near today (reminders, Insights, share availability): a series whose rows end within
      * HORIZON_RENEW_MS is extended to [OccurrenceGenerator.EXPANSION_WINDOW_MS] ahead, so a
-     * series written in the last year needs no work. The daily reminder refresh and each
+     * series written in the last year needs no work. The hourly reminder refresh and each
      * process start call it.
      */
     suspend fun ensureOccurrenceHorizon(nowMs: Long) {

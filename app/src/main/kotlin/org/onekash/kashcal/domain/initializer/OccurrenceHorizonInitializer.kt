@@ -7,7 +7,7 @@ import javax.inject.Singleton
 
 /**
  * Extends every repeating series to the expansion window ahead of now once per process start
- * ([EventCoordinator.ensureOccurrenceHorizon]), so a phone whose daily reminder refresh was
+ * ([EventCoordinator.ensureOccurrenceHorizon]), so a phone whose hourly reminder refresh was
  * held back still has this week's occurrences for reminders, Insights and share availability.
  * The coordinator is built on first use, off the main thread.
  */

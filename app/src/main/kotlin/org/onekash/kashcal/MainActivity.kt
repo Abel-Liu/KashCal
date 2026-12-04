@@ -144,6 +144,9 @@ class MainActivity : FragmentActivity() {
     private var returningFromInternalActivity = false
 
     @Inject
+    lateinit var foregroundReminderRecovery: org.onekash.kashcal.reminder.recovery.ForegroundReminderRecovery
+
+    @Inject
     lateinit var eventCoordinator: EventCoordinator
 
     @Inject
@@ -2069,6 +2072,9 @@ class MainActivity : FragmentActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Repair upcoming alarms immediately, including the first launch and returns from
+        // permission/settings screens. Periodic WorkManager work may still be deferred.
+        lifecycleScope.launch(Dispatchers.IO) { foregroundReminderRecovery.recover() }
         lifecycleScope.launch(Dispatchers.IO) { TodayDateShortcut.refresh(applicationContext) }
         Log.d(TAG, "onResume, isFirstResume=$isFirstResume, returningFromInternal=$returningFromInternalActivity")
 

@@ -190,7 +190,7 @@ class ReminderScheduler @Inject constructor(
          * time. Android caps an app at 500 pending alarms and there is one alarm
          * per reminder per occurrence, so arming further ahead lets a busy
          * calendar reach the cap. The window is refilled after each reminder
-         * fires and by the daily refresh.
+         * fires and by the hourly refresh.
          */
         const val SCHEDULE_WINDOW_DAYS = 7
 
@@ -326,7 +326,7 @@ class ReminderScheduler @Inject constructor(
      * Muted calendars get nothing: the scan first sweeps any alarm still armed for one
      * ([sweepMutedCalendars]), and the occurrence query leaves them out.
      *
-     * Called by ReminderRefreshWorker (daily, and once after boot, app update or a time or
+     * Called by ReminderRefreshWorker (hourly, and once after boot, app update or a time or
      * time-zone change) and by ReminderAlarmReceiver after each reminder fires.
      *
      * @return the number of new reminders scheduled
