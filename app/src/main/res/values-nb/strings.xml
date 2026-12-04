@@ -111,6 +111,11 @@
     <string name="label_event_title">Hendelsestittel</string>
     <string name="label_location">Sted</string>
     <string name="label_location_hint">Adresse eller lenke</string>
+    <string name="location_shows_as_meeting">Vises som %1$s, med en Bli med-knapp</string>
+    <string name="action_join">Bli med</string>
+    <string name="cd_join_meeting">Bli med i %1$s</string>
+    <string name="cd_copy_link">Kopier lenke</string>
+    <string name="link_copied">Lenke kopiert</string>
     <string name="label_notes">Notater</string>
     <string name="label_categories">Tagger</string>
     <string name="tags_new">Ny tagg</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d til</string>
     <string name="tags_autocomplete_create_new">Opprett \"%1$s\"</string>
     <string name="cd_tag">Tagg: %1$s</string>
+    <string name="tags_show_events_click_label">Vis hendelser med denne taggen</string>
+    <string name="tags_show_events">Vis hendelser</string>
     <string name="cd_tags_move_menu">Flytt tagger</string>
     <string name="tags_move_above_notes">Flytt over notater</string>
     <string name="tags_move_below_notes">Flytt under notater</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Skriv inn 6 hex-tegn (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Alle</string>
     <string name="view_week">Uke</string>
     <string name="view_month">Måned</string>
     <string name="label_all_day">Hele dagen</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Vis synkroniseringsøkter (siste 48 timer)</string>
     <string name="settings_import_subtitle">Legg til hendelser fra en ICS-fil i en valgfri kalender</string>
     <string name="settings_birthday_reminder">Bursdagspåminnelse</string>
-    <string name="settings_use_device_timezone">Bruk enhetens tidssone</string>
     <string name="settings_section_calendars">Kalendere &amp; kontoer</string>
     <string name="settings_section_appearance">Utseende</string>
     <string name="settings_section_creating_events">Hendelsesinnstillinger</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">Gjentakende</string>
     <string name="cd_enabled">Aktivert</string>
     <string name="cd_sync_error">Synkroniseringsfeil</string>
-    <string name="cd_select_label">Velg %1$s</string>
     <string name="cd_wheel_picker">Hjulvelger med %1$d alternativer</string>
     <string name="cd_time_entry_keyboard">Angi nøyaktig tid</string>
     <string name="time_entry_dialog_title">Angi tid</string>
@@ -515,7 +519,6 @@
     <string name="option_saturday">Lørdag</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Ingen hendelser funnet</string>
     <string name="empty_no_upcoming_events">Ingen kommende hendelser</string>
     <string name="empty_no_calendars">Ingen kalendere tilgjengelig</string>
 
@@ -824,6 +827,8 @@
     <string name="cd_pick_month_year">Velg måned og år</string>
     <string name="cd_previous_month">Forrige måned</string>
     <string name="cd_next_month">Neste måned</string>
+    <string name="cd_previous_day">Forrige dag</string>
+    <string name="cd_next_day">Neste dag</string>
     <string name="cd_month_year_picker">Måned- og årsvelger</string>
     <string name="cd_remove_alert">Fjern påminnelse</string>
     <string name="cd_warning">Advarsel</string>
@@ -835,6 +840,23 @@
     <string name="label_ends">Slutter</string>
     <string name="sheet_hint_change_end">Trykk på en dag for å endre slutten</string>
     <string name="label_timezone">Tidssone</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Søk etter by, land eller sone</string>
+    <string name="timezone_section_this_event">Denne hendelsen</string>
+    <string name="timezone_section_device">Enhetens tidssone</string>
+    <string name="timezone_section_recent">Nylige</string>
+    <string name="timezone_section_all">Alle tidssoner</string>
+    <string name="timezone_offsets_on">Tidsforskjeller den %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Fra kalenderen: %1$s</string>
+    <string name="timezone_shown_in_device_time">Vises i enhetens tid</string>
+    <string name="timezone_loading">Laster inn tidssoner…</string>
+    <string name="timezone_no_match">Ingen tidssoner passer</string>
+    <string name="timezone_no_match_hint">Prøv en by, et land eller en tidsforskjell som +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Påminnelser</string>
     <string name="label_add_alert">Legg til påminnelse</string>
     <string name="label_recurrence_never">Aldri</string>
@@ -844,7 +866,6 @@
     <string name="label_default_calendar_hint">Nye hendelser opprettes i denne kalenderen</string>
     <string name="label_reminders_truncated">%1$d ikke vist (%2$d totalt, maks %3$d redigerbare)</string>
     <string name="label_found_events">Funnet: %1$d hendelser</string>
-    <string name="placeholder_search">Søk…</string>
     <string name="settings_search_placeholder">Søk i innstillinger…</string>
     <string name="settings_search_no_results">Ingen innstillinger funnet for \"%1$s\"</string>
     <string name="cd_search_settings">Søk i innstillinger</string>
@@ -1096,6 +1117,8 @@
     <string name="event_untitled">Hendelse uten tittel</string>
     <string name="recurring_this_event">Denne hendelsen</string>
     <string name="recurring_all_events">Alle hendelser</string>
+    <string name="recurring_scope_move_not_expressible">Gjentakelsesregelen kan ikke følge denne endringen</string>
+    <string name="event_form_move_not_expressible">Gjentakelsesregelen kan ikke følge denne endringen. Ingenting ble lagret.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Deltakere</string>
@@ -1160,6 +1183,66 @@
     <string name="empty_no_events_day_4">Kalenderstatus: herlig tom.</string>
     <string name="empty_no_events_day_5">Ingenting planlagt. Nyt roen.</string>
     <string name="filter_date">Dato</string>
+    <string name="search_tab_upcoming">Kommende</string>
+    <string name="search_tab_past">Tidligere</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d hendelse</item>
+        <item quantity="other">%1$s, %2$d hendelser</item>
+    </plurals>
+    <string name="search_date_this_week">Denne uken</string>
+    <string name="search_date_this_month">Denne måneden</string>
+    <string name="search_date_pick">Velg datoer…</string>
+    <string name="search_next">Neste: %1$s</string>
+    <string name="search_last">Siste: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Sted:</string>
+    <string name="search_reason_notes">Notater:</string>
+    <string name="search_reason_guest">Gjest:</string>
+    <string name="search_keep_typing">Skriv videre for å søke</string>
+    <string name="search_no_matches">Ingen hendelser samsvarer med «%1$s»</string>
+    <string name="search_no_events_tagged">Ingen hendelser tagget «%1$s»</string>
+    <string name="search_lookback_line">Synkroniseringsperiode bakover: %1$s</string>
+    <string name="search_sync_settings">Synkroniseringsinnstillinger</string>
+    <string name="cd_search_sync_settings">Åpne innstillingen for synkroniseringsperiode bakover</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Vis %d tidligere hendelse</item>
+        <item quantity="other">Vis %d tidligere hendelser</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">%d til i en skjult kalender</item>
+        <item quantity="other">%d til i skjulte kalendere</item>
+    </plurals>
+    <string name="search_show">Vis</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Vis %d treff i en skjult kalender</item>
+        <item quantity="other">Vis %d treff i skjulte kalendere</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Vis %d i en skjult kalender</item>
+        <item quantity="other">Vis %d i skjulte kalendere</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Inkludert %d skjult kalender</item>
+        <item quantity="other">Inkludert %d skjulte kalendere</item>
+    </plurals>
+    <string name="search_leave_out">Utelat</string>
+    <string name="cd_search_leave_out">Utelat skjulte kalendere</string>
+    <string name="search_hidden_calendar">%1$s · skjult</string>
+    <string name="cd_search_date_this_week">Vis treff denne uken</string>
+    <string name="cd_search_date_this_month">Vis treff denne måneden</string>
+    <string name="cd_search_date_pick">Velg datoer å søke i</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d kommende</item>
+        <item quantity="other">%d kommende</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d tidligere</item>
+        <item quantity="other">%d tidligere</item>
+    </plurals>
+    <string name="search_no_past_events">Ingen tidligere hendelser</string>
+    <string name="search_no_events_in_dates">Ingen hendelser på disse datoene</string>
     <string name="label_select_date">Velg en dato</string>
     <string name="hint_tap_date_range">Trykk samme dato for en dag, eller en annen dato for et intervall</string>
     <string name="cd_clear">Tøm</string>
@@ -1241,6 +1324,7 @@
     <string name="rrule_unit_year">År</string>
     <string name="cd_decrease_interval">Reduser intervall</string>
     <string name="cd_increase_interval">Øk intervall</string>
+    <string name="error_recurrence_interval_range">Skriv inn et tall fra %1$d til %2$d</string>
     <string name="rrule_starting">%1$s fra %2$s%3$s</string>
     <string name="rrule_since">%1$s · siden %2$s</string>
 
@@ -1415,6 +1499,15 @@
     <string name="ics_feed_error_access_denied">Serveren for denne feeden nektet tilgang.</string>
     <string name="ics_feed_error_too_large">Denne kalenderfeeden er for stor til å lastes ned.</string>
     <string name="ics_feed_error_unreadable">Hendelsene i denne feeden kunne ikke vises.</string>
+    <string name="ics_feed_error_event_not_saved">«%1$s» ble ikke lagret.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d hendelse ble ikke lagret.</item>
+        <item quantity="other">%1$d hendelser ble ikke lagret.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d hendelse ble ikke lagret, blant annet «%2$s».</item>
+        <item quantity="other">%1$d hendelser ble ikke lagret, blant annet «%2$s».</item>
+    </plurals>
     <string name="insights_title">Innsikt</string>
     <string name="insights_period_this_week">Uke</string>
     <string name="insights_period_last_week">Forrige uke</string>
@@ -1590,5 +1683,111 @@
     <string name="print_doc_page_of">Side %1$s av %2$s</string>
     <string name="print_doc_numbers_note">Numrene samsvarer med detaljene, som viser hver hendelse i sin helhet.</string>
     <string name="print_doc_times_in">Tider vist i %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MITT %1$s</string>
+    <string name="recap_persona_early_bird">A-menneske</string>
+    <string name="recap_persona_night_owl">B-menneske</string>
+    <string name="recap_persona_weekend_warrior">Helgekriger</string>
+    <string name="recap_persona_creature_of_habit">Vanemenneske</string>
+    <string name="recap_persona_juggler">Sjonglør</string>
+    <string name="recap_persona_free_spirit">Fri sjel</string>
+    <string name="recap_persona_sprinter">Spurter</string>
+    <string name="recap_persona_steady">Jevn</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dag startet før %2$s</item>
+        <item quantity="other">%1$d dager startet før %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dag varte til etter %2$s</item>
+        <item quantity="other">%1$d dager varte til etter %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% av timene dine var i helgene</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% av hendelsene dine var gjentakelser</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dag med %2$d eller flere hendelser</item>
+        <item quantity="other">%1$d dager med %2$d eller flere hendelser</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% av dagene dine var ledige</string>
+    <string name="recap_persona_sprinter_line">%1$s var %2$s ganger så travel som en vanlig måned</string>
+    <string name="recap_persona_steady_line">Hver måned nær det vanlige</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">time</item>
+        <item quantity="other">timer</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">hendelse</item>
+        <item quantity="other">hendelser</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">toppkalender, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">toppkalender</string>
+    <string name="recap_tile_busiest_month">travleste måned</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dag for deg selv</item>
+        <item quantity="other">dager for deg selv</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Ditt %1$s</string>
+    <string name="recap_cover_line">Et tilbakeblikk på året ditt</string>
+    <string name="recap_page_label">DITT %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">time i kalenderen din</item>
+        <item quantity="other">timer i kalenderen din</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">time siden %1$s</item>
+        <item quantity="other">timer siden %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">hendelse i kalenderen din</item>
+        <item quantity="other">hendelser i kalenderen din</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s hendelse</item>
+        <item quantity="other">%1$s hendelser</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Det er mer enn %1$d dag</item>
+        <item quantity="other">Det er mer enn %1$d dager</item>
+    </plurals>
+    <string name="recap_hours_december">Inkludert resten av desember.</string>
+    <string name="recap_since_body">Synkroniseringshistorikken din starter %1$s.</string>
+    <string name="recap_keep_full_year">Behold et helt år</string>
+    <string name="recap_sync_settings">Synkroniseringsinnstillinger</string>
+    <string name="recap_top_calendar_title">Mesteparten av tiden din gikk til %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Mesteparten av tiden din gikk til én kalender</string>
+    <string name="recap_top_calendar_next">Deretter kom %1$s med %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s var den travleste måneden din</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Den travleste dagen din: %1$s, %2$d hendelse.</item>
+        <item quantity="other">Den travleste dagen din: %1$s, %2$d hendelser.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d gang</item>
+        <item quantity="other">%1$s, %2$d ganger</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Deretter %1$s, %2$d gang.</item>
+        <item quantity="other">Deretter %1$s, %2$d ganger.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dager</item>
+    </plurals>
+    <string name="recap_free_days_unit">uten noe planlagt</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dag for deg selv</item>
+        <item quantity="other">%1$d dager for deg selv</item>
+    </plurals>
+    <string name="recap_free_run">Den lengste perioden: %1$s til %2$s.</string>
+    <string name="recap_last_title">Skål for %1$s</string>
+    <string name="recap_support_title">Laget på telefonen din, ikke på en server</string>
+    <string name="recap_support_detail">Ingen reklame, ingen sporing. Hjelp til å holde KashCal slik.</string>
+    <string name="recap_cd_calendars">Timer per kalender: %1$s</string>
+    <string name="recap_cd_months">Hendelser per måned: %1$s</string>
+    <string name="recap_cd_repeats">Oftest gjentatt: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ny</string>
 
 </resources>

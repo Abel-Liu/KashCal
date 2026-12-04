@@ -111,6 +111,11 @@
     <string name="label_event_title">Título del evento</string>
     <string name="label_location">Ubicación</string>
     <string name="label_location_hint">Dirección o enlace</string>
+    <string name="location_shows_as_meeting">Se muestra como %1$s, con un botón Unirse</string>
+    <string name="action_join">Unirse</string>
+    <string name="cd_join_meeting">Unirse a %1$s</string>
+    <string name="cd_copy_link">Copiar enlace</string>
+    <string name="link_copied">Enlace copiado</string>
     <string name="label_notes">Notas</string>
     <string name="label_categories">Etiquetas</string>
     <string name="tags_new">Nueva etiqueta</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d más</string>
     <string name="tags_autocomplete_create_new">Crear \"%1$s\"</string>
     <string name="cd_tag">Etiqueta: %1$s</string>
+    <string name="tags_show_events_click_label">Mostrar eventos con esta etiqueta</string>
+    <string name="tags_show_events">Mostrar eventos</string>
     <string name="cd_tags_move_menu">Mover etiquetas</string>
     <string name="tags_move_above_notes">Mover arriba de las notas</string>
     <string name="tags_move_below_notes">Mover abajo de las notas</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Ingresa 6 caracteres hex (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Todos</string>
     <string name="view_week">Semana</string>
     <string name="view_month">Mes</string>
     <string name="label_all_day">Todo el día</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Ver sesiones de sincronización (últimas 48 horas)</string>
     <string name="settings_import_subtitle">Añade eventos desde un archivo ICS a cualquier calendario</string>
     <string name="settings_birthday_reminder">Recordatorio de cumpleaños</string>
-    <string name="settings_use_device_timezone">Usar zona horaria del dispositivo</string>
     <string name="settings_section_calendars">Calendarios y cuentas</string>
     <string name="settings_section_appearance">Apariencia</string>
     <string name="settings_section_creating_events">Preferencias de eventos</string>
@@ -464,7 +469,6 @@
     <string name="cd_recurring">Recurrente</string>
     <string name="cd_enabled">Activado</string>
     <string name="cd_sync_error">Error de sincronización</string>
-    <string name="cd_select_label">Seleccionar %1$s</string>
     <string name="cd_wheel_picker">Selector giratorio con %1$d opciones</string>
     <string name="cd_time_entry_keyboard">Ingresar hora exacta</string>
     <string name="time_entry_dialog_title">Ingresar hora</string>
@@ -517,7 +521,6 @@
     <string name="option_saturday">Sábado</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">No se encontraron eventos</string>
     <string name="empty_no_upcoming_events">No hay próximos eventos</string>
     <string name="empty_no_calendars">No hay calendarios disponibles</string>
 
@@ -828,6 +831,8 @@
     <string name="cd_pick_month_year">Elegir mes y año</string>
     <string name="cd_previous_month">Mes anterior</string>
     <string name="cd_next_month">Mes siguiente</string>
+    <string name="cd_previous_day">Día anterior</string>
+    <string name="cd_next_day">Día siguiente</string>
     <string name="cd_month_year_picker">Selector de mes y año</string>
     <string name="cd_remove_alert">Eliminar alerta</string>
     <string name="cd_warning">Advertencia</string>
@@ -839,6 +844,23 @@
     <string name="label_ends">Termina</string>
     <string name="sheet_hint_change_end">Toca un día para cambiar el final</string>
     <string name="label_timezone">Zona horaria</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Buscar ciudad, país o zona</string>
+    <string name="timezone_section_this_event">Este evento</string>
+    <string name="timezone_section_device">Zona horaria del dispositivo</string>
+    <string name="timezone_section_recent">Recientes</string>
+    <string name="timezone_section_all">Todas las zonas horarias</string>
+    <string name="timezone_offsets_on">Diferencias horarias al %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Del calendario: %1$s</string>
+    <string name="timezone_shown_in_device_time">Se muestra en la hora del dispositivo</string>
+    <string name="timezone_loading">Cargando zonas horarias…</string>
+    <string name="timezone_no_match">No hay zonas horarias que coincidan</string>
+    <string name="timezone_no_match_hint">Prueba con una ciudad, un país o una diferencia como +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Alertas</string>
     <string name="label_add_alert">Agregar alerta</string>
     <string name="label_recurrence_never">Nunca</string>
@@ -848,7 +870,6 @@
     <string name="label_default_calendar_hint">Los nuevos eventos se crearán en este calendario</string>
     <string name="label_reminders_truncated">%1$d no mostrados (%2$d total, máx %3$d editables)</string>
     <string name="label_found_events">Encontrados: %1$d eventos</string>
-    <string name="placeholder_search">Buscar…</string>
     <string name="settings_search_placeholder">Buscar ajustes…</string>
     <string name="settings_search_no_results">No se encontraron ajustes para \"%1$s\"</string>
     <string name="cd_search_settings">Buscar ajustes</string>
@@ -1128,6 +1149,8 @@
     <string name="event_untitled">Evento sin título</string>
     <string name="recurring_this_event">Este evento</string>
     <string name="recurring_all_events">Todos los eventos</string>
+    <string name="recurring_scope_move_not_expressible">La regla de repetición no puede reflejar este cambio</string>
+    <string name="event_form_move_not_expressible">La regla de repetición no puede reflejar este cambio. No se guardó nada.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Asistentes</string>
@@ -1192,6 +1215,66 @@
     <string name="empty_no_events_day_4">Estado del calendario: gloriosamente vacío.</string>
     <string name="empty_no_events_day_5">Nada agendado. Disfruta la calma.</string>
     <string name="filter_date">Fecha</string>
+    <string name="search_tab_upcoming">Próximos</string>
+    <string name="search_tab_past">Pasados</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d evento</item>
+        <item quantity="other">%1$s, %2$d eventos</item>
+    </plurals>
+    <string name="search_date_this_week">Esta semana</string>
+    <string name="search_date_this_month">Este mes</string>
+    <string name="search_date_pick">Seleccionar fechas…</string>
+    <string name="search_next">Próximo: %1$s</string>
+    <string name="search_last">Último: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Ubicación:</string>
+    <string name="search_reason_notes">Notas:</string>
+    <string name="search_reason_guest">Invitado:</string>
+    <string name="search_keep_typing">Sigue escribiendo para buscar</string>
+    <string name="search_no_matches">Ningún evento coincide con «%1$s»</string>
+    <string name="search_no_events_tagged">Ningún evento etiquetado como «%1$s»</string>
+    <string name="search_lookback_line">Periodo de sincronización hacia atrás: %1$s</string>
+    <string name="search_sync_settings">Configuración de sincronización</string>
+    <string name="cd_search_sync_settings">Abrir el periodo de sincronización hacia atrás</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Mostrar %d evento pasado</item>
+        <item quantity="other">Mostrar %d eventos pasados</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">%d más en un calendario oculto</item>
+        <item quantity="other">%d más en calendarios ocultos</item>
+    </plurals>
+    <string name="search_show">Mostrar</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Mostrar %d coincidencia en un calendario oculto</item>
+        <item quantity="other">Mostrar %d coincidencias en calendarios ocultos</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Mostrar %d en un calendario oculto</item>
+        <item quantity="other">Mostrar %d en calendarios ocultos</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Incluye %d calendario oculto</item>
+        <item quantity="other">Incluye %d calendarios ocultos</item>
+    </plurals>
+    <string name="search_leave_out">Excluir</string>
+    <string name="cd_search_leave_out">Excluir calendarios ocultos</string>
+    <string name="search_hidden_calendar">%1$s · oculto</string>
+    <string name="cd_search_date_this_week">Mostrar coincidencias de esta semana</string>
+    <string name="cd_search_date_this_month">Mostrar coincidencias de este mes</string>
+    <string name="cd_search_date_pick">Seleccionar fechas para buscar</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d próximo</item>
+        <item quantity="other">%d próximos</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d pasado</item>
+        <item quantity="other">%d pasados</item>
+    </plurals>
+    <string name="search_no_past_events">No hay eventos pasados</string>
+    <string name="search_no_events_in_dates">No hay eventos en estas fechas</string>
     <string name="label_select_date">Seleccionar fecha</string>
     <string name="hint_tap_date_range">Toca la misma fecha para un día, u otra para un rango</string>
     <string name="cd_clear">Borrar</string>
@@ -1274,6 +1357,7 @@
     <string name="rrule_unit_year">Año</string>
     <string name="cd_decrease_interval">Reducir intervalo</string>
     <string name="cd_increase_interval">Aumentar intervalo</string>
+    <string name="error_recurrence_interval_range">Ingresa un número del %1$d al %2$d</string>
     <string name="rrule_starting">%1$s desde el %2$s%3$s</string>
     <string name="rrule_since">%1$s · desde el %2$s</string>
 
@@ -1457,6 +1541,15 @@
     <string name="ics_feed_error_access_denied">El servidor de este feed negó el acceso.</string>
     <string name="ics_feed_error_too_large">Este feed de calendario es demasiado grande para descargarlo.</string>
     <string name="ics_feed_error_unreadable">No se pudieron mostrar los eventos de este feed.</string>
+    <string name="ics_feed_error_event_not_saved">«%1$s» no se guardó.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">No se guardó %1$d evento.</item>
+        <item quantity="other">No se guardaron %1$d eventos.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">No se guardó %1$d evento, incluido «%2$s».</item>
+        <item quantity="other">No se guardaron %1$d eventos, incluido «%2$s».</item>
+    </plurals>
     <string name="insights_title">Estadísticas</string>
     <string name="insights_period_this_week">Semana</string>
     <string name="insights_period_last_week">Sem. pasada</string>
@@ -1634,5 +1727,111 @@
     <string name="print_doc_page_of">Página %1$s de %2$s</string>
     <string name="print_doc_numbers_note">Los números corresponden a los detalles, que muestran cada evento completo.</string>
     <string name="print_doc_times_in">Horarios en %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MI %1$s</string>
+    <string name="recap_persona_early_bird">Madrugador</string>
+    <string name="recap_persona_night_owl">Noctámbulo</string>
+    <string name="recap_persona_weekend_warrior">Guerrero del fin de semana</string>
+    <string name="recap_persona_creature_of_habit">Animal de costumbres</string>
+    <string name="recap_persona_juggler">Malabarista</string>
+    <string name="recap_persona_free_spirit">Espíritu libre</string>
+    <string name="recap_persona_sprinter">Velocista</string>
+    <string name="recap_persona_steady">Constante</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d día comenzó antes de las %2$s</item>
+        <item quantity="other">%1$d días comenzaron antes de las %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d día terminó después de las %2$s</item>
+        <item quantity="other">%1$d días terminaron después de las %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">El %1$d%% de tus horas fue en fin de semana</string>
+    <string name="recap_persona_creature_of_habit_line">El %1$d%% de tus eventos se repetían</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d día con %2$d eventos o más</item>
+        <item quantity="other">%1$d días con %2$d eventos o más</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">El %1$d%% de tus días estuvieron libres</string>
+    <string name="recap_persona_sprinter_line">%1$s tuvo %2$s veces lo de un mes normal</string>
+    <string name="recap_persona_steady_line">Todos los meses cerca de lo habitual</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">hora</item>
+        <item quantity="other">horas</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">evento</item>
+        <item quantity="other">eventos</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">calendario principal, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">calendario principal</string>
+    <string name="recap_tile_busiest_month">mes más ocupado</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">día para ti</item>
+        <item quantity="other">días para ti</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Tu %1$s</string>
+    <string name="recap_cover_line">Un repaso de tu año</string>
+    <string name="recap_page_label">TU %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">hora en tu calendario</item>
+        <item quantity="other">horas en tu calendario</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">hora desde el %1$s</item>
+        <item quantity="other">horas desde el %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">evento en tu calendario</item>
+        <item quantity="other">eventos en tu calendario</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s evento</item>
+        <item quantity="other">%1$s eventos</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Eso es más de %1$d día</item>
+        <item quantity="other">Eso es más de %1$d días</item>
+    </plurals>
+    <string name="recap_hours_december">Incluye el resto de diciembre.</string>
+    <string name="recap_since_body">Tu historial de sincronización comienza el %1$s.</string>
+    <string name="recap_keep_full_year">Conservar un año completo</string>
+    <string name="recap_sync_settings">Configuración de sincronización</string>
+    <string name="recap_top_calendar_title">La mayor parte de tu tiempo fue para %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">La mayor parte de tu tiempo fue para un calendario</string>
+    <string name="recap_top_calendar_next">Le siguió %1$s, con un %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s fue tu mes más ocupado</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Tu día más ocupado: %1$s, %2$d evento.</item>
+        <item quantity="other">Tu día más ocupado: %1$s, %2$d eventos.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d vez</item>
+        <item quantity="other">%1$s, %2$d veces</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Luego %1$s, %2$d vez.</item>
+        <item quantity="other">Luego %1$s, %2$d veces.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="recap_free_days_unit">sin nada programado</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d día para ti</item>
+        <item quantity="other">%1$d días para ti</item>
+    </plurals>
+    <string name="recap_free_run">La racha más larga: del %1$s al %2$s.</string>
+    <string name="recap_last_title">Por %1$s</string>
+    <string name="recap_support_title">Hecho en tu celular, no en un servidor</string>
+    <string name="recap_support_detail">Sin anuncios ni rastreo. Ayuda a que KashCal siga así.</string>
+    <string name="recap_cd_calendars">Horas por calendario: %1$s</string>
+    <string name="recap_cd_months">Eventos por mes: %1$s</string>
+    <string name="recap_cd_repeats">Lo más repetido: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nuevo</string>
 
 </resources>

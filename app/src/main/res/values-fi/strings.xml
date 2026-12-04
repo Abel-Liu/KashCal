@@ -111,6 +111,11 @@
     <string name="label_event_title">Tapahtuman otsikko</string>
     <string name="label_location">Paikka</string>
     <string name="label_location_hint">Osoite tai linkki</string>
+    <string name="location_shows_as_meeting">Näkyy muodossa %1$s, ja siinä on Liity-painike</string>
+    <string name="action_join">Liity</string>
+    <string name="cd_join_meeting">Liity: %1$s</string>
+    <string name="cd_copy_link">Kopioi linkki</string>
+    <string name="link_copied">Linkki kopioitu</string>
     <string name="label_notes">Muistiinpanot</string>
     <string name="label_categories">Tunnisteet</string>
     <string name="tags_new">Uusi tunniste</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d lisää</string>
     <string name="tags_autocomplete_create_new">Luo ”%1$s”</string>
     <string name="cd_tag">Tunniste: %1$s</string>
+    <string name="tags_show_events_click_label">Näytä tapahtumat tällä tunnisteella</string>
+    <string name="tags_show_events">Näytä tapahtumat</string>
     <string name="cd_tags_move_menu">Siirrä tunnisteet</string>
     <string name="tags_move_above_notes">Siirrä muistiinpanojen yläpuolelle</string>
     <string name="tags_move_below_notes">Siirrä muistiinpanojen alapuolelle</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Syötä 6 hex-merkkiä (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Kaikki</string>
     <string name="view_week">Viikko</string>
     <string name="view_month">Kuukausi</string>
     <string name="label_all_day">Koko päivä</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Näytä synkronointiistunnot (viimeiset 48 tuntia)</string>
     <string name="settings_import_subtitle">Lisää tapahtumia ICS-tiedostosta mihin tahansa kalenteriin</string>
     <string name="settings_birthday_reminder">Syntymäpäivämuistutus</string>
-    <string name="settings_use_device_timezone">Käytä laitteen aikavyöhykettä</string>
     <string name="settings_section_calendars">Kalenterit ja tilit</string>
     <string name="settings_section_appearance">Ulkoasu</string>
     <string name="settings_section_creating_events">Tapahtuma-asetukset</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">Toistuva</string>
     <string name="cd_enabled">Käytössä</string>
     <string name="cd_sync_error">Synkronointivirhe</string>
-    <string name="cd_select_label">Valitse %1$s</string>
     <string name="cd_wheel_picker">Pyöritettävä valitsin, %1$d vaihtoehtoa</string>
     <string name="cd_time_entry_keyboard">Syötä tarkka aika</string>
     <string name="time_entry_dialog_title">Syötä aika</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">Lauantai</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Tapahtumia ei löytynyt</string>
     <string name="empty_no_upcoming_events">Ei tulevia tapahtumia</string>
     <string name="empty_no_calendars">Ei kalentereita saatavilla</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">Valitse kuukausi ja vuosi</string>
     <string name="cd_previous_month">Edellinen kuukausi</string>
     <string name="cd_next_month">Seuraava kuukausi</string>
+    <string name="cd_previous_day">Edellinen päivä</string>
+    <string name="cd_next_day">Seuraava päivä</string>
     <string name="cd_month_year_picker">Kuukauden ja vuoden valitsin</string>
     <string name="cd_remove_alert">Poista muistutus</string>
     <string name="cd_warning">Varoitus</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">Päättyy</string>
     <string name="sheet_hint_change_end">Muuta loppua napauttamalla päivää</string>
     <string name="label_timezone">Aikavyöhyke</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Hae kaupunkia, maata tai vyöhykettä</string>
+    <string name="timezone_section_this_event">Tämä tapahtuma</string>
+    <string name="timezone_section_device">Laitteen aikavyöhyke</string>
+    <string name="timezone_section_recent">Viimeaikaiset</string>
+    <string name="timezone_section_all">Kaikki aikavyöhykkeet</string>
+    <string name="timezone_offsets_on">Siirtymät %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Kalenterista: %1$s</string>
+    <string name="timezone_shown_in_device_time">Näytetään laitteen ajassa</string>
+    <string name="timezone_loading">Ladataan aikavyöhykkeitä…</string>
+    <string name="timezone_no_match">Ei vastaavia aikavyöhykkeitä</string>
+    <string name="timezone_no_match_hint">Kokeile kaupunkia, maata tai siirtymää, esim. +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Muistutukset</string>
     <string name="label_add_alert">Lisää muistutus</string>
     <string name="label_recurrence_never">Ei koskaan</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">Uudet tapahtumat luodaan tähän kalenteriin</string>
     <string name="label_reminders_truncated">%1$d ei näytetty (%2$d yhteensä, enintään %3$d muokattavissa)</string>
     <string name="label_found_events">Löydetty: %1$d tapahtumaa</string>
-    <string name="placeholder_search">Hae…</string>
     <string name="settings_search_placeholder">Hae asetuksista…</string>
     <string name="settings_search_no_results">Haulla \"%1$s\" ei löytynyt asetuksia</string>
     <string name="cd_search_settings">Hae asetuksista</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">Nimetön tapahtuma</string>
     <string name="recurring_this_event">Tämä tapahtuma</string>
     <string name="recurring_all_events">Kaikki tapahtumat</string>
+    <string name="recurring_scope_move_not_expressible">Toistosääntö ei voi seurata tätä muutosta</string>
+    <string name="event_form_move_not_expressible">Toistosääntö ei voi seurata tätä muutosta. Mitään ei tallennettu.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Osallistujat</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">Kalenterin tila: ihanan tyhjä.</string>
     <string name="empty_no_events_day_5">Mitään ei ole suunniteltu. Nauti rauhasta.</string>
     <string name="filter_date">Päivämäärä</string>
+    <string name="search_tab_upcoming">Tulevat</string>
+    <string name="search_tab_past">Menneet</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d tapahtuma</item>
+        <item quantity="other">%1$s, %2$d tapahtumaa</item>
+    </plurals>
+    <string name="search_date_this_week">Tämä viikko</string>
+    <string name="search_date_this_month">Tämä kuukausi</string>
+    <string name="search_date_pick">Valitse päivät…</string>
+    <string name="search_next">Seuraava: %1$s</string>
+    <string name="search_last">Viimeisin: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Paikka:</string>
+    <string name="search_reason_notes">Muistiinpanot:</string>
+    <string name="search_reason_guest">Vieras:</string>
+    <string name="search_keep_typing">Jatka kirjoittamista hakeaksesi</string>
+    <string name="search_no_matches">Mikään tapahtuma ei vastaa hakua ”%1$s”</string>
+    <string name="search_no_events_tagged">Mikään tapahtuma ei sisällä tunnisteita ”%1$s”</string>
+    <string name="search_lookback_line">Synkronoinnin takaisinkatse: %1$s</string>
+    <string name="search_sync_settings">Synkronoinnin asetukset</string>
+    <string name="cd_search_sync_settings">Avaa synkronoinnin takaisinkatseen asetus</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Näytä %d mennyt tapahtuma</item>
+        <item quantity="other">Näytä %d mennyttä tapahtumaa</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">%d lisää piilotetussa kalenterissa</item>
+        <item quantity="other">%d lisää piilotetuissa kalentereissa</item>
+    </plurals>
+    <string name="search_show">Näytä</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Näytä %d osuma piilotetussa kalenterissa</item>
+        <item quantity="other">Näytä %d osumaa piilotetuissa kalentereissa</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Näytä %d piilotetussa kalenterissa</item>
+        <item quantity="other">Näytä %d piilotetuissa kalentereissa</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Mukana %d piilotettu kalenteri</item>
+        <item quantity="other">Mukana %d piilotettua kalenteria</item>
+    </plurals>
+    <string name="search_leave_out">Jätä pois</string>
+    <string name="cd_search_leave_out">Jätä piilotetut kalenterit pois</string>
+    <string name="search_hidden_calendar">%1$s · piilotettu</string>
+    <string name="cd_search_date_this_week">Näytä tämän viikon osumat</string>
+    <string name="cd_search_date_this_month">Näytä tämän kuukauden osumat</string>
+    <string name="cd_search_date_pick">Valitse hakupäivät</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d tuleva</item>
+        <item quantity="other">%d tulevaa</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d mennyt</item>
+        <item quantity="other">%d mennyttä</item>
+    </plurals>
+    <string name="search_no_past_events">Ei menneitä tapahtumia</string>
+    <string name="search_no_events_in_dates">Ei tapahtumia näinä päivinä</string>
     <string name="label_select_date">Valitse päivämäärä</string>
     <string name="hint_tap_date_range">Napauta samaa päivää yhden päivän valintaan tai toista päivää ajanjaksolle</string>
     <string name="cd_clear">Tyhjennä</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">Vuosi</string>
     <string name="cd_decrease_interval">Pienennä väliä</string>
     <string name="cd_increase_interval">Suurenna väliä</string>
+    <string name="error_recurrence_interval_range">Anna luku väliltä %1$d–%2$d</string>
     <string name="rrule_starting">%1$s alkaen %2$s%3$s</string>
     <string name="rrule_since">%1$s · lähtien %2$s</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">Tämän syötteen palvelin eväsi pääsyn.</string>
     <string name="ics_feed_error_too_large">Tämä kalenterisyöte on liian suuri ladattavaksi.</string>
     <string name="ics_feed_error_unreadable">Tämän syötteen tapahtumia ei voitu näyttää.</string>
+    <string name="ics_feed_error_event_not_saved">”%1$s” jäi tallentamatta.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d tapahtuma jäi tallentamatta.</item>
+        <item quantity="other">%1$d tapahtumaa jäi tallentamatta.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d tapahtuma jäi tallentamatta, mukaan lukien ”%2$s”.</item>
+        <item quantity="other">%1$d tapahtumaa jäi tallentamatta, mukaan lukien ”%2$s”.</item>
+    </plurals>
     <string name="insights_title">Tilastot</string>
     <string name="insights_period_this_week">Viikko</string>
     <string name="insights_period_last_week">Edellinen vko</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">Sivu %1$s/%2$s</string>
     <string name="print_doc_numbers_note">Numerot vastaavat tietoja, joissa kaikki tapahtumat on lueteltu kokonaan.</string>
     <string name="print_doc_times_in">Aikavyöhyke: %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MINUN %1$s</string>
+    <string name="recap_persona_early_bird">Aamuvirkku</string>
+    <string name="recap_persona_night_owl">Yökyöpeli</string>
+    <string name="recap_persona_weekend_warrior">Viikonloppusoturi</string>
+    <string name="recap_persona_creature_of_habit">Rutiinien ystävä</string>
+    <string name="recap_persona_juggler">Monitoimija</string>
+    <string name="recap_persona_free_spirit">Vapaa sielu</string>
+    <string name="recap_persona_sprinter">Spurttaaja</string>
+    <string name="recap_persona_steady">Tasainen tahti</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d päivä alkoi ennen %2$s</item>
+        <item quantity="other">%1$d päivää alkoi ennen %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d päivä jatkui yli %2$s</item>
+        <item quantity="other">%1$d päivää jatkui yli %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d %% tunneistasi osui viikonloppuihin</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d %% tapahtumistasi toistui</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d päivä, jona %2$d tai enemmän tapahtumaa</item>
+        <item quantity="other">%1$d päivää, joina %2$d tai enemmän tapahtumaa</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d %% päivistäsi oli vapaita</string>
+    <string name="recap_persona_sprinter_line">%1$s oli %2$s kertaa tavallista kuukautta kiireisempi</string>
+    <string name="recap_persona_steady_line">Jokainen kuukausi lähellä tavallista</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">tunti</item>
+        <item quantity="other">tuntia</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">tapahtuma</item>
+        <item quantity="other">tapahtumaa</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">pääkalenteri, %1$d %%</string>
+    <string name="recap_percent">%1$d %%</string>
+    <string name="recap_tile_top_calendar">pääkalenteri</string>
+    <string name="recap_tile_busiest_month">kiireisin kuukausi</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">päivä itsellesi</item>
+        <item quantity="other">päivää itsellesi</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Sinun %1$s</string>
+    <string name="recap_cover_line">Katsaus vuoteesi</string>
+    <string name="recap_page_label">SINUN %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">tunti kalenterissasi</item>
+        <item quantity="other">tuntia kalenterissasi</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">tunti %1$s alkaen</item>
+        <item quantity="other">tuntia %1$s alkaen</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">tapahtuma kalenterissasi</item>
+        <item quantity="other">tapahtumaa kalenterissasi</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s tapahtuma</item>
+        <item quantity="other">%1$s tapahtumaa</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Se on yli %1$d päivä</item>
+        <item quantity="other">Se on yli %1$d päivää</item>
+    </plurals>
+    <string name="recap_hours_december">Mukana myös loppu joulukuu.</string>
+    <string name="recap_since_body">Synkronointihistoriasi alkaa %1$s.</string>
+    <string name="recap_keep_full_year">Säilytä koko vuosi</string>
+    <string name="recap_sync_settings">Synkronoinnin asetukset</string>
+    <string name="recap_top_calendar_title">Eniten aikaa: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Eniten aikaa meni yhteen kalenteriin</string>
+    <string name="recap_top_calendar_next">Seuraavana %1$s, %2$d %%.</string>
+    <string name="recap_busiest_month_title">%1$s oli kiireisin kuukautesi</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Kiireisin päivä: %1$s, %2$d tapahtuma.</item>
+        <item quantity="other">Kiireisin päivä: %1$s, %2$d tapahtumaa.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d kerta</item>
+        <item quantity="other">%1$s, %2$d kertaa</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Sitten %1$s, %2$d kerta.</item>
+        <item quantity="other">Sitten %1$s, %2$d kertaa.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d päivä</item>
+        <item quantity="other">%1$d päivää</item>
+    </plurals>
+    <string name="recap_free_days_unit">ilman suunnitelmia</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d päivä itsellesi</item>
+        <item quantity="other">%1$d päivää itsellesi</item>
+    </plurals>
+    <string name="recap_free_run">Pisin jakso: %1$s–%2$s.</string>
+    <string name="recap_last_title">Malja vuodelle %1$s!</string>
+    <string name="recap_support_title">Laskettu puhelimessasi, ei palvelimella</string>
+    <string name="recap_support_detail">Ei mainoksia, ei seurantaa. Auta KashCalia pysymään sellaisena.</string>
+    <string name="recap_cd_calendars">Tunnit kalentereittain: %1$s</string>
+    <string name="recap_cd_months">Tapahtumat kuukausittain: %1$s</string>
+    <string name="recap_cd_repeats">Toistuvimmat: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, uusi</string>
 
 </resources>

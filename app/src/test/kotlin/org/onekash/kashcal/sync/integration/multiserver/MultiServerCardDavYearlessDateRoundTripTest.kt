@@ -46,8 +46,8 @@ import java.util.UUID
  * [CardDavServerConfig.dropsAppleAnniversary]).
  *
  * Unlike [MultiServerContactPushReconcileTest], which runs only [CardDavServerConfig.allServers],
- * this covers [CardDavServerConfig.allDiscoveryProbeServers], so Zoho and Fastmail are pushed to
- * as well. Each run uses fresh UIDs: a server whose DELETE leaves the old href readable could
+ * this covers [CardDavServerConfig.allDiscoveryProbeServers], so Zoho is pushed to as
+ * well. Each run uses fresh UIDs: a server whose DELETE leaves the old href readable could
  * otherwise turn the next create into a 412 adopt of a previous run's body, which would let a
  * writer regression pass. A finally deletes each created resource by its own URL when the server
  * lists it; anything left (a crashed run, a listing that lags) carries the UID prefix and is
@@ -153,7 +153,7 @@ class MultiServerCardDavYearlessDateRoundTripTest(
             rawVCard = "",
         )
         provider.pendingChanges = LocalContactChanges(
-            edited = listOf(LocalContactEdit(href = "", uid = uid, storedEtag = null, contact = contact, localId = LOCAL_ID)),
+            edited = listOf(LocalContactEdit(href = "", uid = uid, storedEtag = null, contact = contact, localId = LOCAL_ID, rawContactVersion = 7L)),
             deleted = emptyList(),
         )
         provider.markNewUploadedCalls.clear()

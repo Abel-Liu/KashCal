@@ -111,6 +111,11 @@
     <string name="label_event_title">Titlu eveniment</string>
     <string name="label_location">Locație</string>
     <string name="label_location_hint">Adresă sau link</string>
+    <string name="location_shows_as_meeting">Apare ca %1$s, cu un buton Alătură-te</string>
+    <string name="action_join">Alătură-te</string>
+    <string name="cd_join_meeting">Alătură-te la %1$s</string>
+    <string name="cd_copy_link">Copiază linkul</string>
+    <string name="link_copied">Link copiat</string>
     <string name="label_notes">Notițe</string>
     <string name="label_categories">Etichete</string>
     <string name="tags_new">Etichetă nouă</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d mai multe</string>
     <string name="tags_autocomplete_create_new">Creează „%1$s”</string>
     <string name="cd_tag">Etichetă: %1$s</string>
+    <string name="tags_show_events_click_label">Afișează evenimentele cu această etichetă</string>
+    <string name="tags_show_events">Afișează evenimentele</string>
     <string name="cd_tags_move_menu">Mută etichetele</string>
     <string name="tags_move_above_notes">Mută deasupra notițelor</string>
     <string name="tags_move_below_notes">Mută sub notițe</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Introdu 6 caractere hex (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Toate</string>
     <string name="view_week">Săptămână</string>
     <string name="view_month">Lună</string>
     <string name="label_all_day">Toată ziua</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Vizualizează sesiunile de sincronizare (ultimele 48 de ore)</string>
     <string name="settings_import_subtitle">Adaugă evenimente dintr-un fișier ICS în orice calendar</string>
     <string name="settings_birthday_reminder">Memento zi de naștere</string>
-    <string name="settings_use_device_timezone">Folosește fusul orar al dispozitivului</string>
     <string name="settings_section_calendars">Calendare și conturi</string>
     <string name="settings_section_appearance">Aspect</string>
     <string name="settings_section_creating_events">Preferințe eveniment</string>
@@ -464,7 +469,6 @@
     <string name="cd_recurring">Recurent</string>
     <string name="cd_enabled">Activat</string>
     <string name="cd_sync_error">Eroare de sincronizare</string>
-    <string name="cd_select_label">Selectează %1$s</string>
     <string name="cd_wheel_picker">Selector rotativ cu %1$d opțiuni</string>
     <string name="cd_time_entry_keyboard">Introdu ora exactă</string>
     <string name="time_entry_dialog_title">Introdu ora</string>
@@ -517,7 +521,6 @@
     <string name="option_saturday">Sâmbătă</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Niciun eveniment găsit</string>
     <string name="empty_no_upcoming_events">Niciun eveniment viitor</string>
     <string name="empty_no_calendars">Niciun calendar disponibil</string>
 
@@ -836,6 +839,8 @@
     <string name="cd_pick_month_year">Alege luna și anul</string>
     <string name="cd_previous_month">Luna anterioară</string>
     <string name="cd_next_month">Luna viitoare</string>
+    <string name="cd_previous_day">Ziua anterioară</string>
+    <string name="cd_next_day">Ziua următoare</string>
     <string name="cd_month_year_picker">Selector lună și an</string>
     <string name="cd_remove_alert">Elimină alerta</string>
     <string name="cd_warning">Avertisment</string>
@@ -847,6 +852,23 @@
     <string name="label_ends">Sfârșit</string>
     <string name="sheet_hint_change_end">Atinge o zi pentru a schimba sfârșitul</string>
     <string name="label_timezone">Fus orar</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Caută oraș, țară sau fus</string>
+    <string name="timezone_section_this_event">Acest eveniment</string>
+    <string name="timezone_section_device">Fusul orar al dispozitivului</string>
+    <string name="timezone_section_recent">Recente</string>
+    <string name="timezone_section_all">Toate fusurile orare</string>
+    <string name="timezone_offsets_on">Decalaje la %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Din calendar: %1$s</string>
+    <string name="timezone_shown_in_device_time">Afișat în ora dispozitivului</string>
+    <string name="timezone_loading">Se încarcă fusurile orare…</string>
+    <string name="timezone_no_match">Niciun fus orar nu corespunde</string>
+    <string name="timezone_no_match_hint">Încearcă un oraș, o țară sau un decalaj ca +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Alerte</string>
     <string name="label_add_alert">Adaugă alertă</string>
     <string name="label_recurrence_never">Niciodată</string>
@@ -856,7 +878,6 @@
     <string name="label_default_calendar_hint">Evenimentele noi vor fi create în acest calendar</string>
     <string name="label_reminders_truncated">%1$d neafișate (%2$d total, max %3$d editabile)</string>
     <string name="label_found_events">Găsite: %1$d evenimente</string>
-    <string name="placeholder_search">Caută…</string>
     <string name="settings_search_placeholder">Caută în setări…</string>
     <string name="settings_search_no_results">Nu s-au găsit setări pentru \"%1$s\"</string>
     <string name="cd_search_settings">Caută în setări</string>
@@ -1148,6 +1169,8 @@
     <string name="event_untitled">Eveniment fără titlu</string>
     <string name="recurring_this_event">Acest eveniment</string>
     <string name="recurring_all_events">Toate evenimentele</string>
+    <string name="recurring_scope_move_not_expressible">Regula de repetare nu poate urma această modificare</string>
+    <string name="event_form_move_not_expressible">Regula de repetare nu poate urma această modificare. Nu s-a salvat nimic.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Participanți</string>
@@ -1218,6 +1241,74 @@
     <string name="empty_no_events_day_4">Starea calendarului: minunat de gol.</string>
     <string name="empty_no_events_day_5">Nimic planificat. Bucură-te de liniște.</string>
     <string name="filter_date">Dată</string>
+    <string name="search_tab_upcoming">Viitoare</string>
+    <string name="search_tab_past">Trecute</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d eveniment</item>
+        <item quantity="few">%1$s, %2$d evenimente</item>
+        <item quantity="other">%1$s, %2$d de evenimente</item>
+    </plurals>
+    <string name="search_date_this_week">Săptămâna asta</string>
+    <string name="search_date_this_month">Luna asta</string>
+    <string name="search_date_pick">Alege datele…</string>
+    <string name="search_next">Următorul: %1$s</string>
+    <string name="search_last">Ultimul: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Locație:</string>
+    <string name="search_reason_notes">Notițe:</string>
+    <string name="search_reason_guest">Invitat:</string>
+    <string name="search_keep_typing">Continuă să scrii pentru a căuta</string>
+    <string name="search_no_matches">Niciun eveniment nu corespunde cu „%1$s”</string>
+    <string name="search_no_events_tagged">Niciun eveniment etichetat „%1$s”</string>
+    <string name="search_lookback_line">Perioada de retrospectivă sincronizare: %1$s</string>
+    <string name="search_sync_settings">Setări sincronizare</string>
+    <string name="cd_search_sync_settings">Deschide setarea perioadei de retrospectivă sincronizare</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Arată %d eveniment trecut</item>
+        <item quantity="few">Arată %d evenimente trecute</item>
+        <item quantity="other">Arată %d de evenimente trecute</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">Încă %d într-un calendar ascuns</item>
+        <item quantity="few">Încă %d în calendare ascunse</item>
+        <item quantity="other">Încă %d în calendare ascunse</item>
+    </plurals>
+    <string name="search_show">Arată</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Arată %d rezultat dintr-un calendar ascuns</item>
+        <item quantity="few">Arată %d rezultate din calendare ascunse</item>
+        <item quantity="other">Arată %d de rezultate din calendare ascunse</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Arată %d dintr-un calendar ascuns</item>
+        <item quantity="few">Arată %d din calendare ascunse</item>
+        <item quantity="other">Arată %d din calendare ascunse</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Inclusiv %d calendar ascuns</item>
+        <item quantity="few">Inclusiv %d calendare ascunse</item>
+        <item quantity="other">Inclusiv %d de calendare ascunse</item>
+    </plurals>
+    <string name="search_leave_out">Exclude</string>
+    <string name="cd_search_leave_out">Exclude calendarele ascunse</string>
+    <string name="search_hidden_calendar">%1$s · ascuns</string>
+    <string name="cd_search_date_this_week">Arată rezultatele din săptămâna asta</string>
+    <string name="cd_search_date_this_month">Arată rezultatele din luna asta</string>
+    <string name="cd_search_date_pick">Alege datele pentru căutare</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d viitor</item>
+        <item quantity="few">%d viitoare</item>
+        <item quantity="other">%d de viitoare</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d trecut</item>
+        <item quantity="few">%d trecute</item>
+        <item quantity="other">%d de trecute</item>
+    </plurals>
+    <string name="search_no_past_events">Niciun eveniment trecut</string>
+    <string name="search_no_events_in_dates">Niciun eveniment în aceste date</string>
     <string name="label_select_date">Selectează o dată</string>
     <string name="hint_tap_date_range">Apasă aceeași dată pentru o singură zi, sau altă dată pentru interval</string>
     <string name="cd_clear">Șterge</string>
@@ -1300,6 +1391,7 @@
     <string name="rrule_unit_year">An</string>
     <string name="cd_decrease_interval">Reduce intervalul</string>
     <string name="cd_increase_interval">Mărește intervalul</string>
+    <string name="error_recurrence_interval_range">Introdu un număr de la %1$d la %2$d</string>
     <string name="rrule_starting">%1$s începând din %2$s%3$s</string>
     <string name="rrule_since">%1$s · din %2$s</string>
 
@@ -1484,6 +1576,17 @@
     <string name="ics_feed_error_access_denied">Serverul acestui flux a refuzat accesul.</string>
     <string name="ics_feed_error_too_large">Acest flux de calendar este prea mare pentru a fi descărcat.</string>
     <string name="ics_feed_error_unreadable">Evenimentele acestui flux nu au putut fi afișate.</string>
+    <string name="ics_feed_error_event_not_saved">„%1$s” nu a fost salvat.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d eveniment nu a fost salvat.</item>
+        <item quantity="few">%1$d evenimente nu au fost salvate.</item>
+        <item quantity="other">%1$d de evenimente nu au fost salvate.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d eveniment nu a fost salvat, inclusiv „%2$s”.</item>
+        <item quantity="few">%1$d evenimente nu au fost salvate, inclusiv „%2$s”.</item>
+        <item quantity="other">%1$d de evenimente nu au fost salvate, inclusiv „%2$s”.</item>
+    </plurals>
     <string name="insights_title">Statistici</string>
     <string name="insights_period_this_week">Săptămâna</string>
     <string name="insights_period_last_week">Săpt. trecută</string>
@@ -1665,5 +1768,127 @@
     <string name="print_doc_page_of">Pagina %1$s din %2$s</string>
     <string name="print_doc_numbers_note">Numerele corespund detaliilor, care listează complet fiecare eveniment.</string>
     <string name="print_doc_times_in">Ore afișate în %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ANUL MEU %1$s</string>
+    <string name="recap_persona_early_bird">Matinal</string>
+    <string name="recap_persona_night_owl">Bufniță de noapte</string>
+    <string name="recap_persona_weekend_warrior">Erou de weekend</string>
+    <string name="recap_persona_creature_of_habit">Om cu tabieturi</string>
+    <string name="recap_persona_juggler">Omul-orchestră</string>
+    <string name="recap_persona_free_spirit">Spirit liber</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Constant</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d zi a început înainte de %2$s</item>
+        <item quantity="few">%1$d zile au început înainte de %2$s</item>
+        <item quantity="other">%1$d de zile au început înainte de %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d zi s-a prelungit după %2$s</item>
+        <item quantity="few">%1$d zile s-au prelungit după %2$s</item>
+        <item quantity="other">%1$d de zile s-au prelungit după %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% din orele tale au fost în weekend</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% din evenimentele tale s-au repetat</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d zi cu cel puțin %2$d evenimente</item>
+        <item quantity="few">%1$d zile cu cel puțin %2$d evenimente</item>
+        <item quantity="other">%1$d de zile cu cel puțin %2$d evenimente</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% din zilele tale au fost libere</string>
+    <string name="recap_persona_sprinter_line">%1$s a avut de %2$s ori mai mult decât o lună obișnuită</string>
+    <string name="recap_persona_steady_line">Fiecare lună aproape de obișnuit</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">oră</item>
+        <item quantity="few">ore</item>
+        <item quantity="other">de ore</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">eveniment</item>
+        <item quantity="few">evenimente</item>
+        <item quantity="other">de evenimente</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">calendarul principal, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">calendarul principal</string>
+    <string name="recap_tile_busiest_month">cea mai aglomerată lună</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">zi doar pentru tine</item>
+        <item quantity="few">zile doar pentru tine</item>
+        <item quantity="other">de zile doar pentru tine</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Anul tău %1$s</string>
+    <string name="recap_cover_line">O privire înapoi asupra anului tău</string>
+    <string name="recap_page_label">ANUL TĂU %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">oră în calendarul tău</item>
+        <item quantity="few">ore în calendarul tău</item>
+        <item quantity="other">de ore în calendarul tău</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">oră începând cu %1$s</item>
+        <item quantity="few">ore începând cu %1$s</item>
+        <item quantity="other">de ore începând cu %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">eveniment în calendarul tău</item>
+        <item quantity="few">evenimente în calendarul tău</item>
+        <item quantity="other">de evenimente în calendarul tău</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s eveniment</item>
+        <item quantity="few">%1$s evenimente</item>
+        <item quantity="other">%1$s de evenimente</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Asta înseamnă mai mult de %1$d zi</item>
+        <item quantity="few">Asta înseamnă mai mult de %1$d zile</item>
+        <item quantity="other">Asta înseamnă mai mult de %1$d de zile</item>
+    </plurals>
+    <string name="recap_hours_december">Inclusiv restul lunii decembrie.</string>
+    <string name="recap_since_body">Istoricul tău de sincronizare începe pe %1$s.</string>
+    <string name="recap_keep_full_year">Păstrează un an întreg</string>
+    <string name="recap_sync_settings">Setări sincronizare</string>
+    <string name="recap_top_calendar_title">Cel mai mult timp l-ai dedicat calendarului %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Cel mai mult timp l-ai dedicat unui singur calendar</string>
+    <string name="recap_top_calendar_next">A urmat %1$s, cu %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s a fost cea mai aglomerată lună</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Cea mai aglomerată zi: %1$s, %2$d eveniment.</item>
+        <item quantity="few">Cea mai aglomerată zi: %1$s, %2$d evenimente.</item>
+        <item quantity="other">Cea mai aglomerată zi: %1$s, %2$d de evenimente.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d dată</item>
+        <item quantity="few">%1$s, de %2$d ori</item>
+        <item quantity="other">%1$s, de %2$d de ori</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Apoi %1$s, %2$d dată.</item>
+        <item quantity="few">Apoi %1$s, de %2$d ori.</item>
+        <item quantity="other">Apoi %1$s, de %2$d de ori.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d zi</item>
+        <item quantity="few">%1$d zile</item>
+        <item quantity="other">%1$d de zile</item>
+    </plurals>
+    <string name="recap_free_days_unit">fără nimic programat</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d zi doar pentru tine</item>
+        <item quantity="few">%1$d zile doar pentru tine</item>
+        <item quantity="other">%1$d de zile doar pentru tine</item>
+    </plurals>
+    <string name="recap_free_run">Cea mai lungă perioadă: %1$s – %2$s.</string>
+    <string name="recap_last_title">Pentru un %1$s frumos!</string>
+    <string name="recap_support_title">Făcut pe telefonul tău, nu pe un server</string>
+    <string name="recap_support_detail">Fără reclame, fără urmărire. Ajută KashCal să rămână așa.</string>
+    <string name="recap_cd_calendars">Ore pe calendar: %1$s</string>
+    <string name="recap_cd_months">Evenimente pe lună: %1$s</string>
+    <string name="recap_cd_repeats">Cele mai repetate: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nou</string>
 
 </resources>

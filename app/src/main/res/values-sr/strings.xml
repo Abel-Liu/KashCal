@@ -111,6 +111,11 @@
     <string name="label_event_title">Naziv događaja</string>
     <string name="label_location">Lokacija</string>
     <string name="label_location_hint">Adresa ili veza</string>
+    <string name="location_shows_as_meeting">Приказује се као %1$s, са дугметом Придружи се</string>
+    <string name="action_join">Придружи се</string>
+    <string name="cd_join_meeting">Придружи се: %1$s</string>
+    <string name="cd_copy_link">Копирај везу</string>
+    <string name="link_copied">Веза је копирана</string>
     <string name="label_notes">Beleške</string>
     <string name="label_categories">Oznake</string>
     <string name="tags_new">Nova oznaka</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d više</string>
     <string name="tags_autocomplete_create_new">Napravi \"%1$s\"</string>
     <string name="cd_tag">Oznaka: %1$s</string>
+    <string name="tags_show_events_click_label">Prikaži događaje sa ovom oznakom</string>
+    <string name="tags_show_events">Prikaži događaje</string>
     <string name="cd_tags_move_menu">Premesti oznake</string>
     <string name="tags_move_above_notes">Premesti iznad beleški</string>
     <string name="tags_move_below_notes">Premesti ispod beleški</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Unesite 6 hex znakova (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Sve</string>
     <string name="view_week">Nedelja</string>
     <string name="view_month">Mesec</string>
     <string name="label_all_day">Ceo dan</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Prikaži sesije sinhronizacije (poslednjih 48 sati)</string>
     <string name="settings_import_subtitle">Dodaj događaje iz ICS fajla u bilo koji kalendar</string>
     <string name="settings_birthday_reminder">Podsetnik za rođendan</string>
-    <string name="settings_use_device_timezone">Koristi vremensku zonu uređaja</string>
     <string name="settings_section_calendars">Kalendari i nalozi</string>
     <string name="settings_section_appearance">Izgled</string>
     <string name="settings_section_creating_events">Podešavanja događaja</string>
@@ -464,7 +469,6 @@
     <string name="cd_recurring">Ponavljajući</string>
     <string name="cd_enabled">Omogućeno</string>
     <string name="cd_sync_error">Greška sinhronizacije</string>
-    <string name="cd_select_label">Izaberi %1$s</string>
     <string name="cd_wheel_picker">Točkić za izbor sa %1$d opcija</string>
     <string name="cd_time_entry_keyboard">Unesite tačno vreme</string>
     <string name="time_entry_dialog_title">Unesite vreme</string>
@@ -517,7 +521,6 @@
     <string name="option_saturday">Subota</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Nema pronađenih događaja</string>
     <string name="empty_no_upcoming_events">Nema predstojećih događaja</string>
     <string name="empty_no_calendars">Nema dostupnih kalendara</string>
 
@@ -836,6 +839,8 @@
     <string name="cd_pick_month_year">Izaberi mesec i godinu</string>
     <string name="cd_previous_month">Prethodni mesec</string>
     <string name="cd_next_month">Sledeći mesec</string>
+    <string name="cd_previous_day">Prethodni dan</string>
+    <string name="cd_next_day">Sledeći dan</string>
     <string name="cd_month_year_picker">Izbor meseca i godine</string>
     <string name="cd_remove_alert">Ukloni podsetnik</string>
     <string name="cd_warning">Upozorenje</string>
@@ -847,6 +852,23 @@
     <string name="label_ends">Završava se</string>
     <string name="sheet_hint_change_end">Dodirni dan da promeniš kraj</string>
     <string name="label_timezone">Vremenska zona</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Pretraži grad, državu ili zonu</string>
+    <string name="timezone_section_this_event">Ovaj događaj</string>
+    <string name="timezone_section_device">Vremenska zona uređaja</string>
+    <string name="timezone_section_recent">Nedavno</string>
+    <string name="timezone_section_all">Sve vremenske zone</string>
+    <string name="timezone_offsets_on">Pomaci na dan %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Iz kalendara: %1$s</string>
+    <string name="timezone_shown_in_device_time">Prikazano u vremenu uređaja</string>
+    <string name="timezone_loading">Učitavanje vremenskih zona…</string>
+    <string name="timezone_no_match">Nijedna vremenska zona se ne poklapa</string>
+    <string name="timezone_no_match_hint">Pokušajte sa gradom, državom ili pomakom, npr. +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Podsetnici</string>
     <string name="label_add_alert">Dodaj podsetnik</string>
     <string name="label_recurrence_never">Nikad</string>
@@ -856,7 +878,6 @@
     <string name="label_default_calendar_hint">Novi događaji će se praviti u ovom kalendaru</string>
     <string name="label_reminders_truncated">%1$d neprikazanih (%2$d ukupno, maks %3$d za izmenu)</string>
     <string name="label_found_events">Pronađeno: %1$d događaja</string>
-    <string name="placeholder_search">Pretraži…</string>
     <string name="settings_search_placeholder">Pretraži podešavanja…</string>
     <string name="settings_search_no_results">Nema podešavanja za \"%1$s\"</string>
     <string name="cd_search_settings">Pretraži podešavanja</string>
@@ -1148,6 +1169,8 @@
     <string name="event_untitled">Događaj bez naslova</string>
     <string name="recurring_this_event">Ovaj događaj</string>
     <string name="recurring_all_events">Sve događaje</string>
+    <string name="recurring_scope_move_not_expressible">Pravilo ponavljanja ne može da prati ovu promenu</string>
+    <string name="event_form_move_not_expressible">Pravilo ponavljanja ne može da prati ovu promenu. Ništa nije sačuvano.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Učesnici</string>
@@ -1218,6 +1241,74 @@
     <string name="empty_no_events_day_4">Stanje kalendara: predivno prazno.</string>
     <string name="empty_no_events_day_5">Ništa u planu. Uživaj u miru.</string>
     <string name="filter_date">Datum</string>
+    <string name="search_tab_upcoming">Budući</string>
+    <string name="search_tab_past">Prošli</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d događaj</item>
+        <item quantity="few">%1$s, %2$d događaja</item>
+        <item quantity="other">%1$s, %2$d događaja</item>
+    </plurals>
+    <string name="search_date_this_week">Ova nedelja</string>
+    <string name="search_date_this_month">Ovaj mesec</string>
+    <string name="search_date_pick">Izaberi datume…</string>
+    <string name="search_next">Sledeće: %1$s</string>
+    <string name="search_last">Poslednje: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Lokacija:</string>
+    <string name="search_reason_notes">Beleške:</string>
+    <string name="search_reason_guest">Gost:</string>
+    <string name="search_keep_typing">Nastavite da kucate za pretragu</string>
+    <string name="search_no_matches">Nema događaja za „%1$s“</string>
+    <string name="search_no_events_tagged">Nema događaja označenih „%1$s“</string>
+    <string name="search_lookback_line">Raspon sinhronizacije unazad: %1$s</string>
+    <string name="search_sync_settings">Podešavanja sinhronizacije</string>
+    <string name="cd_search_sync_settings">Otvori raspon sinhronizacije unazad</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Prikaži %d prošli događaj</item>
+        <item quantity="few">Prikaži %d prošla događaja</item>
+        <item quantity="other">Prikaži %d prošlih događaja</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">Još %d u skrivenom kalendaru</item>
+        <item quantity="few">Još %d u skrivenim kalendarima</item>
+        <item quantity="other">Još %d u skrivenim kalendarima</item>
+    </plurals>
+    <string name="search_show">Prikaži</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Prikaži %d rezultat u skrivenom kalendaru</item>
+        <item quantity="few">Prikaži %d rezultata u skrivenim kalendarima</item>
+        <item quantity="other">Prikaži %d rezultata u skrivenim kalendarima</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Prikaži %d u skrivenom kalendaru</item>
+        <item quantity="few">Prikaži %d u skrivenim kalendarima</item>
+        <item quantity="other">Prikaži %d u skrivenim kalendarima</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Uključujući %d skriveni kalendar</item>
+        <item quantity="few">Uključujući %d skrivena kalendara</item>
+        <item quantity="other">Uključujući %d skrivenih kalendara</item>
+    </plurals>
+    <string name="search_leave_out">Izostavi</string>
+    <string name="cd_search_leave_out">Izostavi skrivene kalendare</string>
+    <string name="search_hidden_calendar">%1$s · skriven</string>
+    <string name="cd_search_date_this_week">Prikaži rezultate ove nedelje</string>
+    <string name="cd_search_date_this_month">Prikaži rezultate ovog meseca</string>
+    <string name="cd_search_date_pick">Izaberi datume za pretragu</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d budući</item>
+        <item quantity="few">%d buduća</item>
+        <item quantity="other">%d budućih</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d prošli</item>
+        <item quantity="few">%d prošla</item>
+        <item quantity="other">%d prošlih</item>
+    </plurals>
+    <string name="search_no_past_events">Nema prošlih događaja</string>
+    <string name="search_no_events_in_dates">Nema događaja na ove datume</string>
     <string name="label_select_date">Izaberi datum</string>
     <string name="hint_tap_date_range">Dodirni isti datum za jedan dan ili drugi za raspon</string>
     <string name="cd_clear">Obriši</string>
@@ -1300,6 +1391,7 @@
     <string name="rrule_unit_year">Godina</string>
     <string name="cd_decrease_interval">Smanji interval</string>
     <string name="cd_increase_interval">Povećaj interval</string>
+    <string name="error_recurrence_interval_range">Unesite broj od %1$d do %2$d</string>
     <string name="rrule_starting">%1$s počev od %2$s%3$s</string>
     <string name="rrule_since">%1$s · od %2$s</string>
 
@@ -1484,6 +1576,17 @@
     <string name="ics_feed_error_access_denied">Server ovog feeda je odbio pristup.</string>
     <string name="ics_feed_error_too_large">Ovaj feed kalendara je prevelik za preuzimanje.</string>
     <string name="ics_feed_error_unreadable">Događaji iz ovog feeda ne mogu da se prikažu.</string>
+    <string name="ics_feed_error_event_not_saved">Događaj „%1$s“ nije sačuvan.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d događaj nije sačuvan.</item>
+        <item quantity="few">%1$d događaja nisu sačuvana.</item>
+        <item quantity="other">%1$d događaja nije sačuvano.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d događaj nije sačuvan, uključujući „%2$s“.</item>
+        <item quantity="few">%1$d događaja nisu sačuvana, uključujući „%2$s“.</item>
+        <item quantity="other">%1$d događaja nije sačuvano, uključujući „%2$s“.</item>
+    </plurals>
     <string name="insights_title">Uvidi</string>
     <string name="insights_period_this_week">Nedelja</string>
     <string name="insights_period_last_week">Prošla ned.</string>
@@ -1666,5 +1769,127 @@
     <string name="print_doc_page_of">Stranica %1$s od %2$s</string>
     <string name="print_doc_numbers_note">Brojevi odgovaraju detaljima, gde je svaki događaj naveden u celosti.</string>
     <string name="print_doc_times_in">Vremena prikazana u zoni %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MOJA %1$s.</string>
+    <string name="recap_persona_early_bird">Ranoranilac</string>
+    <string name="recap_persona_night_owl">Noćna ptica</string>
+    <string name="recap_persona_weekend_warrior">Ljubitelj vikenda</string>
+    <string name="recap_persona_creature_of_habit">Ljubitelj rutine</string>
+    <string name="recap_persona_juggler">Žongler</string>
+    <string name="recap_persona_free_spirit">Slobodan duh</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Ujednačen ritam</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dan je počeo pre %2$s</item>
+        <item quantity="few">%1$d dana su počela pre %2$s</item>
+        <item quantity="other">%1$d dana je počelo pre %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dan je završio posle %2$s</item>
+        <item quantity="few">%1$d dana su završila posle %2$s</item>
+        <item quantity="other">%1$d dana je završilo posle %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% vaših sati bilo je vikendom</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% vaših događaja se ponavljalo</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dan sa %2$d ili više događaja</item>
+        <item quantity="few">%1$d dana sa %2$d ili više događaja</item>
+        <item quantity="other">%1$d dana sa %2$d ili više događaja</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% vaših dana bilo je slobodno</string>
+    <string name="recap_persona_sprinter_line">%1$s: %2$s puta više od uobičajenog meseca</string>
+    <string name="recap_persona_steady_line">Svaki mesec blizu vašeg proseka</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">sat</item>
+        <item quantity="few">sata</item>
+        <item quantity="other">sati</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">događaj</item>
+        <item quantity="few">događaja</item>
+        <item quantity="other">događaja</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">glavni kalendar, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">glavni kalendar</string>
+    <string name="recap_tile_busiest_month">najzauzetiji mesec</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dan za sebe</item>
+        <item quantity="few">dana za sebe</item>
+        <item quantity="other">dana za sebe</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Vaša %1$s.</string>
+    <string name="recap_cover_line">Osvrt na vašu godinu</string>
+    <string name="recap_page_label">VAŠA %1$s.</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">sat u kalendaru</item>
+        <item quantity="few">sata u kalendaru</item>
+        <item quantity="other">sati u kalendaru</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">sat od %1$s</item>
+        <item quantity="few">sata od %1$s</item>
+        <item quantity="other">sati od %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">događaj u kalendaru</item>
+        <item quantity="few">događaja u kalendaru</item>
+        <item quantity="other">događaja u kalendaru</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s događaj</item>
+        <item quantity="few">%1$s događaja</item>
+        <item quantity="other">%1$s događaja</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">To je više od %1$d dana</item>
+        <item quantity="few">To je više od %1$d dana</item>
+        <item quantity="other">To je više od %1$d dana</item>
+    </plurals>
+    <string name="recap_hours_december">Uključujući ostatak decembra.</string>
+    <string name="recap_since_body">Istorija sinhronizacije počinje %1$s.</string>
+    <string name="recap_keep_full_year">Zadrži celu godinu</string>
+    <string name="recap_sync_settings">Podešavanja sinhronizacije</string>
+    <string name="recap_top_calendar_title">Najviše vremena otišlo je na kalendar %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Najviše vremena otišlo je na jedan kalendar</string>
+    <string name="recap_top_calendar_next">Zatim %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">Najzauzetiji mesec: %1$s</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Najzauzetiji dan: %1$s, %2$d događaj.</item>
+        <item quantity="few">Najzauzetiji dan: %1$s, %2$d događaja.</item>
+        <item quantity="other">Najzauzetiji dan: %1$s, %2$d događaja.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d put</item>
+        <item quantity="few">%1$s, %2$d puta</item>
+        <item quantity="other">%1$s, %2$d puta</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Zatim %1$s, %2$d put.</item>
+        <item quantity="few">Zatim %1$s, %2$d puta.</item>
+        <item quantity="other">Zatim %1$s, %2$d puta.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dan</item>
+        <item quantity="few">%1$d dana</item>
+        <item quantity="other">%1$d dana</item>
+    </plurals>
+    <string name="recap_free_days_unit">bez ikakvih planova</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dan za sebe</item>
+        <item quantity="few">%1$d dana za sebe</item>
+        <item quantity="other">%1$d dana za sebe</item>
+    </plurals>
+    <string name="recap_free_run">Najduži niz: od %1$s do %2$s.</string>
+    <string name="recap_last_title">Živela %1$s!</string>
+    <string name="recap_support_title">Izračunato na vašem telefonu, ne na serveru</string>
+    <string name="recap_support_detail">Bez reklama i praćenja. Pomozite da KashCal ostane takav.</string>
+    <string name="recap_cd_calendars">Sati po kalendarima: %1$s</string>
+    <string name="recap_cd_months">Događaji po mesecima: %1$s</string>
+    <string name="recap_cd_repeats">Najčešće ponavljano: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, novo</string>
 
 </resources>

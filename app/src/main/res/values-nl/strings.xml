@@ -111,6 +111,11 @@
     <string name="label_event_title">Titel van afspraak</string>
     <string name="label_location">Locatie</string>
     <string name="label_location_hint">Adres of link</string>
+    <string name="location_shows_as_meeting">Wordt getoond als %1$s, met een knop Deelnemen</string>
+    <string name="action_join">Deelnemen</string>
+    <string name="cd_join_meeting">Deelnemen aan %1$s</string>
+    <string name="cd_copy_link">Link kopiëren</string>
+    <string name="link_copied">Link gekopieerd</string>
     <string name="label_notes">Notities</string>
     <string name="label_categories">Labels</string>
     <string name="tags_new">Nieuw label</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d meer</string>
     <string name="tags_autocomplete_create_new">\"%1$s\" aanmaken</string>
     <string name="cd_tag">Label: %1$s</string>
+    <string name="tags_show_events_click_label">Afspraken met dit label weergeven</string>
+    <string name="tags_show_events">Afspraken weergeven</string>
     <string name="cd_tags_move_menu">Labels verplaatsen</string>
     <string name="tags_move_above_notes">Boven notities verplaatsen</string>
     <string name="tags_move_below_notes">Onder notities verplaatsen</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Voer 6 hex-tekens in (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Alles</string>
     <string name="view_week">Week</string>
     <string name="view_month">Maand</string>
     <string name="label_all_day">Hele dag</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Sync-sessies bekijken (afgelopen 48 uur)</string>
     <string name="settings_import_subtitle">Afspraken vanuit een ICS-bestand aan een agenda toevoegen</string>
     <string name="settings_birthday_reminder">Verjaardagsherinnering</string>
-    <string name="settings_use_device_timezone">Apparaattijdzone gebruiken</string>
     <string name="settings_section_calendars">Agenda\'s &amp; accounts</string>
     <string name="settings_section_appearance">Weergave</string>
     <string name="settings_section_creating_events">Afspraakvoorkeuren</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">Terugkerend</string>
     <string name="cd_enabled">Ingeschakeld</string>
     <string name="cd_sync_error">Synchronisatiefout</string>
-    <string name="cd_select_label">%1$s selecteren</string>
     <string name="cd_wheel_picker">Wielkiezer met %1$d opties</string>
     <string name="cd_time_entry_keyboard">Exacte tijd invoeren</string>
     <string name="time_entry_dialog_title">Tijd invoeren</string>
@@ -515,7 +519,6 @@
     <string name="option_saturday">Zaterdag</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Geen afspraken gevonden</string>
     <string name="empty_no_upcoming_events">Geen komende afspraken</string>
     <string name="empty_no_calendars">Geen agenda\'s beschikbaar</string>
 
@@ -824,6 +827,8 @@
     <string name="cd_pick_month_year">Maand en jaar kiezen</string>
     <string name="cd_previous_month">Vorige maand</string>
     <string name="cd_next_month">Volgende maand</string>
+    <string name="cd_previous_day">Vorige dag</string>
+    <string name="cd_next_day">Volgende dag</string>
     <string name="cd_month_year_picker">Maand- en jaarkiezer</string>
     <string name="cd_remove_alert">Herinnering verwijderen</string>
     <string name="cd_warning">Waarschuwing</string>
@@ -835,6 +840,23 @@
     <string name="label_ends">Eindigt</string>
     <string name="sheet_hint_change_end">Tik op een dag om het einde te wijzigen</string>
     <string name="label_timezone">Tijdzone</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Zoek stad, land of zone</string>
+    <string name="timezone_section_this_event">Deze afspraak</string>
+    <string name="timezone_section_device">Tijdzone van apparaat</string>
+    <string name="timezone_section_recent">Recent</string>
+    <string name="timezone_section_all">Alle tijdzones</string>
+    <string name="timezone_offsets_on">Tijdverschillen op %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Uit de agenda: %1$s</string>
+    <string name="timezone_shown_in_device_time">Getoond in apparaattijd</string>
+    <string name="timezone_loading">Tijdzones laden…</string>
+    <string name="timezone_no_match">Geen tijdzones gevonden</string>
+    <string name="timezone_no_match_hint">Probeer een stad, een land of een verschil zoals +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Herinneringen</string>
     <string name="label_add_alert">Herinnering toevoegen</string>
     <string name="label_recurrence_never">Nooit</string>
@@ -844,7 +866,6 @@
     <string name="label_default_calendar_hint">Nieuwe afspraken worden in deze agenda gemaakt</string>
     <string name="label_reminders_truncated">%1$d niet getoond (%2$d totaal, max %3$d bewerkbaar)</string>
     <string name="label_found_events">Gevonden: %1$d afspraken</string>
-    <string name="placeholder_search">Zoeken…</string>
     <string name="settings_search_placeholder">Instellingen zoeken…</string>
     <string name="settings_search_no_results">Geen instellingen gevonden voor \"%1$s\"</string>
     <string name="cd_search_settings">Instellingen zoeken</string>
@@ -1096,6 +1117,8 @@
     <string name="event_untitled">Afspraak zonder titel</string>
     <string name="recurring_this_event">Deze afspraak</string>
     <string name="recurring_all_events">Alle afspraken</string>
+    <string name="recurring_scope_move_not_expressible">De herhaalregel kan deze wijziging niet volgen</string>
+    <string name="event_form_move_not_expressible">De herhaalregel kan deze wijziging niet volgen. Er is niets opgeslagen.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Deelnemers</string>
@@ -1160,6 +1183,66 @@
     <string name="empty_no_events_day_4">Agendastatus: heerlijk leeg.</string>
     <string name="empty_no_events_day_5">Niets gepland. Geniet van de rust.</string>
     <string name="filter_date">Datum</string>
+    <string name="search_tab_upcoming">Komend</string>
+    <string name="search_tab_past">Voorbij</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d afspraak</item>
+        <item quantity="other">%1$s, %2$d afspraken</item>
+    </plurals>
+    <string name="search_date_this_week">Deze week</string>
+    <string name="search_date_this_month">Deze maand</string>
+    <string name="search_date_pick">Datums kiezen…</string>
+    <string name="search_next">Volgende: %1$s</string>
+    <string name="search_last">Laatste: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Locatie:</string>
+    <string name="search_reason_notes">Notities:</string>
+    <string name="search_reason_guest">Gast:</string>
+    <string name="search_keep_typing">Typ verder om te zoeken</string>
+    <string name="search_no_matches">Geen afspraken gevonden voor ‘%1$s’</string>
+    <string name="search_no_events_tagged">Geen afspraken gelabeld met ‘%1$s’</string>
+    <string name="search_lookback_line">Sync-terugblik: %1$s</string>
+    <string name="search_sync_settings">Sync-instellingen</string>
+    <string name="cd_search_sync_settings">Instelling voor sync-terugblik openen</string>
+    <plurals name="search_show_past">
+        <item quantity="one">%d afgelopen afspraak tonen</item>
+        <item quantity="other">%d afgelopen afspraken tonen</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">Nog %d in een verborgen agenda</item>
+        <item quantity="other">Nog %d in verborgen agenda\'s</item>
+    </plurals>
+    <string name="search_show">Tonen</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">%d resultaat in een verborgen agenda tonen</item>
+        <item quantity="other">%d resultaten in verborgen agenda\'s tonen</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">%d in een verborgen agenda tonen</item>
+        <item quantity="other">%d in verborgen agenda\'s tonen</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Inclusief %d verborgen agenda</item>
+        <item quantity="other">Inclusief %d verborgen agenda\'s</item>
+    </plurals>
+    <string name="search_leave_out">Weglaten</string>
+    <string name="cd_search_leave_out">Verborgen agenda\'s weglaten</string>
+    <string name="search_hidden_calendar">%1$s · verborgen</string>
+    <string name="cd_search_date_this_week">Resultaten van deze week tonen</string>
+    <string name="cd_search_date_this_month">Resultaten van deze maand tonen</string>
+    <string name="cd_search_date_pick">Datums kiezen om te zoeken</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d komend</item>
+        <item quantity="other">%d komend</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d voorbij</item>
+        <item quantity="other">%d voorbij</item>
+    </plurals>
+    <string name="search_no_past_events">Geen afgelopen afspraken</string>
+    <string name="search_no_events_in_dates">Geen afspraken op deze datums</string>
     <string name="label_select_date">Selecteer een datum</string>
     <string name="hint_tap_date_range">Tik dezelfde datum voor één dag, of een andere datum voor een bereik</string>
     <string name="cd_clear">Wissen</string>
@@ -1241,6 +1324,7 @@
     <string name="rrule_unit_year">Jaar</string>
     <string name="cd_decrease_interval">Interval verlagen</string>
     <string name="cd_increase_interval">Interval verhogen</string>
+    <string name="error_recurrence_interval_range">Voer een getal van %1$d tot %2$d in</string>
     <string name="rrule_starting">%1$s vanaf %2$s%3$s</string>
     <string name="rrule_since">%1$s · sinds %2$s</string>
 
@@ -1415,6 +1499,15 @@
     <string name="ics_feed_error_access_denied">De server van deze feed weigerde toegang.</string>
     <string name="ics_feed_error_too_large">Deze agendafeed is te groot om te downloaden.</string>
     <string name="ics_feed_error_unreadable">De afspraken van deze feed konden niet worden weergegeven.</string>
+    <string name="ics_feed_error_event_not_saved">‘%1$s’ is niet opgeslagen.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d afspraak is niet opgeslagen.</item>
+        <item quantity="other">%1$d afspraken zijn niet opgeslagen.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d afspraak is niet opgeslagen, waaronder ‘%2$s’.</item>
+        <item quantity="other">%1$d afspraken zijn niet opgeslagen, waaronder ‘%2$s’.</item>
+    </plurals>
     <string name="insights_title">Inzichten</string>
     <string name="insights_period_this_week">Week</string>
     <string name="insights_period_last_week">Vorige week</string>
@@ -1590,5 +1683,111 @@
     <string name="print_doc_page_of">Pagina %1$s van %2$s</string>
     <string name="print_doc_numbers_note">De nummers komen overeen met de details, waarin elke afspraak volledig staat.</string>
     <string name="print_doc_times_in">Tijden in %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MIJN %1$s</string>
+    <string name="recap_persona_early_bird">Vroege vogel</string>
+    <string name="recap_persona_night_owl">Nachtuil</string>
+    <string name="recap_persona_weekend_warrior">Weekendstrijder</string>
+    <string name="recap_persona_creature_of_habit">Gewoontedier</string>
+    <string name="recap_persona_juggler">Jongleur</string>
+    <string name="recap_persona_free_spirit">Vrije geest</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Gelijkmatig</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dag begon vóór %2$s</item>
+        <item quantity="other">%1$d dagen begonnen vóór %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dag liep door na %2$s</item>
+        <item quantity="other">%1$d dagen liepen door na %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% van je uren vielen in het weekend</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% van je afspraken waren herhalingen</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dag met %2$d of meer afspraken</item>
+        <item quantity="other">%1$d dagen met %2$d of meer afspraken</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% van je dagen waren vrij</string>
+    <string name="recap_persona_sprinter_line">%1$s was %2$s keer zo druk als je gewone maand</string>
+    <string name="recap_persona_steady_line">Elke maand dicht bij je gemiddelde</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">uur</item>
+        <item quantity="other">uur</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">afspraak</item>
+        <item quantity="other">afspraken</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">topagenda, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">topagenda</string>
+    <string name="recap_tile_busiest_month">drukste maand</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dag voor jezelf</item>
+        <item quantity="other">dagen voor jezelf</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Jouw %1$s</string>
+    <string name="recap_cover_line">Een terugblik op je jaar</string>
+    <string name="recap_page_label">JOUW %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">uur in je agenda</item>
+        <item quantity="other">uur in je agenda</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">uur sinds %1$s</item>
+        <item quantity="other">uur sinds %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">afspraak in je agenda</item>
+        <item quantity="other">afspraken in je agenda</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s afspraak</item>
+        <item quantity="other">%1$s afspraken</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Dat is meer dan %1$d dag</item>
+        <item quantity="other">Dat is meer dan %1$d dagen</item>
+    </plurals>
+    <string name="recap_hours_december">Inclusief de rest van december.</string>
+    <string name="recap_since_body">Je sync-periode begint op %1$s.</string>
+    <string name="recap_keep_full_year">Een heel jaar bewaren</string>
+    <string name="recap_sync_settings">Sync-instellingen</string>
+    <string name="recap_top_calendar_title">De meeste tijd ging naar %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">De meeste tijd ging naar één agenda</string>
+    <string name="recap_top_calendar_next">Daarna kwam %1$s, met %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s was je drukste maand</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Je drukste dag: %1$s, %2$d afspraak.</item>
+        <item quantity="other">Je drukste dag: %1$s, %2$d afspraken.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d keer</item>
+        <item quantity="other">%1$s, %2$d keer</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Daarna %1$s, %2$d keer.</item>
+        <item quantity="other">Daarna %1$s, %2$d keer.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagen</item>
+    </plurals>
+    <string name="recap_free_days_unit">zonder afspraken</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dag voor jezelf</item>
+        <item quantity="other">%1$d dagen voor jezelf</item>
+    </plurals>
+    <string name="recap_free_run">De langste periode: %1$s tot %2$s.</string>
+    <string name="recap_last_title">Op %1$s!</string>
+    <string name="recap_support_title">Gemaakt op je telefoon, niet op een server</string>
+    <string name="recap_support_detail">Geen advertenties, geen tracking. Help KashCal zo te houden.</string>
+    <string name="recap_cd_calendars">Uren per agenda: %1$s</string>
+    <string name="recap_cd_months">Afspraken per maand: %1$s</string>
+    <string name="recap_cd_repeats">Vaakst herhaald: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nieuw</string>
 
 </resources>

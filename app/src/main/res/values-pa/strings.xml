@@ -111,6 +111,11 @@
     <string name="label_event_title">ਘਟਨਾ ਦਾ ਸਿਰਲੇਖ</string>
     <string name="label_location">ਟਿਕਾਣਾ</string>
     <string name="label_location_hint">ਪਤਾ ਜਾਂ ਲਿੰਕ</string>
+    <string name="location_shows_as_meeting">%1$s ਵਜੋਂ ਦਿਖਦਾ ਹੈ, ਸ਼ਾਮਲ ਹੋਵੋ ਬਟਨ ਨਾਲ</string>
+    <string name="action_join">ਸ਼ਾਮਲ ਹੋਵੋ</string>
+    <string name="cd_join_meeting">%1$s ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ</string>
+    <string name="cd_copy_link">ਲਿੰਕ ਕਾਪੀ ਕਰੋ</string>
+    <string name="link_copied">ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ</string>
     <string name="label_notes">ਨੋਟਸ</string>
     <string name="label_categories">ਟੈਗ</string>
     <string name="tags_new">ਨਵਾਂ ਟੈਗ</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d ਹੋਰ</string>
     <string name="tags_autocomplete_create_new">\"%1$s\" ਬਣਾਓ</string>
     <string name="cd_tag">ਟੈਗ: %1$s</string>
+    <string name="tags_show_events_click_label">ਇਸ ਟੈਗ ਵਾਲੀਆਂ ਘਟਨਾਵਾਂ ਦਿਖਾਓ</string>
+    <string name="tags_show_events">ਘਟਨਾਵਾਂ ਦਿਖਾਓ</string>
     <string name="cd_tags_move_menu">ਟੈਗ ਲੈ ਜਾਓ</string>
     <string name="tags_move_above_notes">ਨੋਟਾਂ ਤੋਂ ਉੱਪਰ ਲੈ ਜਾਓ</string>
     <string name="tags_move_below_notes">ਨੋਟਾਂ ਤੋਂ ਹੇਠਾਂ ਲੈ ਜਾਓ</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">6 hex ਅੱਖਰ ਦਾਖ਼ਲ ਕਰੋ (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">ਸਭ</string>
     <string name="view_week">ਹਫ਼ਤਾ</string>
     <string name="view_month">ਮਹੀਨਾ</string>
     <string name="label_all_day">ਸਾਰਾ ਦਿਨ</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">ਸਿੰਕ ਸੈਸ਼ਨ ਦੇਖੋ (ਪਿਛਲੇ 48 ਘੰਟੇ)</string>
     <string name="settings_import_subtitle">ICS ਫ਼ਾਈਲ ਤੋਂ ਕਿਸੇ ਵੀ ਕੈਲੰਡਰ ਵਿੱਚ ਘਟਨਾਵਾਂ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="settings_birthday_reminder">ਜਨਮਦਿਨ ਯਾਦ-ਦਹਾਨੀ</string>
-    <string name="settings_use_device_timezone">ਡਿਵਾਈਸ ਟਾਈਮਜ਼ੋਨ ਵਰਤੋ</string>
     <string name="settings_section_calendars">ਕੈਲੰਡਰ &amp; ਖਾਤੇ</string>
     <string name="settings_section_appearance">ਦਿੱਖ</string>
     <string name="settings_section_creating_events">ਘਟਨਾ ਤਰਜੀਹਾਂ</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">ਦੁਹਰਾਉਣ ਵਾਲਾ</string>
     <string name="cd_enabled">ਸਮਰੱਥ</string>
     <string name="cd_sync_error">ਸਿੰਕ ਗਲਤੀ</string>
-    <string name="cd_select_label">%1$s ਚੁਣੋ</string>
     <string name="cd_wheel_picker">%1$d ਵਿਕਲਪਾਂ ਵਾਲਾ ਵ੍ਹੀਲ ਪਿਕਰ</string>
     <string name="cd_time_entry_keyboard">ਸਹੀ ਸਮਾਂ ਦਾਖਲ ਕਰੋ</string>
     <string name="time_entry_dialog_title">ਸਮਾਂ ਦਾਖਲ ਕਰੋ</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">ਸ਼ਨੀਵਾਰ</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">ਕੋਈ ਘਟਨਾ ਨਹੀਂ ਮਿਲੀ</string>
     <string name="empty_no_upcoming_events">ਕੋਈ ਆਉਣ ਵਾਲੀ ਘਟਨਾ ਨਹੀਂ</string>
     <string name="empty_no_calendars">ਕੋਈ ਕੈਲੰਡਰ ਉਪਲਬਧ ਨਹੀਂ</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">ਮਹੀਨਾ ਅਤੇ ਸਾਲ ਚੁਣੋ</string>
     <string name="cd_previous_month">ਪਿਛਲਾ ਮਹੀਨਾ</string>
     <string name="cd_next_month">ਅਗਲਾ ਮਹੀਨਾ</string>
+    <string name="cd_previous_day">ਪਿਛਲਾ ਦਿਨ</string>
+    <string name="cd_next_day">ਅਗਲਾ ਦਿਨ</string>
     <string name="cd_month_year_picker">ਮਹੀਨਾ ਅਤੇ ਸਾਲ ਚੋਣਕਾਰ</string>
     <string name="cd_remove_alert">ਚੇਤਾਵਨੀ ਹਟਾਓ</string>
     <string name="cd_warning">ਚੇਤਾਵਨੀ</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ</string>
     <string name="sheet_hint_change_end">ਅੰਤ ਬਦਲਣ ਲਈ ਕਿਸੇ ਦਿਨ \'ਤੇ ਟੈਪ ਕਰੋ</string>
     <string name="label_timezone">ਸਮਾਂ ਖੇਤਰ</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">ਸ਼ਹਿਰ, ਦੇਸ਼ ਜਾਂ ਖੇਤਰ ਖੋਜੋ</string>
+    <string name="timezone_section_this_event">ਇਹ ਘਟਨਾ</string>
+    <string name="timezone_section_device">ਡਿਵਾਈਸ ਦਾ ਸਮਾਂ ਖੇਤਰ</string>
+    <string name="timezone_section_recent">ਹਾਲੀਆ</string>
+    <string name="timezone_section_all">ਸਾਰੇ ਸਮਾਂ ਖੇਤਰ</string>
+    <string name="timezone_offsets_on">%1$s ਨੂੰ ਆਫ਼ਸੈੱਟ</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">ਕੈਲੰਡਰ ਤੋਂ: %1$s</string>
+    <string name="timezone_shown_in_device_time">ਡਿਵਾਈਸ ਦੇ ਸਮੇਂ ਵਿੱਚ ਦਿਖਾਇਆ ਗਿਆ</string>
+    <string name="timezone_loading">ਸਮਾਂ ਖੇਤਰ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…</string>
+    <string name="timezone_no_match">ਕੋਈ ਸਮਾਂ ਖੇਤਰ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ</string>
+    <string name="timezone_no_match_hint">ਕੋਈ ਸ਼ਹਿਰ, ਦੇਸ਼ ਜਾਂ +5:30 ਵਰਗਾ ਆਫ਼ਸੈੱਟ ਅਜ਼ਮਾਓ</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">ਚੇਤਾਵਨੀਆਂ</string>
     <string name="label_add_alert">ਚੇਤਾਵਨੀ ਜੋੜੋ</string>
     <string name="label_recurrence_never">ਕਦੇ ਨਹੀਂ</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">ਨਵੀਆਂ ਘਟਨਾਵਾਂ ਇਸ ਕੈਲੰਡਰ ਵਿੱਚ ਬਣਾਈਆਂ ਜਾਣਗੀਆਂ</string>
     <string name="label_reminders_truncated">%1$d ਨਹੀਂ ਦਿਖਾਈਆਂ (%2$d ਕੁੱਲ, ਅਧਿਕਤਮ %3$d ਸੰਪਾਦਨਯੋਗ)</string>
     <string name="label_found_events">ਮਿਲੀਆਂ: %1$d ਘਟਨਾਵਾਂ</string>
-    <string name="placeholder_search">ਖੋਜੋ…</string>
     <string name="settings_search_placeholder">ਸੈਟਿੰਗਾਂ ਖੋਜੋ…</string>
     <string name="settings_search_no_results">\"%1$s\" ਲਈ ਕੋਈ ਸੈਟਿੰਗ ਨਹੀਂ ਮਿਲੀ</string>
     <string name="cd_search_settings">ਸੈਟਿੰਗਾਂ ਖੋਜੋ</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">ਬਿਨਾਂ ਸਿਰਲੇਖ ਵਾਲੀ ਘਟਨਾ</string>
     <string name="recurring_this_event">ਇਹ ਘਟਨਾ</string>
     <string name="recurring_all_events">ਸਾਰੀਆਂ ਘਟਨਾਵਾਂ</string>
+    <string name="recurring_scope_move_not_expressible">ਦੁਹਰਾਉਣ ਦਾ ਨਿਯਮ ਇਸ ਬਦਲਾਅ ਨੂੰ ਨਹੀਂ ਅਪਣਾ ਸਕਦਾ</string>
+    <string name="event_form_move_not_expressible">ਦੁਹਰਾਉਣ ਦਾ ਨਿਯਮ ਇਸ ਬਦਲਾਅ ਨੂੰ ਨਹੀਂ ਅਪਣਾ ਸਕਦਾ। ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਹੋਇਆ।</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">ਹਾਜ਼ਰੀਨ</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">ਕੈਲੰਡਰ ਦੀ ਹਾਲਤ: ਸ਼ਾਨਦਾਰ ਢੰਗ ਨਾਲ ਖਾਲੀ।</string>
     <string name="empty_no_events_day_5">ਕੁਝ ਵੀ ਯੋਜਨਾਬੱਧ ਨਹੀਂ। ਸ਼ਾਂਤੀ ਦਾ ਆਨੰਦ ਲਓ।</string>
     <string name="filter_date">ਮਿਤੀ</string>
+    <string name="search_tab_upcoming">ਆਗਾਮੀ</string>
+    <string name="search_tab_past">ਪਿਛਲੇ</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d ਘਟਨਾ</item>
+        <item quantity="other">%1$s, %2$d ਘਟਨਾਵਾਂ</item>
+    </plurals>
+    <string name="search_date_this_week">ਇਸ ਹਫ਼ਤੇ</string>
+    <string name="search_date_this_month">ਇਸ ਮਹੀਨੇ</string>
+    <string name="search_date_pick">ਮਿਤੀਆਂ ਚੁਣੋ…</string>
+    <string name="search_next">ਅਗਲੀ: %1$s</string>
+    <string name="search_last">ਪਿਛਲੀ: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">ਟਿਕਾਣਾ:</string>
+    <string name="search_reason_notes">ਨੋਟਸ:</string>
+    <string name="search_reason_guest">ਮਹਿਮਾਨ:</string>
+    <string name="search_keep_typing">ਖੋਜਣ ਲਈ ਟਾਈਪ ਕਰਦੇ ਰਹੋ</string>
+    <string name="search_no_matches">“%1$s” ਨਾਲ ਕੋਈ ਘਟਨਾ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ</string>
+    <string name="search_no_events_tagged">“%1$s” ਟੈਗ ਵਾਲੀ ਕੋਈ ਘਟਨਾ ਨਹੀਂ</string>
+    <string name="search_lookback_line">ਸਿੰਕ ਲੁੱਕਬੈਕ: %1$s</string>
+    <string name="search_sync_settings">ਸਿੰਕ ਸੈਟਿੰਗਾਂ</string>
+    <string name="cd_search_sync_settings">ਸਿੰਕ ਲੁੱਕਬੈਕ ਸੈਟਿੰਗ ਖੋਲ੍ਹੋ</string>
+    <plurals name="search_show_past">
+        <item quantity="one">%d ਪਿਛਲੀ ਘਟਨਾ ਦਿਖਾਓ</item>
+        <item quantity="other">%d ਪਿਛਲੀਆਂ ਘਟਨਾਵਾਂ ਦਿਖਾਓ</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">ਲੁਕੇ ਕੈਲੰਡਰ ਵਿੱਚ %d ਹੋਰ</item>
+        <item quantity="other">ਲੁਕੇ ਕੈਲੰਡਰਾਂ ਵਿੱਚ %d ਹੋਰ</item>
+    </plurals>
+    <string name="search_show">ਦਿਖਾਓ</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">ਲੁਕੇ ਕੈਲੰਡਰ ਵਿੱਚ %d ਮੇਲ ਦਿਖਾਓ</item>
+        <item quantity="other">ਲੁਕੇ ਕੈਲੰਡਰਾਂ ਵਿੱਚ %d ਮੇਲ ਦਿਖਾਓ</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">ਲੁਕੇ ਕੈਲੰਡਰ ਵਿੱਚ %d ਦਿਖਾਓ</item>
+        <item quantity="other">ਲੁਕੇ ਕੈਲੰਡਰਾਂ ਵਿੱਚ %d ਦਿਖਾਓ</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">%d ਲੁਕੇ ਕੈਲੰਡਰ ਸਮੇਤ</item>
+        <item quantity="other">%d ਲੁਕੇ ਕੈਲੰਡਰਾਂ ਸਮੇਤ</item>
+    </plurals>
+    <string name="search_leave_out">ਛੱਡੋ</string>
+    <string name="cd_search_leave_out">ਲੁਕੇ ਕੈਲੰਡਰ ਛੱਡੋ</string>
+    <string name="search_hidden_calendar">%1$s · ਲੁਕਿਆ</string>
+    <string name="cd_search_date_this_week">ਇਸ ਹਫ਼ਤੇ ਦੇ ਮੇਲ ਦਿਖਾਓ</string>
+    <string name="cd_search_date_this_month">ਇਸ ਮਹੀਨੇ ਦੇ ਮੇਲ ਦਿਖਾਓ</string>
+    <string name="cd_search_date_pick">ਖੋਜਣ ਲਈ ਮਿਤੀਆਂ ਚੁਣੋ</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d ਆਗਾਮੀ</item>
+        <item quantity="other">%d ਆਗਾਮੀ</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d ਪਿਛਲੀ</item>
+        <item quantity="other">%d ਪਿਛਲੀਆਂ</item>
+    </plurals>
+    <string name="search_no_past_events">ਕੋਈ ਪਿਛਲੀ ਘਟਨਾ ਨਹੀਂ</string>
+    <string name="search_no_events_in_dates">ਇਨ੍ਹਾਂ ਮਿਤੀਆਂ ’ਤੇ ਕੋਈ ਘਟਨਾ ਨਹੀਂ</string>
     <string name="label_select_date">ਮਿਤੀ ਚੁਣੋ</string>
     <string name="hint_tap_date_range">ਇੱਕ ਦਿਨ ਲਈ ਉਹੀ ਮਿਤੀ ਟੈਪ ਕਰੋ, ਜਾਂ ਸੀਮਾ ਲਈ ਹੋਰ ਮਿਤੀ</string>
     <string name="cd_clear">ਸਾਫ਼</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">ਸਾਲ</string>
     <string name="cd_decrease_interval">ਅੰਤਰਾਲ ਘਟਾਓ</string>
     <string name="cd_increase_interval">ਅੰਤਰਾਲ ਵਧਾਓ</string>
+    <string name="error_recurrence_interval_range">%1$d ਤੋਂ %2$d ਤੱਕ ਕੋਈ ਨੰਬਰ ਦਾਖਲ ਕਰੋ</string>
     <string name="rrule_starting">%1$s %2$s ਤੋਂ ਸ਼ੁਰੂ%3$s</string>
     <string name="rrule_since">%1$s · %2$s ਤੋਂ</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">ਇਸ ਫੀਡ ਦੇ ਸਰਵਰ ਨੇ ਪਹੁੰਚ ਤੋਂ ਇਨਕਾਰ ਕਰ ਦਿੱਤਾ।</string>
     <string name="ics_feed_error_too_large">ਇਹ ਕੈਲੰਡਰ ਫੀਡ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ।</string>
     <string name="ics_feed_error_unreadable">ਇਸ ਫੀਡ ਦੀਆਂ ਘਟਨਾਵਾਂ ਦਿਖਾਈਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ।</string>
+    <string name="ics_feed_error_event_not_saved">“%1$s” ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੋਇਆ।</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d ਘਟਨਾ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਗਈ।</item>
+        <item quantity="other">%1$d ਘਟਨਾਵਾਂ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀਆਂ ਗਈਆਂ।</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">“%2$s” ਸਮੇਤ %1$d ਘਟਨਾ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਗਈ।</item>
+        <item quantity="other">“%2$s” ਸਮੇਤ %1$d ਘਟਨਾਵਾਂ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀਆਂ ਗਈਆਂ।</item>
+    </plurals>
     <string name="insights_title">ਸੂਝ</string>
     <string name="insights_period_this_week">ਹਫ਼ਤਾ</string>
     <string name="insights_period_last_week">ਪਿਛਲਾ ਹਫ਼ਤਾ</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">%2$s ਵਿੱਚੋਂ ਪੰਨਾ %1$s</string>
     <string name="print_doc_numbers_note">ਨੰਬਰ ਵੇਰਵਿਆਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਹਨ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਹਰ ਘਟਨਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਦਿੱਤੀ ਗਈ ਹੈ।</string>
     <string name="print_doc_times_in">ਸਮਾਂ %1$s ਵਿੱਚ ਦਿਖਾਇਆ ਗਿਆ ਹੈ</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ਮੇਰਾ %1$s</string>
+    <string name="recap_persona_early_bird">ਤੜਕੇ ਉੱਠਣ ਵਾਲੇ</string>
+    <string name="recap_persona_night_owl">ਦੇਰ ਰਾਤ ਤੱਕ ਸਰਗਰਮ</string>
+    <string name="recap_persona_weekend_warrior">ਹਫ਼ਤੇ ਦੇ ਅੰਤ ਦੇ ਸ਼ੌਕੀਨ</string>
+    <string name="recap_persona_creature_of_habit">ਆਦਤਾਂ ਦੇ ਪੱਕੇ</string>
+    <string name="recap_persona_juggler">ਕਈ ਕੰਮ ਸੰਭਾਲਣ ਵਾਲੇ</string>
+    <string name="recap_persona_free_spirit">ਆਜ਼ਾਦ ਰੂਹ</string>
+    <string name="recap_persona_sprinter">ਝਟਕੇ ਨਾਲ ਕੰਮ ਕਰਨ ਵਾਲੇ</string>
+    <string name="recap_persona_steady">ਇੱਕਸਾਰ ਰਫ਼ਤਾਰ</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d ਦਿਨ %2$s ਤੋਂ ਪਹਿਲਾਂ ਸ਼ੁਰੂ ਹੋਇਆ</item>
+        <item quantity="other">%1$d ਦਿਨ %2$s ਤੋਂ ਪਹਿਲਾਂ ਸ਼ੁਰੂ ਹੋਏ</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d ਦਿਨ %2$s ਤੋਂ ਬਾਅਦ ਤੱਕ ਚੱਲਿਆ</item>
+        <item quantity="other">%1$d ਦਿਨ %2$s ਤੋਂ ਬਾਅਦ ਤੱਕ ਚੱਲੇ</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">ਤੁਹਾਡੇ %1$d%% ਘੰਟੇ ਹਫ਼ਤੇ ਦੇ ਅੰਤ ਵਿੱਚ ਸਨ</string>
+    <string name="recap_persona_creature_of_habit_line">ਤੁਹਾਡੀਆਂ %1$d%% ਘਟਨਾਵਾਂ ਦੁਹਰਾਈਆਂ ਗਈਆਂ ਸਨ</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d ਜਾਂ ਵੱਧ ਘਟਨਾਵਾਂ ਵਾਲਾ %1$d ਦਿਨ</item>
+        <item quantity="other">%2$d ਜਾਂ ਵੱਧ ਘਟਨਾਵਾਂ ਵਾਲੇ %1$d ਦਿਨ</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">ਤੁਹਾਡੇ %1$d%% ਦਿਨ ਖਾਲੀ ਸਨ</string>
+    <string name="recap_persona_sprinter_line">%1$s ਤੁਹਾਡੇ ਆਮ ਮਹੀਨੇ ਨਾਲੋਂ %2$s ਗੁਣਾ ਸੀ</string>
+    <string name="recap_persona_steady_line">ਹਰ ਮਹੀਨਾ ਤੁਹਾਡੇ ਆਮ ਦੇ ਨੇੜੇ</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ਘੰਟਾ</item>
+        <item quantity="other">ਘੰਟੇ</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">ਘਟਨਾ</item>
+        <item quantity="other">ਘਟਨਾਵਾਂ</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ਸਿਖਰਲਾ ਕੈਲੰਡਰ, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ਸਿਖਰਲਾ ਕੈਲੰਡਰ</string>
+    <string name="recap_tile_busiest_month">ਸਭ ਤੋਂ ਰੁਝੇਵੇਂ ਵਾਲਾ ਮਹੀਨਾ</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">ਆਪਣੇ ਲਈ ਦਿਨ</item>
+        <item quantity="other">ਆਪਣੇ ਲਈ ਦਿਨ</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">ਤੁਹਾਡਾ %1$s</string>
+    <string name="recap_cover_line">ਤੁਹਾਡੇ ਸਾਲ ਉੱਤੇ ਇੱਕ ਝਾਤ</string>
+    <string name="recap_page_label">ਤੁਹਾਡਾ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ਤੁਹਾਡੇ ਕੈਲੰਡਰ ਵਿੱਚ ਘੰਟਾ</item>
+        <item quantity="other">ਤੁਹਾਡੇ ਕੈਲੰਡਰ ਵਿੱਚ ਘੰਟੇ</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">%1$s ਤੋਂ ਘੰਟਾ</item>
+        <item quantity="other">%1$s ਤੋਂ ਘੰਟੇ</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">ਤੁਹਾਡੇ ਕੈਲੰਡਰ ਵਿੱਚ ਘਟਨਾ</item>
+        <item quantity="other">ਤੁਹਾਡੇ ਕੈਲੰਡਰ ਵਿੱਚ ਘਟਨਾਵਾਂ</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s ਘਟਨਾ</item>
+        <item quantity="other">%1$s ਘਟਨਾਵਾਂ</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">ਇਹ %1$d ਦਿਨ ਤੋਂ ਵੱਧ ਹੈ</item>
+        <item quantity="other">ਇਹ %1$d ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਹੈ</item>
+    </plurals>
+    <string name="recap_hours_december">ਦਸੰਬਰ ਦੇ ਬਾਕੀ ਦਿਨਾਂ ਸਮੇਤ।</string>
+    <string name="recap_since_body">ਤੁਹਾਡਾ ਸਿੰਕ ਇਤਿਹਾਸ %1$s ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।</string>
+    <string name="recap_keep_full_year">ਪੂਰਾ ਸਾਲ ਰੱਖੋ</string>
+    <string name="recap_sync_settings">ਸਿੰਕ ਸੈਟਿੰਗਾਂ</string>
+    <string name="recap_top_calendar_title">ਤੁਹਾਡਾ ਜ਼ਿਆਦਾਤਰ ਸਮਾਂ %1$s ਨੂੰ ਗਿਆ</string>
+    <string name="recap_top_calendar_title_unnamed">ਤੁਹਾਡਾ ਜ਼ਿਆਦਾਤਰ ਸਮਾਂ ਇੱਕ ਕੈਲੰਡਰ ਨੂੰ ਗਿਆ</string>
+    <string name="recap_top_calendar_next">ਅਗਲਾ %1$s ਸੀ, %2$d%% ਨਾਲ।</string>
+    <string name="recap_busiest_month_title">%1$s ਤੁਹਾਡਾ ਸਭ ਤੋਂ ਰੁਝੇਵੇਂ ਵਾਲਾ ਮਹੀਨਾ ਸੀ</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">ਤੁਹਾਡਾ ਸਭ ਤੋਂ ਰੁਝੇਵੇਂ ਵਾਲਾ ਦਿਨ: %1$s, %2$d ਘਟਨਾ।</item>
+        <item quantity="other">ਤੁਹਾਡਾ ਸਭ ਤੋਂ ਰੁਝੇਵੇਂ ਵਾਲਾ ਦਿਨ: %1$s, %2$d ਘਟਨਾਵਾਂ।</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d ਵਾਰ</item>
+        <item quantity="other">%1$s, %2$d ਵਾਰ</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">ਫਿਰ %1$s, %2$d ਵਾਰ।</item>
+        <item quantity="other">ਫਿਰ %1$s, %2$d ਵਾਰ।</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d ਦਿਨ</item>
+        <item quantity="other">%1$d ਦਿਨ</item>
+    </plurals>
+    <string name="recap_free_days_unit">ਬਿਨਾਂ ਕਿਸੇ ਯੋਜਨਾ ਦੇ</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">ਆਪਣੇ ਲਈ %1$d ਦਿਨ</item>
+        <item quantity="other">ਆਪਣੇ ਲਈ %1$d ਦਿਨ</item>
+    </plurals>
+    <string name="recap_free_run">ਸਭ ਤੋਂ ਲੰਮਾ ਸਮਾਂ: %1$s ਤੋਂ %2$s ਤੱਕ।</string>
+    <string name="recap_last_title">%1$s ਲਈ ਸ਼ੁਭਕਾਮਨਾਵਾਂ</string>
+    <string name="recap_support_title">ਸਰਵਰ ਉੱਤੇ ਨਹੀਂ, ਤੁਹਾਡੇ ਫ਼ੋਨ ਉੱਤੇ ਬਣਾਇਆ ਗਿਆ</string>
+    <string name="recap_support_detail">ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਕੋਈ ਟਰੈਕਿੰਗ ਨਹੀਂ। KashCal ਨੂੰ ਇੰਝ ਹੀ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰੋ।</string>
+    <string name="recap_cd_calendars">ਕੈਲੰਡਰ ਮੁਤਾਬਕ ਘੰਟੇ: %1$s</string>
+    <string name="recap_cd_months">ਮਹੀਨੇ ਮੁਤਾਬਕ ਘਟਨਾਵਾਂ: %1$s</string>
+    <string name="recap_cd_repeats">ਸਭ ਤੋਂ ਵੱਧ ਦੁਹਰਾਈਆਂ: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ਨਵਾਂ</string>
 
 </resources>

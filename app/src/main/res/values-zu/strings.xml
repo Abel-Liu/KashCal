@@ -111,6 +111,11 @@
     <string name="label_event_title">Isihloko somcimbi</string>
     <string name="label_location">Indawo</string>
     <string name="label_location_hint">Ikheli noma isixhumanisi</string>
+    <string name="location_shows_as_meeting">Kuboniswa njenge-%1$s, nenkinobho ethi Joyina</string>
+    <string name="action_join">Joyina</string>
+    <string name="cd_join_meeting">Joyina i-%1$s</string>
+    <string name="cd_copy_link">Kopisha ilinki</string>
+    <string name="link_copied">Ilinki ikopishiwe</string>
     <string name="label_notes">Amanothi</string>
     <string name="label_categories">Amathegi</string>
     <string name="tags_new">Ithegi elisha</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d okuningi</string>
     <string name="tags_autocomplete_create_new">Dala \"%1$s\"</string>
     <string name="cd_tag">Ithegi: %1$s</string>
+    <string name="tags_show_events_click_label">Bonisa imicimbi enale thegi</string>
+    <string name="tags_show_events">Bonisa imicimbi</string>
     <string name="cd_tags_move_menu">Hambisa amathegi</string>
     <string name="tags_move_above_notes">Hambisa ngenhla kwamanothi</string>
     <string name="tags_move_below_notes">Hambisa ngezansi kwamanothi</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Faka izinhlamvu ze-hex eziyi-6 (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Konke</string>
     <string name="view_week">Isonto</string>
     <string name="view_month">Inyanga</string>
     <string name="label_all_day">Usuku lonke</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Buka izinhlelo zokuvumelanisa (amahora angama-48 edlule)</string>
     <string name="settings_import_subtitle">Engeza imicimbi esuka efayeleni le-ICS kunoma yiliphi ikhalenda</string>
     <string name="settings_birthday_reminder">Isikhumbuzi Sosuku Lokuzalwa</string>
-    <string name="settings_use_device_timezone">Sebenzisa indawo yesikhathi yedivayisi</string>
     <string name="settings_section_calendars">Amakhalenda &amp; ama-akhawunti</string>
     <string name="settings_section_appearance">Ukubonakala</string>
     <string name="settings_section_creating_events">Okuncamelayo komcimbi</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">Okuphindaphindayo</string>
     <string name="cd_enabled">Kunikwe amandla</string>
     <string name="cd_sync_error">Iphutha lokuvumelanisa</string>
-    <string name="cd_select_label">Khetha %1$s</string>
     <string name="cd_wheel_picker">Isondo sokukhetha esinezinketho ezingu-%1$d</string>
     <string name="cd_time_entry_keyboard">Faka isikhathi esiqondile</string>
     <string name="time_entry_dialog_title">Faka isikhathi</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">UMgqibelo</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Ayikho imicimbi etholakele</string>
     <string name="empty_no_upcoming_events">Ayikho imicimbi ezayo</string>
     <string name="empty_no_calendars">Awekho amakhalenda atholakalayo</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">Khetha inyanga nonyaka</string>
     <string name="cd_previous_month">Inyanga edlule</string>
     <string name="cd_next_month">Inyanga ezayo</string>
+    <string name="cd_previous_day">Usuku olwedlule</string>
+    <string name="cd_next_day">Usuku olulandelayo</string>
     <string name="cd_month_year_picker">Isikhethi senyanga nonyaka</string>
     <string name="cd_remove_alert">Susa isexwayiso</string>
     <string name="cd_warning">Isexwayiso</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">Kuphela</string>
     <string name="sheet_hint_change_end">Thepha usuku ukuze ushintshe ukuphela</string>
     <string name="label_timezone">Indawo yesikhathi</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Sesha idolobha, izwe noma indawo</string>
+    <string name="timezone_section_this_event">Lo mcimbi</string>
+    <string name="timezone_section_device">Indawo yesikhathi yedivayisi</string>
+    <string name="timezone_section_recent">Zakamuva</string>
+    <string name="timezone_section_all">Zonke izindawo zesikhathi</string>
+    <string name="timezone_offsets_on">Umehluko ngo-%1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Kusuka ekhalendeni: %1$s</string>
+    <string name="timezone_shown_in_device_time">Kuboniswa ngesikhathi sedivayisi</string>
+    <string name="timezone_loading">Ilayisha izindawo zesikhathi…</string>
+    <string name="timezone_no_match">Ayikho indawo yesikhathi efanayo</string>
+    <string name="timezone_no_match_hint">Zama idolobha, izwe noma umehluko onjengo-+5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Izexwayiso</string>
     <string name="label_add_alert">Engeza Isexwayiso</string>
     <string name="label_recurrence_never">Akusoze</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">Imicimbi emisha izokwenziwa kule khalenda</string>
     <string name="label_reminders_truncated">%1$d akuboniswanga (%2$d esiphelele, okuningi %3$d okuhlelekayo)</string>
     <string name="label_found_events">Kutholwe: imicimbi engu-%1$d</string>
-    <string name="placeholder_search">Sesha…</string>
     <string name="settings_search_placeholder">Sesha izilungiselelo…</string>
     <string name="settings_search_no_results">Azikho izilungiselelo ezitholakele ze-\"%1$s\"</string>
     <string name="cd_search_settings">Sesha izilungiselelo</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">Umcimbi ongenasihloko</string>
     <string name="recurring_this_event">Lo mcimbi</string>
     <string name="recurring_all_events">Yonke imicimbi</string>
+    <string name="recurring_scope_move_not_expressible">Umthetho wokuphinda awukwazi ukulandela lolu shintsho</string>
+    <string name="event_form_move_not_expressible">Umthetho wokuphinda awukwazi ukulandela lolu shintsho. Akukho okulondoloziwe.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Abazohambela</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">Isimo sekhalenda: singenalutho ngendlela emnandi.</string>
     <string name="empty_no_events_day_5">Akukho okuhleliwe. Jabulela ukuthula.</string>
     <string name="filter_date">Usuku</string>
+    <string name="search_tab_upcoming">Okuzayo</string>
+    <string name="search_tab_past">Okudlule</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d umcimbi</item>
+        <item quantity="other">%1$s, %2$d imicimbi</item>
+    </plurals>
+    <string name="search_date_this_week">Leli viki</string>
+    <string name="search_date_this_month">Le nyanga</string>
+    <string name="search_date_pick">Khetha izinsuku…</string>
+    <string name="search_next">Okulandelayo: %1$s</string>
+    <string name="search_last">Okokugcina: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Indawo:</string>
+    <string name="search_reason_notes">Amanothi:</string>
+    <string name="search_reason_guest">Isivakashi:</string>
+    <string name="search_keep_typing">Qhubeka uthayipha ukuze useshe</string>
+    <string name="search_no_matches">Ayikho imicimbi efana no-“%1$s”</string>
+    <string name="search_no_events_tagged">Ayikho imicimbi enethegi elingu-“%1$s”</string>
+    <string name="search_lookback_line">Ukubheka Emuva Kokuvumelanisa: %1$s</string>
+    <string name="search_sync_settings">Izilungiselelo zokuvumelanisa</string>
+    <string name="cd_search_sync_settings">Vula isilungiselelo sokubheka emuva kokuvumelanisa</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Bonisa umcimbi odlule o-%d</item>
+        <item quantity="other">Bonisa imicimbi edlule engu-%d</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">%d okunye kukhalenda efihliwe</item>
+        <item quantity="other">%d okunye kumakhalenda afihliwe</item>
+    </plurals>
+    <string name="search_show">Bonisa</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Bonisa okufanayo okungu-%d kukhalenda efihliwe</item>
+        <item quantity="other">Bonisa okufanayo okungu-%d kumakhalenda afihliwe</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Bonisa %d kukhalenda efihliwe</item>
+        <item quantity="other">Bonisa %d kumakhalenda afihliwe</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Kufaka phakathi ikhalenda efihliwe engu-%d</item>
+        <item quantity="other">Kufaka phakathi amakhalenda afihliwe angu-%d</item>
+    </plurals>
+    <string name="search_leave_out">Shiya</string>
+    <string name="cd_search_leave_out">Shiya amakhalenda afihliwe</string>
+    <string name="search_hidden_calendar">%1$s · kufihliwe</string>
+    <string name="cd_search_date_this_week">Bonisa okufanayo kuleli viki</string>
+    <string name="cd_search_date_this_month">Bonisa okufanayo kule nyanga</string>
+    <string name="cd_search_date_pick">Khetha izinsuku zokusesha</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d okuzayo</item>
+        <item quantity="other">%d okuzayo</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d okudlule</item>
+        <item quantity="other">%d okudlule</item>
+    </plurals>
+    <string name="search_no_past_events">Ayikho imicimbi edlule</string>
+    <string name="search_no_events_in_dates">Ayikho imicimbi kulezi zinsuku</string>
     <string name="label_select_date">Khetha usuku</string>
     <string name="hint_tap_date_range">Thepha usuku olufanayo losuku olulodwa, noma olunye usuku lebanga</string>
     <string name="cd_clear">Sula</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">Unyaka</string>
     <string name="cd_decrease_interval">Nciphisa isikhala</string>
     <string name="cd_increase_interval">Khulisa isikhala</string>
+    <string name="error_recurrence_interval_range">Faka inombolo esuka ku-%1$d kuya ku-%2$d</string>
     <string name="rrule_starting">%1$s kuqala ngo-%2$s%3$s</string>
     <string name="rrule_since">%1$s · kusukela ngo-%2$s</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">Iseva yale fidi yenqabe ukufinyelela.</string>
     <string name="ics_feed_error_too_large">Le fidi yekhalenda inkulu kakhulu ukuthi ingalandwa.</string>
     <string name="ics_feed_error_unreadable">Imicimbi yale fidi ayikwazanga ukuboniswa.</string>
+    <string name="ics_feed_error_event_not_saved">Umcimbi “%1$s” awugcinwanga.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">Umcimbi ongu-%1$d awugcinwanga.</item>
+        <item quantity="other">Imicimbi engu-%1$d ayigcinwanga.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">Umcimbi ongu-%1$d awugcinwanga, kufaka phakathi i-“%2$s”.</item>
+        <item quantity="other">Imicimbi engu-%1$d ayigcinwanga, kufaka phakathi i-“%2$s”.</item>
+    </plurals>
     <string name="insights_title">Ukuqonda</string>
     <string name="insights_period_this_week">Isonto</string>
     <string name="insights_period_last_week">Isonto eledlule</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">Ikhasi %1$s kwangu-%2$s</string>
     <string name="print_doc_numbers_note">Izinombolo zifana nemininingwane, ebala wonke umcimbi ngokugcwele.</string>
     <string name="print_doc_times_in">Izikhathi ziboniswa ku-%1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">I-%1$s YAMI</string>
+    <string name="recap_persona_early_bird">Ovuka ekuseni</string>
+    <string name="recap_persona_night_owl">Umuntu wasebusuku</string>
+    <string name="recap_persona_weekend_warrior">Iqhawe lezimpelasonto</string>
+    <string name="recap_persona_creature_of_habit">Umuntu wemikhuba</string>
+    <string name="recap_persona_juggler">Ophatha okuningi</string>
+    <string name="recap_persona_free_spirit">Umoya okhululekile</string>
+    <string name="recap_persona_sprinter">Osebenza ngamagagasi</string>
+    <string name="recap_persona_steady">Uzinzile</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d usuku luqale ngaphambi kuka-%2$s</item>
+        <item quantity="other">%1$d izinsuku ziqale ngaphambi kuka-%2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d usuku ludlule u-%2$s</item>
+        <item quantity="other">%1$d izinsuku zidlule u-%2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% wamahora akho ubusezimpelasonto</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% wemicimbi yakho ubuphindaphindwa</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d usuku olunemicimbi engu-%2$d noma ngaphezulu</item>
+        <item quantity="other">%1$d izinsuku ezinemicimbi engu-%2$d noma ngaphezulu</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% wezinsuku zakho ubukhululekile</string>
+    <string name="recap_persona_sprinter_line">U-%1$s ubephindwe ka-%2$s kunenyanga yakho evamile</string>
+    <string name="recap_persona_steady_line">Yonke inyanga iseduze nokuvamile kwakho</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">ihora</item>
+        <item quantity="other">amahora</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">umcimbi</item>
+        <item quantity="other">imicimbi</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ikhalenda eliphezulu, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ikhalenda eliphezulu</string>
+    <string name="recap_tile_busiest_month">inyanga ematasa kakhulu</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">usuku olwakho</item>
+        <item quantity="other">izinsuku ezakho</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">I-%1$s yakho</string>
+    <string name="recap_cover_line">Ukubheka emuva unyaka wakho</string>
+    <string name="recap_page_label">I-%1$s YAKHO</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ihora ekhalendeni lakho</item>
+        <item quantity="other">amahora ekhalendeni lakho</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">ihora kusukela ngo-%1$s</item>
+        <item quantity="other">amahora kusukela ngo-%1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">umcimbi ekhalendeni lakho</item>
+        <item quantity="other">imicimbi ekhalendeni lakho</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s umcimbi</item>
+        <item quantity="other">%1$s imicimbi</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Lokho kungaphezu kosuku olu-%1$d</item>
+        <item quantity="other">Lokho kungaphezu kwezinsuku ezingu-%1$d</item>
+    </plurals>
+    <string name="recap_hours_december">Kufaka phakathi okusele kuDisemba.</string>
+    <string name="recap_since_body">Umlando wakho wokuvumelanisa uqala ngo-%1$s.</string>
+    <string name="recap_keep_full_year">Gcina unyaka ophelele</string>
+    <string name="recap_sync_settings">Izilungiselelo zokuvumelanisa</string>
+    <string name="recap_top_calendar_title">Isikhathi sakho esiningi siye ku-%1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Isikhathi sakho esiningi siye ekhalendeni elilodwa</string>
+    <string name="recap_top_calendar_next">Kulandele u-%1$s, ngo-%2$d%%.</string>
+    <string name="recap_busiest_month_title">U-%1$s bekuyinyanga yakho ematasa kakhulu</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Usuku lwakho olumatasa kakhulu: %1$s, %2$d umcimbi.</item>
+        <item quantity="other">Usuku lwakho olumatasa kakhulu: %1$s, %2$d imicimbi.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d isikhathi</item>
+        <item quantity="other">%1$s, %2$d izikhathi</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Bese %1$s, %2$d isikhathi.</item>
+        <item quantity="other">Bese %1$s, %2$d izikhathi.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d usuku</item>
+        <item quantity="other">%1$d izinsuku</item>
+    </plurals>
+    <string name="recap_free_days_unit">kungahleliwe lutho</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d usuku olwakho</item>
+        <item quantity="other">%1$d izinsuku ezakho</item>
+    </plurals>
+    <string name="recap_free_run">Isikhathi eside kakhulu: %1$s kuya ku-%2$s.</string>
+    <string name="recap_last_title">Ku-%1$s!</string>
+    <string name="recap_support_title">Kwenziwe efonini yakho, hhayi kuseva</string>
+    <string name="recap_support_detail">Azikho izikhangiso, akukho ukulandelela. Siza ukugcina i-KashCal injalo.</string>
+    <string name="recap_cd_calendars">Amahora ngekhalenda: %1$s</string>
+    <string name="recap_cd_months">Imicimbi ngenyanga: %1$s</string>
+    <string name="recap_cd_repeats">Okuphindwe kakhulu: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, okusha</string>
 
 </resources>

@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.HelpOutline
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material3.Checkbox
@@ -31,10 +32,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -50,15 +54,18 @@ import org.onekash.kashcal.data.calendar_provider.DeviceCalendar
 import org.onekash.kashcal.domain.model.AccountProvider
 import org.onekash.kashcal.ui.model.CalendarGroup
 import org.onekash.kashcal.ui.model.toDisplaySections
+import org.onekash.kashcal.ui.screens.settings.NewBadge
 import org.onekash.kashcal.ui.viewmodels.ViewMode
+import org.onekash.kashcal.ui.viewmodels.YearRecapRow
+import org.onekash.kashcal.util.DateTimeUtils
 import org.onekash.kashcal.util.ExternalLinks
 
 /**
  * Shows the navigation drawer: view-mode switching and calendar visibility.
  *
  * From the top:
- * - the "KashCal" branding header, then a compact row per calendar view, each
- *   showing its selected state
+ * - the "KashCal" branding header, the year recap when available, then a compact row
+ *   per calendar view, each showing its selected state
  * - Room calendars grouped by account, with leading checkboxes, except the Offline account
  * - birthday and anniversary calendars under one "Contacts" header
  * - device calendars grouped by account, only when the feature is enabled and at least one
@@ -80,7 +87,9 @@ fun CalendarDrawer(
     onToggleCalendar: (Long) -> Unit,
     onToggleDeviceCalendarVisibility: (Long) -> Unit,
     onSettingsClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    yearRecapRow: YearRecapRow? = null,
+    onYearRecapClick: () -> Unit = {},
 ) {
     val (regularGroups, contactsGroups, offlineGroups) = remember(calendarGroups) {
         calendarGroups.toDisplaySections()
@@ -102,6 +111,16 @@ fun CalendarDrawer(
                         .padding(horizontal = 28.dp, vertical = 16.dp)
                         .semantics { heading() }
                 )
+            }
+
+            // ===== Year recap (1 December to 31 January) =====
+            if (yearRecapRow != null) {
+                item(key = "year_recap") {
+                    YearRecapDrawerRow(yearRecapRow, onYearRecapClick)
+                }
+                item(key = "year_recap_divider") {
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                }
             }
 
             // ===== View Mode Items (compact) =====
@@ -424,5 +443,34 @@ internal fun CalendarCheckboxRow(
                 modifier = Modifier.size(18.dp).testTag(CALENDAR_ROW_MUTED_ICON_TAG)
             )
         }
+    }
+}
+
+/** The drawer row that opens the year recap, with a "New" badge until it has been seen. */
+@Composable
+private fun YearRecapDrawerRow(row: YearRecapRow, onClick: () -> Unit) {
+    val label = stringResource(
+        R.string.recap_cover_title,
+        DateTimeUtils.formatYear(row.year, LocalConfiguration.current.locales[0]),
+    )
+    val description = if (row.isNew) stringResource(R.string.recap_drawer_row_new_cd, label) else label
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 2.dp)
+            .clip(RoundedCornerShape(50))
+            .clickable(onClick = onClick)
+            .clearAndSetSemantics {
+                role = Role.Button
+                contentDescription = description
+            }
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        val color = MaterialTheme.colorScheme.onSurfaceVariant
+        Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = color, modifier = Modifier.size(20.dp))
+        Text(text = label, style = MaterialTheme.typography.bodyMedium, color = color, modifier = Modifier.weight(1f))
+        if (row.isNew) NewBadge()
     }
 }

@@ -111,6 +111,11 @@
     <string name="label_event_title">Оқиға атауы</string>
     <string name="label_location">Орын</string>
     <string name="label_location_hint">Мекенжай немесе сілтеме</string>
+    <string name="location_shows_as_meeting">%1$s ретінде көрсетіледі, Қосылу түймесімен</string>
+    <string name="action_join">Қосылу</string>
+    <string name="cd_join_meeting">%1$s-ке қосылу</string>
+    <string name="cd_copy_link">Сілтемені көшіру</string>
+    <string name="link_copied">Сілтеме көшірілді</string>
     <string name="label_notes">Жазбалар</string>
     <string name="label_categories">Тегтер</string>
     <string name="tags_new">Жаңа тег</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d тағы</string>
     <string name="tags_autocomplete_create_new">\"%1$s\" жасау</string>
     <string name="cd_tag">Тег: %1$s</string>
+    <string name="tags_show_events_click_label">Осы тегі бар оқиғаларды көрсету</string>
+    <string name="tags_show_events">Оқиғаларды көрсету</string>
     <string name="cd_tags_move_menu">Тегтерді жылжыту</string>
     <string name="tags_move_above_notes">Жазбалардың үстіне жылжыту</string>
     <string name="tags_move_below_notes">Жазбалардың астына жылжыту</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">6 hex таңба енгізіңіз (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Барлығы</string>
     <string name="view_week">Апта</string>
     <string name="view_month">Ай</string>
     <string name="label_all_day">Күні бойы</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Синхрондау сеанстарын көру (соңғы 48 сағат)</string>
     <string name="settings_import_subtitle">ICS файлынан оқиғаларды кез келген күнтізбеге қосу</string>
     <string name="settings_birthday_reminder">Туған күн еске салғышы</string>
-    <string name="settings_use_device_timezone">Құрылғы уақыт белдеуін пайдалану</string>
     <string name="settings_section_calendars">Күнтізбелер &amp; тіркелгілер</string>
     <string name="settings_section_appearance">Безендіру</string>
     <string name="settings_section_creating_events">Оқиға параметрлері</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">Қайталанатын</string>
     <string name="cd_enabled">Қосулы</string>
     <string name="cd_sync_error">Синхрондау қатесі</string>
-    <string name="cd_select_label">%1$s таңдау</string>
     <string name="cd_wheel_picker">%1$d опциялы дөңгелек таңдағыш</string>
     <string name="cd_time_entry_keyboard">Нақты уақытты енгізу</string>
     <string name="time_entry_dialog_title">Уақытты енгізу</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">Сенбі</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Оқиғалар табылмады</string>
     <string name="empty_no_upcoming_events">Алдағы оқиғалар жоқ</string>
     <string name="empty_no_calendars">Қолжетімді күнтізбелер жоқ</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">Ай мен жылды таңдау</string>
     <string name="cd_previous_month">Алдыңғы ай</string>
     <string name="cd_next_month">Келесі ай</string>
+    <string name="cd_previous_day">Алдыңғы күн</string>
+    <string name="cd_next_day">Келесі күн</string>
     <string name="cd_month_year_picker">Ай мен жыл таңдағышы</string>
     <string name="cd_remove_alert">Ескертуді жою</string>
     <string name="cd_warning">Ескерту</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">Аяқталуы</string>
     <string name="sheet_hint_change_end">Аяқталуын өзгерту үшін күнді түртіңіз</string>
     <string name="label_timezone">Уақыт белдеуі</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Қала, ел немесе белдеу іздеу</string>
+    <string name="timezone_section_this_event">Осы оқиға</string>
+    <string name="timezone_section_device">Құрылғының уақыт белдеуі</string>
+    <string name="timezone_section_recent">Соңғылар</string>
+    <string name="timezone_section_all">Барлық уақыт белдеулері</string>
+    <string name="timezone_offsets_on">%1$s күнгі ығысулар</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Күнтізбеден: %1$s</string>
+    <string name="timezone_shown_in_device_time">Құрылғы уақытымен көрсетілген</string>
+    <string name="timezone_loading">Уақыт белдеулері жүктелуде…</string>
+    <string name="timezone_no_match">Сәйкес уақыт белдеуі жоқ</string>
+    <string name="timezone_no_match_hint">Қаланы, елді немесе +5:30 сияқты ығысуды байқап көріңіз</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Ескертулер</string>
     <string name="label_add_alert">Ескерту қосу</string>
     <string name="label_recurrence_never">Ешқашан</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">Жаңа оқиғалар осы күнтізбеде жасалады</string>
     <string name="label_reminders_truncated">%1$d көрсетілмейді (барлығы %2$d, макс. %3$d өңделетін)</string>
     <string name="label_found_events">Табылды: %1$d оқиға</string>
-    <string name="placeholder_search">Іздеу…</string>
     <string name="settings_search_placeholder">Параметрлерді іздеу…</string>
     <string name="settings_search_no_results">\"%1$s\" үшін параметрлер табылмады</string>
     <string name="cd_search_settings">Параметрлерді іздеу</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">Атаусыз оқиға</string>
     <string name="recurring_this_event">Бұл оқиға</string>
     <string name="recurring_all_events">Барлық оқиғалар</string>
+    <string name="recurring_scope_move_not_expressible">Қайталау ережесі бұл өзгерісті ескере алмайды</string>
+    <string name="event_form_move_not_expressible">Қайталау ережесі бұл өзгерісті ескере алмайды. Ештеңе сақталмады.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Қатысушылар</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">Күнтізбе күйі: керемет бос.</string>
     <string name="empty_no_events_day_5">Ештеңе жоспарланбаған. Тыныштықтан ләззат алыңыз.</string>
     <string name="filter_date">Күн</string>
+    <string name="search_tab_upcoming">Алдағы</string>
+    <string name="search_tab_past">Өткен</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d оқиға</item>
+        <item quantity="other">%1$s, %2$d оқиға</item>
+    </plurals>
+    <string name="search_date_this_week">Осы апта</string>
+    <string name="search_date_this_month">Осы ай</string>
+    <string name="search_date_pick">Күндерді таңдау…</string>
+    <string name="search_next">Келесі: %1$s</string>
+    <string name="search_last">Соңғы: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Орын:</string>
+    <string name="search_reason_notes">Жазбалар:</string>
+    <string name="search_reason_guest">Қонақ:</string>
+    <string name="search_keep_typing">Іздеу үшін теруді жалғастырыңыз</string>
+    <string name="search_no_matches">“%1$s” сұрауына сәйкес оқиға жоқ</string>
+    <string name="search_no_events_tagged">“%1$s” тегімен белгіленген оқиғалар жоқ</string>
+    <string name="search_lookback_line">Синхрондау кері кезеңі: %1$s</string>
+    <string name="search_sync_settings">Синхрондау параметрлері</string>
+    <string name="cd_search_sync_settings">Синхрондау кері кезеңі параметрін ашу</string>
+    <plurals name="search_show_past">
+        <item quantity="one">%d өткен оқиғаны көрсету</item>
+        <item quantity="other">%d өткен оқиғаны көрсету</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">Жасырылған күнтізбеде тағы %d</item>
+        <item quantity="other">Жасырылған күнтізбелерде тағы %d</item>
+    </plurals>
+    <string name="search_show">Көрсету</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Жасырылған күнтізбедегі %d сәйкестікті көрсету</item>
+        <item quantity="other">Жасырылған күнтізбелердегі %d сәйкестікті көрсету</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Жасырылған күнтізбеде %d көрсету</item>
+        <item quantity="other">Жасырылған күнтізбелерде %d көрсету</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">%d жасырылған күнтізбені қоса</item>
+        <item quantity="other">%d жасырылған күнтізбені қоса</item>
+    </plurals>
+    <string name="search_leave_out">Алып тастау</string>
+    <string name="cd_search_leave_out">Жасырылған күнтізбелерді алып тастау</string>
+    <string name="search_hidden_calendar">%1$s · жасырылған</string>
+    <string name="cd_search_date_this_week">Осы аптадағы сәйкестіктерді көрсету</string>
+    <string name="cd_search_date_this_month">Осы айдағы сәйкестіктерді көрсету</string>
+    <string name="cd_search_date_pick">Іздеу үшін күндерді таңдау</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d алдағы</item>
+        <item quantity="other">%d алдағы</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d өткен</item>
+        <item quantity="other">%d өткен</item>
+    </plurals>
+    <string name="search_no_past_events">Өткен оқиғалар жоқ</string>
+    <string name="search_no_events_in_dates">Бұл күндерде оқиға жоқ</string>
     <string name="label_select_date">Күн таңдаңыз</string>
     <string name="hint_tap_date_range">Бір күн үшін сол күнді, ауқым үшін басқа күнді түртіңіз</string>
     <string name="cd_clear">Тазалау</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">Жыл</string>
     <string name="cd_decrease_interval">Аралықты азайту</string>
     <string name="cd_increase_interval">Аралықты арттыру</string>
+    <string name="error_recurrence_interval_range">%1$d мен %2$d аралығындағы санды енгізіңіз</string>
     <string name="rrule_starting">%1$s %2$s%3$s бастап</string>
     <string name="rrule_since">%1$s · %2$s бастап</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">Бұл арнаның сервері кіруге рұқсат бермеді.</string>
     <string name="ics_feed_error_too_large">Бұл күнтізбе арнасы жүктеп алу үшін тым үлкен.</string>
     <string name="ics_feed_error_unreadable">Бұл арнаның оқиғаларын көрсету мүмкін болмады.</string>
+    <string name="ics_feed_error_event_not_saved">«%1$s» сақталмады.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d оқиға сақталмады.</item>
+        <item quantity="other">%1$d оқиға сақталмады.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d оқиға сақталмады, соның ішінде «%2$s».</item>
+        <item quantity="other">%1$d оқиға сақталмады, соның ішінде «%2$s».</item>
+    </plurals>
     <string name="insights_title">Статистика</string>
     <string name="insights_period_this_week">Апта</string>
     <string name="insights_period_last_week">Өткен апта</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">Бет %1$s / %2$s</string>
     <string name="print_doc_numbers_note">Нөмірлер мәліметтерге сәйкес келеді, онда әр оқиға толық көрсетілген.</string>
     <string name="print_doc_times_in">Уақыт %1$s бойынша көрсетілген</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">МЕНІҢ %1$s ЖЫЛЫМ</string>
+    <string name="recap_persona_early_bird">Ерте тұратын</string>
+    <string name="recap_persona_night_owl">Кешкі белсенді</string>
+    <string name="recap_persona_weekend_warrior">Демалыс күнгі батыр</string>
+    <string name="recap_persona_creature_of_habit">Әдет адамы</string>
+    <string name="recap_persona_juggler">Жонглёр</string>
+    <string name="recap_persona_free_spirit">Еркін жан</string>
+    <string name="recap_persona_sprinter">Спринтер</string>
+    <string name="recap_persona_steady">Тұрақты</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d күн %2$s дейін басталды</item>
+        <item quantity="other">%1$d күн %2$s дейін басталды</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d күн %2$s кейін жалғасты</item>
+        <item quantity="other">%1$d күн %2$s кейін жалғасты</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Сағаттарыңыздың %1$d%% демалыс күндеріне келді</string>
+    <string name="recap_persona_creature_of_habit_line">Оқиғаларыңыздың %1$d%% қайталанатын болды</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d не одан көп оқиғасы бар %1$d күн</item>
+        <item quantity="other">%2$d не одан көп оқиғасы бар %1$d күн</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Күндеріңіздің %1$d%% бос болды</string>
+    <string name="recap_persona_sprinter_line">%1$s әдеттегі айыңыздан %2$s есе көп болды</string>
+    <string name="recap_persona_steady_line">Әр ай әдеттегіге жақын болды</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">сағат</item>
+        <item quantity="other">сағат</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">оқиға</item>
+        <item quantity="other">оқиға</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">негізгі күнтізбе, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">негізгі күнтізбе</string>
+    <string name="recap_tile_busiest_month">ең жүктелген ай</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">өзіңізге арналған күн</item>
+        <item quantity="other">өзіңізге арналған күн</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Сіздің %1$s жылыңыз</string>
+    <string name="recap_cover_line">Жылыңызға шолу</string>
+    <string name="recap_page_label">СІЗДІҢ %1$s ЖЫЛЫҢЫЗ</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">күнтізбеңіздегі сағат</item>
+        <item quantity="other">күнтізбеңіздегі сағат</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">%1$s бастап сағат</item>
+        <item quantity="other">%1$s бастап сағат</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">күнтізбеңіздегі оқиға</item>
+        <item quantity="other">күнтізбеңіздегі оқиға</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s оқиға</item>
+        <item quantity="other">%1$s оқиға</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Бұл %1$d күннен артық</item>
+        <item quantity="other">Бұл %1$d күннен артық</item>
+    </plurals>
+    <string name="recap_hours_december">Желтоқсанның қалған күндерін қоса.</string>
+    <string name="recap_since_body">Синхрондау тарихыңыз %1$s басталады.</string>
+    <string name="recap_keep_full_year">Толық жылды сақтау</string>
+    <string name="recap_sync_settings">Синхрондау параметрлері</string>
+    <string name="recap_top_calendar_title">Уақытыңыздың көбі осында өтті: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Уақытыңыздың көбі бір күнтізбеге кетті</string>
+    <string name="recap_top_calendar_next">Келесісі: %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">Ең жүктелген айыңыз: %1$s</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Ең жүктелген күніңіз: %1$s, %2$d оқиға.</item>
+        <item quantity="other">Ең жүктелген күніңіз: %1$s, %2$d оқиға.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d рет</item>
+        <item quantity="other">%1$s, %2$d рет</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Содан кейін %1$s, %2$d рет.</item>
+        <item quantity="other">Содан кейін %1$s, %2$d рет.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d күн</item>
+        <item quantity="other">%1$d күн</item>
+    </plurals>
+    <string name="recap_free_days_unit">ештеңе жоспарланбаған</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">Өзіңізге арналған %1$d күн</item>
+        <item quantity="other">Өзіңізге арналған %1$d күн</item>
+    </plurals>
+    <string name="recap_free_run">Ең ұзақ кезең: %1$s – %2$s.</string>
+    <string name="recap_last_title">%1$s жылы үшін!</string>
+    <string name="recap_support_title">Серверде емес, телефоныңызда жасалды</string>
+    <string name="recap_support_detail">Жарнамасыз, бақылаусыз. KashCal осылай қалуына көмектесіңіз.</string>
+    <string name="recap_cd_calendars">Күнтізбелер бойынша сағаттар: %1$s</string>
+    <string name="recap_cd_months">Айлар бойынша оқиғалар: %1$s</string>
+    <string name="recap_cd_repeats">Ең жиі қайталанғандар: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, жаңа</string>
 
 </resources>

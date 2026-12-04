@@ -111,6 +111,11 @@
     <string name="label_event_title">සිදුවීමේ මාතෘකාව</string>
     <string name="label_location">ස්ථානය</string>
     <string name="label_location_hint">ලිපිනය හෝ සබැඳිය</string>
+    <string name="location_shows_as_meeting">%1$s ලෙස පෙන්වයි, එක්වන්න බොත්තම සමඟ</string>
+    <string name="action_join">එක්වන්න</string>
+    <string name="cd_join_meeting">%1$s වෙත එක්වන්න</string>
+    <string name="cd_copy_link">සබැඳිය පිටපත් කරන්න</string>
+    <string name="link_copied">සබැඳිය පිටපත් කළා</string>
     <string name="label_notes">සටහන්</string>
     <string name="label_categories">ටැග්</string>
     <string name="tags_new">නව ටැගය</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d තවත්</string>
     <string name="tags_autocomplete_create_new">\"%1$s\" සාදන්න</string>
     <string name="cd_tag">ටැගය: %1$s</string>
+    <string name="tags_show_events_click_label">මෙම ටැගය සහිත සිදුවීම් පෙන්වන්න</string>
+    <string name="tags_show_events">සිදුවීම් පෙන්වන්න</string>
     <string name="cd_tags_move_menu">ටැග ගෙන යන්න</string>
     <string name="tags_move_above_notes">සටහන් ඉහළට ගෙන යන්න</string>
     <string name="tags_move_below_notes">සටහන් පහළට ගෙන යන්න</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">hex අක්ෂර 6ක් ඇතුළත් කරන්න (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">සියල්ල</string>
     <string name="view_week">සතිය</string>
     <string name="view_month">මාසය</string>
     <string name="label_all_day">මුළු දිනය</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">සමමුහුර්ත සැසි බලන්න (පසුගිය පැය 48)</string>
     <string name="settings_import_subtitle">ICS ගොනුවකින් ඕනෑම දින දර්ශනයකට සිදුවීම් එකතු කරන්න</string>
     <string name="settings_birthday_reminder">උපන්දින මතක්කිරීම</string>
-    <string name="settings_use_device_timezone">උපාංග වේලා කලාපය භාවිත කරන්න</string>
     <string name="settings_section_calendars">දින දර්ශන &amp; ගිණුම්</string>
     <string name="settings_section_appearance">පෙනුම</string>
     <string name="settings_section_creating_events">සිදුවීම් අභිප්‍රේත</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">පුනරාවර්තන</string>
     <string name="cd_enabled">සක්‍රියයි</string>
     <string name="cd_sync_error">සමමුහුර්ත දෝෂය</string>
-    <string name="cd_select_label">%1$s තෝරන්න</string>
     <string name="cd_wheel_picker">විකල්ප %1$d ක් සහිත රෝද තෝරනය</string>
     <string name="cd_time_entry_keyboard">නිශ්චිත වේලාව ඇතුළු කරන්න</string>
     <string name="time_entry_dialog_title">වේලාව ඇතුළු කරන්න</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">සෙනසුරාදා</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">සිදුවීම් හමු නොවීය</string>
     <string name="empty_no_upcoming_events">ඉදිරි සිදුවීම් නැත</string>
     <string name="empty_no_calendars">දින දර්ශන නොමැත</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">මාසය සහ වසර තෝරන්න</string>
     <string name="cd_previous_month">පෙර මාසය</string>
     <string name="cd_next_month">මීළඟ මාසය</string>
+    <string name="cd_previous_day">පෙර දිනය</string>
+    <string name="cd_next_day">මීළඟ දිනය</string>
     <string name="cd_month_year_picker">මාසය සහ වසර තෝරනය</string>
     <string name="cd_remove_alert">ඇඟවීම ඉවත් කරන්න</string>
     <string name="cd_warning">අනතුරු ඇඟවීම</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">අවසානය</string>
     <string name="sheet_hint_change_end">අවසානය වෙනස් කිරීමට දිනයක් තට්ටු කරන්න</string>
     <string name="label_timezone">වේලා කලාපය</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">නගරය, රට හෝ කලාපය සොයන්න</string>
+    <string name="timezone_section_this_event">මෙම සිදුවීම</string>
+    <string name="timezone_section_device">උපාංගයේ වේලා කලාපය</string>
+    <string name="timezone_section_recent">මෑත</string>
+    <string name="timezone_section_all">සියලු වේලා කලාප</string>
+    <string name="timezone_offsets_on">%1$s දිනට ඕෆ්සෙට්</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">දින දර්ශනයෙන්: %1$s</string>
+    <string name="timezone_shown_in_device_time">උපාංගයේ වේලාවෙන් පෙන්වයි</string>
+    <string name="timezone_loading">වේලා කලාප පූරණය වෙමින්…</string>
+    <string name="timezone_no_match">ගැළපෙන වේලා කලාප නැත</string>
+    <string name="timezone_no_match_hint">නගරයක්, රටක් හෝ +5:30 වැනි ඕෆ්සෙට් එකක් උත්සාහ කරන්න</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">ඇඟවීම්</string>
     <string name="label_add_alert">ඇඟවීමක් එකතු කරන්න</string>
     <string name="label_recurrence_never">කිසිවිටක නැත</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">නව සිදුවීම් මෙම දින දර්ශනයේ සාදනු ඇත</string>
     <string name="label_reminders_truncated">%1$d නොපෙන්වයි (%2$d මුළු, උපරිම %3$d සංස්කරණය කළ හැකි)</string>
     <string name="label_found_events">හමු විය: සිදුවීම් %1$d</string>
-    <string name="placeholder_search">සොයන්න…</string>
     <string name="settings_search_placeholder">සැකසීම් සොයන්න…</string>
     <string name="settings_search_no_results">\"%1$s\" සඳහා සැකසීම් හමු නොවීය</string>
     <string name="cd_search_settings">සැකසීම් සොයන්න</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">මාතෘකාවක් නැති සිදුවීම</string>
     <string name="recurring_this_event">මෙම සිදුවීම</string>
     <string name="recurring_all_events">සියලු සිදුවීම්</string>
+    <string name="recurring_scope_move_not_expressible">පුනරාවර්තන නීතියට මෙම වෙනස අනුගමනය කළ නොහැක</string>
+    <string name="event_form_move_not_expressible">පුනරාවර්තන නීතියට මෙම වෙනස අනුගමනය කළ නොහැක. කිසිවක් සුරැකුණේ නැත.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">සහභාගිවන්නන්</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">දින දර්ශන තත්ත්වය: අපූරුවට හිස්.</string>
     <string name="empty_no_events_day_5">කිසිවක් සැලසුම් කර නැත. නිස්කලංකභාවය භුක්ති විඳින්න.</string>
     <string name="filter_date">දිනය</string>
+    <string name="search_tab_upcoming">ඉදිරි</string>
+    <string name="search_tab_past">අතීත</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, සිදුවීම %2$d</item>
+        <item quantity="other">%1$s, සිදුවීම් %2$d</item>
+    </plurals>
+    <string name="search_date_this_week">මෙම සතිය</string>
+    <string name="search_date_this_month">මෙම මාසය</string>
+    <string name="search_date_pick">දින තෝරන්න…</string>
+    <string name="search_next">ඊළඟ: %1$s</string>
+    <string name="search_last">අවසන්: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">ස්ථානය:</string>
+    <string name="search_reason_notes">සටහන්:</string>
+    <string name="search_reason_guest">අමුත්තා:</string>
+    <string name="search_keep_typing">සෙවීමට දිගටම ටයිප් කරන්න</string>
+    <string name="search_no_matches">“%1$s” ට ගැළපෙන සිදුවීම් නැත</string>
+    <string name="search_no_events_tagged">“%1$s” ටැග සහිත සිදුවීම් නැත</string>
+    <string name="search_lookback_line">සමමුහුර්ත ආපසු බැලීම: %1$s</string>
+    <string name="search_sync_settings">සමමුහුර්ත සැකසීම්</string>
+    <string name="cd_search_sync_settings">සමමුහුර්ත ආපසු බැලීමේ සැකසීම විවෘත කරන්න</string>
+    <plurals name="search_show_past">
+        <item quantity="one">අතීත සිදුවීම %d පෙන්වන්න</item>
+        <item quantity="other">අතීත සිදුවීම් %d පෙන්වන්න</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">සඟවා ඇති දින දර්ශනයක තවත් %d</item>
+        <item quantity="other">සඟවා ඇති දින දර්ශනවල තවත් %d</item>
+    </plurals>
+    <string name="search_show">පෙන්වන්න</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">සඟවා ඇති දින දර්ශනයක ගැළපීම %d පෙන්වන්න</item>
+        <item quantity="other">සඟවා ඇති දින දර්ශනවල ගැළපීම් %d පෙන්වන්න</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">සඟවා ඇති දින දර්ශනයක %d පෙන්වන්න</item>
+        <item quantity="other">සඟවා ඇති දින දර්ශනවල %d පෙන්වන්න</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">සඟවා ඇති දින දර්ශන %d ඇතුළුව</item>
+        <item quantity="other">සඟවා ඇති දින දර්ශන %d ඇතුළුව</item>
+    </plurals>
+    <string name="search_leave_out">බැහැර කරන්න</string>
+    <string name="cd_search_leave_out">සඟවා ඇති දින දර්ශන බැහැර කරන්න</string>
+    <string name="search_hidden_calendar">%1$s · සඟවා ඇත</string>
+    <string name="cd_search_date_this_week">මෙම සතියේ ගැළපීම් පෙන්වන්න</string>
+    <string name="cd_search_date_this_month">මෙම මාසයේ ගැළපීම් පෙන්වන්න</string>
+    <string name="cd_search_date_pick">සෙවීමට දින තෝරන්න</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">ඉදිරි %d</item>
+        <item quantity="other">ඉදිරි %d</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">අතීත %d</item>
+        <item quantity="other">අතීත %d</item>
+    </plurals>
+    <string name="search_no_past_events">අතීත සිදුවීම් නැත</string>
+    <string name="search_no_events_in_dates">මෙම දිනවල සිදුවීම් නැත</string>
     <string name="label_select_date">දිනයක් තෝරන්න</string>
     <string name="hint_tap_date_range">එක් දිනක් සඳහා එකම දිනය තට්ටු කරන්න, හෝ පරාසයක් සඳහා වෙනත් දිනයක්</string>
     <string name="cd_clear">හිස් කරන්න</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">වසර</string>
     <string name="cd_decrease_interval">පරතරය අඩු කරන්න</string>
     <string name="cd_increase_interval">පරතරය වැඩි කරන්න</string>
+    <string name="error_recurrence_interval_range">%1$d සිට %2$d දක්වා අංකයක් ඇතුළත් කරන්න</string>
     <string name="rrule_starting">%1$s %2$s සිට ආරම්භ වෙමින්%3$s</string>
     <string name="rrule_since">%1$s · %2$s සිට</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">මෙම පෝෂකයේ සේවාදායකය ප්‍රවේශය ප්‍රතික්ෂේප කළේය.</string>
     <string name="ics_feed_error_too_large">මෙම දින දර්ශන පෝෂකය බාගැනීමට ඉතා විශාලය.</string>
     <string name="ics_feed_error_unreadable">මෙම පෝෂකයේ සිදුවීම් පෙන්විය නොහැකි විය.</string>
+    <string name="ics_feed_error_event_not_saved">“%1$s” සුරැකුණේ නැත.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">සිදුවීම %1$d ක් සුරැකුණේ නැත.</item>
+        <item quantity="other">සිදුවීම් %1$d ක් සුරැකුණේ නැත.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">“%2$s” ඇතුළුව සිදුවීම %1$d ක් සුරැකුණේ නැත.</item>
+        <item quantity="other">“%2$s” ඇතුළුව සිදුවීම් %1$d ක් සුරැකුණේ නැත.</item>
+    </plurals>
     <string name="insights_title">තීක්ෂ්ණ බුද්ධිය</string>
     <string name="insights_period_this_week">සතිය</string>
     <string name="insights_period_last_week">පසුගිය සතිය</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">%2$s න් %1$s වන පිටුව</string>
     <string name="print_doc_numbers_note">අංක විස්තර සමඟ ගැළපේ, ඒවායේ සෑම සිදුවීමක්ම සම්පූර්ණයෙන් ලැයිස්තුගත කර ඇත.</string>
     <string name="print_doc_times_in">වේලාවන් %1$s අනුව පෙන්වයි</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">මගේ %1$s</string>
+    <string name="recap_persona_early_bird">උදෑසනම අරඹන්නා</string>
+    <string name="recap_persona_night_owl">රෑ බෝ වනතුරු සක්‍රිය</string>
+    <string name="recap_persona_weekend_warrior">සති අන්තයේ කාර්යබහුල</string>
+    <string name="recap_persona_creature_of_habit">පුරුදු රකින්නා</string>
+    <string name="recap_persona_juggler">බොහෝ දේ හසුරුවන්නා</string>
+    <string name="recap_persona_free_spirit">නිදහස් සිත</string>
+    <string name="recap_persona_sprinter">වරින් වර වේගවත්</string>
+    <string name="recap_persona_steady">ස්ථාවර වේගය</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%2$s ට පෙර ආරම්භ වූ දින %1$d</item>
+        <item quantity="other">%2$s ට පෙර ආරම්භ වූ දින %1$d</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%2$s පසු වනතුරු ගිය දින %1$d</item>
+        <item quantity="other">%2$s පසු වනතුරු ගිය දින %1$d</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">ඔබේ පැයවලින් %1$d%% ක් සති අන්තවල විය</string>
+    <string name="recap_persona_creature_of_habit_line">ඔබේ සිදුවීම්වලින් %1$d%% ක් පුනරාවර්තන විය</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">සිදුවීම් %2$d ක් හෝ වැඩි දින %1$d</item>
+        <item quantity="other">සිදුවීම් %2$d ක් හෝ වැඩි දින %1$d</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">ඔබේ දිනවලින් %1$d%% ක් නිදහස් විය</string>
+    <string name="recap_persona_sprinter_line">%1$s ඔබේ සාමාන්‍ය මාසය මෙන් %2$s ගුණයක් විය</string>
+    <string name="recap_persona_steady_line">සෑම මාසයක්ම ඔබේ සාමාන්‍යයට ආසන්නයි</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">පැය</item>
+        <item quantity="other">පැය</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">සිදුවීම</item>
+        <item quantity="other">සිදුවීම්</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ප්‍රමුඛ දින දර්ශනය, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ප්‍රමුඛ දින දර්ශනය</string>
+    <string name="recap_tile_busiest_month">වැඩිම කාර්යබහුල මාසය</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">ඔබටම වෙන් වූ දිනය</item>
+        <item quantity="other">ඔබටම වෙන් වූ දින</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">ඔබේ %1$s</string>
+    <string name="recap_cover_line">ඔබේ වසර දෙස ආපසු හැරී බැලීමක්</string>
+    <string name="recap_page_label">ඔබේ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">ඔබේ දින දර්ශනයේ පැය</item>
+        <item quantity="other">ඔබේ දින දර්ශනයේ පැය</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">%1$s සිට පැය</item>
+        <item quantity="other">%1$s සිට පැය</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">ඔබේ දින දර්ශනයේ සිදුවීම</item>
+        <item quantity="other">ඔබේ දින දර්ශනයේ සිදුවීම්</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">සිදුවීම %1$s</item>
+        <item quantity="other">සිදුවීම් %1$s</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">එය දින %1$d කට වඩා වැඩියි</item>
+        <item quantity="other">එය දින %1$d කට වඩා වැඩියි</item>
+    </plurals>
+    <string name="recap_hours_december">දෙසැම්බරයේ ඉතිරි කාලයද ඇතුළුව.</string>
+    <string name="recap_since_body">ඔබේ සමමුහුර්ත ඉතිහාසය %1$s දින ආරම්භ වේ.</string>
+    <string name="recap_keep_full_year">සම්පූර්ණ වසරක් තබාගන්න</string>
+    <string name="recap_sync_settings">සමමුහුර්ත සැකසීම්</string>
+    <string name="recap_top_calendar_title">ඔබේ කාලයෙන් වැඩි කොටස %1$s වෙත ගියේය</string>
+    <string name="recap_top_calendar_title_unnamed">ඔබේ කාලයෙන් වැඩි කොටස එක් දින දර්ශනයකට ගියේය</string>
+    <string name="recap_top_calendar_next">ඊළඟට %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s ඔබේ වැඩිම කාර්යබහුල මාසය විය</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">ඔබේ වැඩිම කාර්යබහුල දිනය: %1$s, සිදුවීම %2$d.</item>
+        <item quantity="other">ඔබේ වැඩිම කාර්යබහුල දිනය: %1$s, සිදුවීම් %2$d.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, වාර %2$d</item>
+        <item quantity="other">%1$s, වාර %2$d</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">ඉන්පසු %1$s, වාර %2$d.</item>
+        <item quantity="other">ඉන්පසු %1$s, වාර %2$d.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">දින %1$d</item>
+        <item quantity="other">දින %1$d</item>
+    </plurals>
+    <string name="recap_free_days_unit">කිසිවක් සැලසුම් නොකළ</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">ඔබටම වෙන් වූ දින %1$d</item>
+        <item quantity="other">ඔබටම වෙන් වූ දින %1$d</item>
+    </plurals>
+    <string name="recap_free_run">දිගම කාලය: %1$s සිට %2$s දක්වා.</string>
+    <string name="recap_last_title">%1$s ට සුබ පැතුම්</string>
+    <string name="recap_support_title">සේවාදායකයක නොව, ඔබේ දුරකථනයේ සාදන ලදී</string>
+    <string name="recap_support_detail">දැන්වීම් නැත, ලුහුබැඳීම් නැත. KashCal එලෙසම තබා ගැනීමට උදව් කරන්න.</string>
+    <string name="recap_cd_calendars">දින දර්ශනය අනුව පැය: %1$s</string>
+    <string name="recap_cd_months">මාසය අනුව සිදුවීම්: %1$s</string>
+    <string name="recap_cd_repeats">වැඩිපුරම පුනරාවර්තන: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, නව</string>
 
 </resources>

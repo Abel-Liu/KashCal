@@ -111,6 +111,11 @@
     <string name="label_event_title">Názov udalosti</string>
     <string name="label_location">Miesto</string>
     <string name="label_location_hint">Adresa alebo odkaz</string>
+    <string name="location_shows_as_meeting">Zobrazí sa ako %1$s s tlačidlom Pripojiť sa</string>
+    <string name="action_join">Pripojiť sa</string>
+    <string name="cd_join_meeting">Pripojiť sa k %1$s</string>
+    <string name="cd_copy_link">Kopírovať odkaz</string>
+    <string name="link_copied">Odkaz skopírovaný</string>
     <string name="label_notes">Poznámky</string>
     <string name="label_categories">Štítky</string>
     <string name="tags_new">Nový štítok</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d ďalších</string>
     <string name="tags_autocomplete_create_new">Vytvoriť \"%1$s\"</string>
     <string name="cd_tag">Štítok: %1$s</string>
+    <string name="tags_show_events_click_label">Zobraziť udalosti s týmto štítkom</string>
+    <string name="tags_show_events">Zobraziť udalosti</string>
     <string name="cd_tags_move_menu">Presunúť štítky</string>
     <string name="tags_move_above_notes">Presunúť nad poznámky</string>
     <string name="tags_move_below_notes">Presunúť pod poznámky</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Zadajte 6 hex znakov (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Všetko</string>
     <string name="view_week">Týždeň</string>
     <string name="view_month">Mesiac</string>
     <string name="label_all_day">Celý deň</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Zobraziť relácie synchronizácie (posledných 48 hodín)</string>
     <string name="settings_import_subtitle">Pridať udalosti zo súboru ICS do ľubovoľného kalendára</string>
     <string name="settings_birthday_reminder">Pripomienka narodenín</string>
-    <string name="settings_use_device_timezone">Použiť časové pásmo zariadenia</string>
     <string name="settings_section_calendars">Kalendáre a účty</string>
     <string name="settings_section_appearance">Vzhľad</string>
     <string name="settings_section_creating_events">Predvoľby udalostí</string>
@@ -465,7 +470,6 @@
     <string name="cd_recurring">Opakujúce sa</string>
     <string name="cd_enabled">Povolené</string>
     <string name="cd_sync_error">Chyba synchronizácie</string>
-    <string name="cd_select_label">Vybrať %1$s</string>
     <string name="cd_wheel_picker">Koliesko výberu s %1$d možnosťami</string>
     <string name="cd_time_entry_keyboard">Zadať presný čas</string>
     <string name="time_entry_dialog_title">Zadať čas</string>
@@ -518,7 +522,6 @@
     <string name="option_saturday">Sobota</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Žiadne udalosti nenájdené</string>
     <string name="empty_no_upcoming_events">Žiadne nadchádzajúce udalosti</string>
     <string name="empty_no_calendars">Žiadne dostupné kalendáre</string>
 
@@ -847,6 +850,8 @@
     <string name="cd_pick_month_year">Vybrať mesiac a rok</string>
     <string name="cd_previous_month">Predchádzajúci mesiac</string>
     <string name="cd_next_month">Ďalší mesiac</string>
+    <string name="cd_previous_day">Predchádzajúci deň</string>
+    <string name="cd_next_day">Ďalší deň</string>
     <string name="cd_month_year_picker">Výber mesiaca a roku</string>
     <string name="cd_remove_alert">Odstrániť upozornenie</string>
     <string name="cd_warning">Varovanie</string>
@@ -858,6 +863,23 @@
     <string name="label_ends">Končí</string>
     <string name="sheet_hint_change_end">Ťuknutím na deň zmeníš koniec</string>
     <string name="label_timezone">Časové pásmo</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Hľadať mesto, krajinu alebo pásmo</string>
+    <string name="timezone_section_this_event">Táto udalosť</string>
+    <string name="timezone_section_device">Časové pásmo zariadenia</string>
+    <string name="timezone_section_recent">Nedávne</string>
+    <string name="timezone_section_all">Všetky časové pásma</string>
+    <string name="timezone_offsets_on">Posuny k dátumu %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Z kalendára: %1$s</string>
+    <string name="timezone_shown_in_device_time">Zobrazené v čase zariadenia</string>
+    <string name="timezone_loading">Načítavajú sa časové pásma…</string>
+    <string name="timezone_no_match">Žiadne časové pásmo nezodpovedá</string>
+    <string name="timezone_no_match_hint">Skúste mesto, krajinu alebo posun, napr. +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Upozornenia</string>
     <string name="label_add_alert">Pridať upozornenie</string>
     <string name="label_recurrence_never">Nikdy</string>
@@ -867,7 +889,6 @@
     <string name="label_default_calendar_hint">Nové udalosti budú vytvorené v tomto kalendári</string>
     <string name="label_reminders_truncated">%1$d nezobrazených (%2$d celkovo, max %3$d editovateľných)</string>
     <string name="label_found_events">Nájdených: %1$d udalostí</string>
-    <string name="placeholder_search">Hľadať…</string>
     <string name="settings_search_placeholder">Hľadať v nastaveniach…</string>
     <string name="settings_search_no_results">Pre \"%1$s\" sa nenašli žiadne nastavenia</string>
     <string name="cd_search_settings">Hľadať v nastaveniach</string>
@@ -1199,6 +1220,8 @@
     <string name="event_untitled">Udalosť bez názvu</string>
     <string name="recurring_this_event">Túto udalosť</string>
     <string name="recurring_all_events">Všetky udalosti</string>
+    <string name="recurring_scope_move_not_expressible">Pravidlo opakovania nedokáže vyjadriť túto zmenu</string>
+    <string name="event_form_move_not_expressible">Pravidlo opakovania nedokáže vyjadriť túto zmenu. Nič sa neuložilo.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Účastníci</string>
@@ -1275,6 +1298,82 @@
     <string name="empty_no_events_day_4">Stav kalendára: nádherne prázdny.</string>
     <string name="empty_no_events_day_5">Nič v pláne. Užite si pokoj.</string>
     <string name="filter_date">Dátum</string>
+    <string name="search_tab_upcoming">Budúce</string>
+    <string name="search_tab_past">Minulé</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d udalosť</item>
+        <item quantity="few">%1$s, %2$d udalosti</item>
+        <item quantity="many">%1$s, %2$d udalostí</item>
+        <item quantity="other">%1$s, %2$d udalostí</item>
+    </plurals>
+    <string name="search_date_this_week">Tento týždeň</string>
+    <string name="search_date_this_month">Tento mesiac</string>
+    <string name="search_date_pick">Vybrať dátumy…</string>
+    <string name="search_next">Najbližšie: %1$s</string>
+    <string name="search_last">Naposledy: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Miesto:</string>
+    <string name="search_reason_notes">Poznámky:</string>
+    <string name="search_reason_guest">Hosť:</string>
+    <string name="search_keep_typing">Na vyhľadanie píšte ďalej</string>
+    <string name="search_no_matches">Výrazu „%1$s“ nezodpovedajú žiadne udalosti</string>
+    <string name="search_no_events_tagged">Žiadne udalosti označené „%1$s“</string>
+    <string name="search_lookback_line">Rozsah synchronizácie späť: %1$s</string>
+    <string name="search_sync_settings">Nastavenia synchronizácie</string>
+    <string name="cd_search_sync_settings">Otvoriť rozsah synchronizácie späť</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Zobraziť %d minulú udalosť</item>
+        <item quantity="few">Zobraziť %d minulé udalosti</item>
+        <item quantity="many">Zobraziť %d minulých udalostí</item>
+        <item quantity="other">Zobraziť %d minulých udalostí</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">Ďalšia %d v skrytom kalendári</item>
+        <item quantity="few">Ďalšie %d v skrytých kalendároch</item>
+        <item quantity="many">Ďalších %d v skrytých kalendároch</item>
+        <item quantity="other">Ďalších %d v skrytých kalendároch</item>
+    </plurals>
+    <string name="search_show">Zobraziť</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Zobraziť %d výsledok v skrytom kalendári</item>
+        <item quantity="few">Zobraziť %d výsledky v skrytých kalendároch</item>
+        <item quantity="many">Zobraziť %d výsledkov v skrytých kalendároch</item>
+        <item quantity="other">Zobraziť %d výsledkov v skrytých kalendároch</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Zobraziť %d v skrytom kalendári</item>
+        <item quantity="few">Zobraziť %d v skrytých kalendároch</item>
+        <item quantity="many">Zobraziť %d v skrytých kalendároch</item>
+        <item quantity="other">Zobraziť %d v skrytých kalendároch</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Vrátane %d skrytého kalendára</item>
+        <item quantity="few">Vrátane %d skrytých kalendárov</item>
+        <item quantity="many">Vrátane %d skrytých kalendárov</item>
+        <item quantity="other">Vrátane %d skrytých kalendárov</item>
+    </plurals>
+    <string name="search_leave_out">Vynechať</string>
+    <string name="cd_search_leave_out">Vynechať skryté kalendáre</string>
+    <string name="search_hidden_calendar">%1$s · skrytý</string>
+    <string name="cd_search_date_this_week">Zobraziť výsledky z tohto týždňa</string>
+    <string name="cd_search_date_this_month">Zobraziť výsledky z tohto mesiaca</string>
+    <string name="cd_search_date_pick">Vybrať dátumy na hľadanie</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d budúca</item>
+        <item quantity="few">%d budúce</item>
+        <item quantity="many">%d budúcich</item>
+        <item quantity="other">%d budúcich</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d minulá</item>
+        <item quantity="few">%d minulé</item>
+        <item quantity="many">%d minulých</item>
+        <item quantity="other">%d minulých</item>
+    </plurals>
+    <string name="search_no_past_events">Žiadne minulé udalosti</string>
+    <string name="search_no_events_in_dates">V týchto dňoch nie sú žiadne udalosti</string>
     <string name="label_select_date">Vyberte dátum</string>
     <string name="hint_tap_date_range">Ťuknite na rovnaký dátum pre jeden deň, alebo na iný pre rozsah</string>
     <string name="cd_clear">Vymazať</string>
@@ -1358,6 +1457,7 @@
     <string name="rrule_unit_year">Rok</string>
     <string name="cd_decrease_interval">Znížiť interval</string>
     <string name="cd_increase_interval">Zvýšiť interval</string>
+    <string name="error_recurrence_interval_range">Zadajte číslo od %1$d do %2$d</string>
     <string name="rrule_starting">%1$s počnúc %2$s%3$s</string>
     <string name="rrule_since">%1$s · od %2$s</string>
 
@@ -1552,6 +1652,19 @@
     <string name="ics_feed_error_access_denied">Server tohto kanála odmietol prístup.</string>
     <string name="ics_feed_error_too_large">Tento kanál kalendára je príliš veľký na stiahnutie.</string>
     <string name="ics_feed_error_unreadable">Udalosti z tohto kanála sa nepodarilo zobraziť.</string>
+    <string name="ics_feed_error_event_not_saved">Udalosť „%1$s“ sa neuložila.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d udalosť sa neuložila.</item>
+        <item quantity="few">%1$d udalosti sa neuložili.</item>
+        <item quantity="many">%1$d udalostí sa neuložilo.</item>
+        <item quantity="other">%1$d udalostí sa neuložilo.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d udalosť sa neuložila, vrátane „%2$s“.</item>
+        <item quantity="few">%1$d udalosti sa neuložili, vrátane „%2$s“.</item>
+        <item quantity="many">%1$d udalostí sa neuložilo, vrátane „%2$s“.</item>
+        <item quantity="other">%1$d udalostí sa neuložilo, vrátane „%2$s“.</item>
+    </plurals>
     <string name="insights_title">Prehľady</string>
     <string name="insights_period_this_week">Týždeň</string>
     <string name="insights_period_last_week">Min. týždeň</string>
@@ -1741,5 +1854,143 @@
     <string name="print_doc_page_of">Strana %1$s z %2$s</string>
     <string name="print_doc_numbers_note">Čísla zodpovedajú podrobnostiam, kde je každá udalosť uvedená celá.</string>
     <string name="print_doc_times_in">Časy v pásme %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MÔJ %1$s</string>
+    <string name="recap_persona_early_bird">Ranné vtáča</string>
+    <string name="recap_persona_night_owl">Nočná sova</string>
+    <string name="recap_persona_weekend_warrior">Víkendový nadšenec</string>
+    <string name="recap_persona_creature_of_habit">Milovník rutiny</string>
+    <string name="recap_persona_juggler">Žonglér</string>
+    <string name="recap_persona_free_spirit">Voľný duch</string>
+    <string name="recap_persona_sprinter">Šprintér</string>
+    <string name="recap_persona_steady">Vyrovnané tempo</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d deň sa začal pred %2$s</item>
+        <item quantity="few">%1$d dni sa začali pred %2$s</item>
+        <item quantity="many">%1$d dní sa začalo pred %2$s</item>
+        <item quantity="other">%1$d dní sa začalo pred %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d deň sa skončil po %2$s</item>
+        <item quantity="few">%1$d dni sa skončili po %2$s</item>
+        <item quantity="many">%1$d dní sa skončilo po %2$s</item>
+        <item quantity="other">%1$d dní sa skončilo po %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% vašich hodín pripadlo na víkendy</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% vašich udalostí sa opakovalo</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d deň s %2$d a viac udalosťami</item>
+        <item quantity="few">%1$d dni s %2$d a viac udalosťami</item>
+        <item quantity="many">%1$d dní s %2$d a viac udalosťami</item>
+        <item quantity="other">%1$d dní s %2$d a viac udalosťami</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% vašich dní bolo voľných</string>
+    <string name="recap_persona_sprinter_line">%1$s: %2$s× viac ako bežný mesiac</string>
+    <string name="recap_persona_steady_line">Každý mesiac blízko vášmu priemeru</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">hodina</item>
+        <item quantity="few">hodiny</item>
+        <item quantity="many">hodín</item>
+        <item quantity="other">hodín</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">udalosť</item>
+        <item quantity="few">udalosti</item>
+        <item quantity="many">udalostí</item>
+        <item quantity="other">udalostí</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">hlavný kalendár, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">hlavný kalendár</string>
+    <string name="recap_tile_busiest_month">najrušnejší mesiac</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">deň pre seba</item>
+        <item quantity="few">dni pre seba</item>
+        <item quantity="many">dní pre seba</item>
+        <item quantity="other">dní pre seba</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Váš %1$s</string>
+    <string name="recap_cover_line">Pohľad späť na váš rok</string>
+    <string name="recap_page_label">VÁŠ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">hodina v kalendári</item>
+        <item quantity="few">hodiny v kalendári</item>
+        <item quantity="many">hodín v kalendári</item>
+        <item quantity="other">hodín v kalendári</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">hodina od %1$s</item>
+        <item quantity="few">hodiny od %1$s</item>
+        <item quantity="many">hodín od %1$s</item>
+        <item quantity="other">hodín od %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">udalosť v kalendári</item>
+        <item quantity="few">udalosti v kalendári</item>
+        <item quantity="many">udalostí v kalendári</item>
+        <item quantity="other">udalostí v kalendári</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s udalosť</item>
+        <item quantity="few">%1$s udalosti</item>
+        <item quantity="many">%1$s udalostí</item>
+        <item quantity="other">%1$s udalostí</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">To je viac ako %1$d deň</item>
+        <item quantity="few">To je viac ako %1$d dni</item>
+        <item quantity="many">To je viac ako %1$d dní</item>
+        <item quantity="other">To je viac ako %1$d dní</item>
+    </plurals>
+    <string name="recap_hours_december">Vrátane zvyšku decembra.</string>
+    <string name="recap_since_body">História synchronizácie začína %1$s.</string>
+    <string name="recap_keep_full_year">Uchovávať celý rok</string>
+    <string name="recap_sync_settings">Nastavenia synchronizácie</string>
+    <string name="recap_top_calendar_title">Najviac času zabral kalendár %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Najviac času zabral jeden kalendár</string>
+    <string name="recap_top_calendar_next">Ďalej %1$s: %2$d%%.</string>
+    <string name="recap_busiest_month_title">Najrušnejší mesiac: %1$s</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Najrušnejší deň: %1$s, %2$d udalosť.</item>
+        <item quantity="few">Najrušnejší deň: %1$s, %2$d udalosti.</item>
+        <item quantity="many">Najrušnejší deň: %1$s, %2$d udalostí.</item>
+        <item quantity="other">Najrušnejší deň: %1$s, %2$d udalostí.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d-krát</item>
+        <item quantity="few">%1$s, %2$d-krát</item>
+        <item quantity="many">%1$s, %2$d-krát</item>
+        <item quantity="other">%1$s, %2$d-krát</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Potom %1$s, %2$d-krát.</item>
+        <item quantity="few">Potom %1$s, %2$d-krát.</item>
+        <item quantity="many">Potom %1$s, %2$d-krát.</item>
+        <item quantity="other">Potom %1$s, %2$d-krát.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d deň</item>
+        <item quantity="few">%1$d dni</item>
+        <item quantity="many">%1$d dní</item>
+        <item quantity="other">%1$d dní</item>
+    </plurals>
+    <string name="recap_free_days_unit">bez akýchkoľvek plánov</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d deň pre seba</item>
+        <item quantity="few">%1$d dni pre seba</item>
+        <item quantity="many">%1$d dní pre seba</item>
+        <item quantity="other">%1$d dní pre seba</item>
+    </plurals>
+    <string name="recap_free_run">Najdlhší úsek: %1$s až %2$s.</string>
+    <string name="recap_last_title">Na rok %1$s!</string>
+    <string name="recap_support_title">Vypočítané v telefóne, nie na serveri</string>
+    <string name="recap_support_detail">Bez reklám a sledovania. Pomôžte, aby KashCal taký zostal.</string>
+    <string name="recap_cd_calendars">Hodiny podľa kalendárov: %1$s</string>
+    <string name="recap_cd_months">Udalosti po mesiacoch: %1$s</string>
+    <string name="recap_cd_repeats">Najčastejšie opakované: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nové</string>
 
 </resources>

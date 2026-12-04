@@ -111,6 +111,11 @@
     <string name="label_event_title">Sündmuse pealkiri</string>
     <string name="label_location">Asukoht</string>
     <string name="label_location_hint">Aadress või link</string>
+    <string name="location_shows_as_meeting">Kuvatakse kui %1$s, nupuga Liitu</string>
+    <string name="action_join">Liitu</string>
+    <string name="cd_join_meeting">Liitu: %1$s</string>
+    <string name="cd_copy_link">Kopeeri link</string>
+    <string name="link_copied">Link kopeeritud</string>
     <string name="label_notes">Märkmed</string>
     <string name="label_categories">Sildid</string>
     <string name="tags_new">Uus silt</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+veel %1$d</string>
     <string name="tags_autocomplete_create_new">Loo „%1$s“</string>
     <string name="cd_tag">Silt: %1$s</string>
+    <string name="tags_show_events_click_label">Näita sündmusi selle sildiga</string>
+    <string name="tags_show_events">Näita sündmusi</string>
     <string name="cd_tags_move_menu">Teisalda sildid</string>
     <string name="tags_move_above_notes">Teisalda märkmete kohale</string>
     <string name="tags_move_below_notes">Teisalda märkmete alla</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Sisesta 6 hex-märki (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Kõik</string>
     <string name="view_week">Nädal</string>
     <string name="view_month">Kuu</string>
     <string name="label_all_day">Terve päev</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Vaata sünkroonimise seansse (viimased 48 tundi)</string>
     <string name="settings_import_subtitle">Lisa sündmusi ICS-failist mis tahes kalendrisse</string>
     <string name="settings_birthday_reminder">Sünnipäeva meeldetuletus</string>
-    <string name="settings_use_device_timezone">Kasuta seadme ajavööndit</string>
     <string name="settings_section_calendars">Kalendrid ja kontod</string>
     <string name="settings_section_appearance">Välimus</string>
     <string name="settings_section_creating_events">Sündmuste seaded</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">Korduv</string>
     <string name="cd_enabled">Lubatud</string>
     <string name="cd_sync_error">Sünkroonimise viga</string>
-    <string name="cd_select_label">Vali %1$s</string>
     <string name="cd_wheel_picker">Rullikvalija %1$d valikuga</string>
     <string name="cd_time_entry_keyboard">Sisesta täpne aeg</string>
     <string name="time_entry_dialog_title">Sisesta aeg</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">Laupäev</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Sündmusi ei leitud</string>
     <string name="empty_no_upcoming_events">Eelseisvaid sündmusi pole</string>
     <string name="empty_no_calendars">Kalendreid pole saadaval</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">Vali kuu ja aasta</string>
     <string name="cd_previous_month">Eelmine kuu</string>
     <string name="cd_next_month">Järgmine kuu</string>
+    <string name="cd_previous_day">Eelmine päev</string>
+    <string name="cd_next_day">Järgmine päev</string>
     <string name="cd_month_year_picker">Kuu ja aasta valija</string>
     <string name="cd_remove_alert">Eemalda meeldetuletus</string>
     <string name="cd_warning">Hoiatus</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">Lõpeb</string>
     <string name="sheet_hint_change_end">Lõpu muutmiseks puuduta päeva</string>
     <string name="label_timezone">Ajavöönd</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Otsi linna, riiki või vööndit</string>
+    <string name="timezone_section_this_event">See sündmus</string>
+    <string name="timezone_section_device">Seadme ajavöönd</string>
+    <string name="timezone_section_recent">Hiljutised</string>
+    <string name="timezone_section_all">Kõik ajavööndid</string>
+    <string name="timezone_offsets_on">Nihked seisuga %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Kalendrist: %1$s</string>
+    <string name="timezone_shown_in_device_time">Kuvatud seadme ajas</string>
+    <string name="timezone_loading">Ajavööndite laadimine…</string>
+    <string name="timezone_no_match">Sobivaid ajavööndeid pole</string>
+    <string name="timezone_no_match_hint">Proovi linna, riiki või nihet, nt +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Meeldetuletused</string>
     <string name="label_add_alert">Lisa meeldetuletus</string>
     <string name="label_recurrence_never">Mitte kunagi</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">Uued sündmused luuakse sellesse kalendrisse</string>
     <string name="label_reminders_truncated">%1$d pole kuvatud (%2$d kokku, maks %3$d muudetav)</string>
     <string name="label_found_events">Leitud: %1$d sündmust</string>
-    <string name="placeholder_search">Otsi…</string>
     <string name="settings_search_placeholder">Otsi seadetest…</string>
     <string name="settings_search_no_results">Päringule \"%1$s\" seadeid ei leitud</string>
     <string name="cd_search_settings">Otsi seadetest</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">Nimetu sündmus</string>
     <string name="recurring_this_event">See sündmus</string>
     <string name="recurring_all_events">Kõik sündmused</string>
+    <string name="recurring_scope_move_not_expressible">Kordusreegel ei saa seda muudatust järgida</string>
+    <string name="event_form_move_not_expressible">Kordusreegel ei saa seda muudatust järgida. Midagi ei salvestatud.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Osalejad</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">Kalendri seis: imeliselt tühi.</string>
     <string name="empty_no_events_day_5">Midagi pole plaanis. Naudi rahu.</string>
     <string name="filter_date">Kuupäev</string>
+    <string name="search_tab_upcoming">Tulevased</string>
+    <string name="search_tab_past">Möödunud</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d sündmus</item>
+        <item quantity="other">%1$s, %2$d sündmust</item>
+    </plurals>
+    <string name="search_date_this_week">See nädal</string>
+    <string name="search_date_this_month">See kuu</string>
+    <string name="search_date_pick">Vali kuupäevad…</string>
+    <string name="search_next">Järgmine: %1$s</string>
+    <string name="search_last">Viimane: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Koht:</string>
+    <string name="search_reason_notes">Märkmed:</string>
+    <string name="search_reason_guest">Külaline:</string>
+    <string name="search_keep_typing">Jätka otsimiseks tippimist</string>
+    <string name="search_no_matches">Ükski sündmus ei vasta päringule „%1$s“</string>
+    <string name="search_no_events_tagged">Ükski sündmus ei sisalda silte „%1$s“</string>
+    <string name="search_lookback_line">Sünkroonimise tagasivaade: %1$s</string>
+    <string name="search_sync_settings">Sünkroonimise seaded</string>
+    <string name="cd_search_sync_settings">Ava sünkroonimise tagasivaate seade</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Näita %d möödunud sündmus</item>
+        <item quantity="other">Näita %d möödunud sündmust</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">Veel %d peidetud kalendris</item>
+        <item quantity="other">Veel %d peidetud kalendrites</item>
+    </plurals>
+    <string name="search_show">Näita</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Näita %d vaste peidetud kalendris</item>
+        <item quantity="other">Näita %d vastet peidetud kalendrites</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Näita %d peidetud kalendris</item>
+        <item quantity="other">Näita %d peidetud kalendrites</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Kaasa arvatud %d peidetud kalender</item>
+        <item quantity="other">Kaasa arvatud %d peidetud kalendrit</item>
+    </plurals>
+    <string name="search_leave_out">Jäta välja</string>
+    <string name="cd_search_leave_out">Jäta peidetud kalendrid välja</string>
+    <string name="search_hidden_calendar">%1$s · peidetud</string>
+    <string name="cd_search_date_this_week">Näita selle nädala vasteid</string>
+    <string name="cd_search_date_this_month">Näita selle kuu vasteid</string>
+    <string name="cd_search_date_pick">Vali otsingu kuupäevad</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d tulevane</item>
+        <item quantity="other">%d tulevast</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d möödunud</item>
+        <item quantity="other">%d möödunud</item>
+    </plurals>
+    <string name="search_no_past_events">Möödunud sündmusi pole</string>
+    <string name="search_no_events_in_dates">Nendel kuupäevadel sündmusi pole</string>
     <string name="label_select_date">Vali kuupäev</string>
     <string name="hint_tap_date_range">Puudutage sama kuupäeva ühe päeva jaoks või teist kuupäeva vahemiku jaoks</string>
     <string name="cd_clear">Tühjenda</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">Aasta</string>
     <string name="cd_decrease_interval">Vähenda intervalli</string>
     <string name="cd_increase_interval">Suurenda intervalli</string>
+    <string name="error_recurrence_interval_range">Sisesta arv vahemikus %1$d kuni %2$d</string>
     <string name="rrule_starting">%1$s alates %2$s%3$s</string>
     <string name="rrule_since">%1$s · alates %2$s</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">Selle voo server keelas juurdepääsu.</string>
     <string name="ics_feed_error_too_large">See kalendrivoog on allalaadimiseks liiga suur.</string>
     <string name="ics_feed_error_unreadable">Selle voo sündmusi ei õnnestunud kuvada.</string>
+    <string name="ics_feed_error_event_not_saved">„%1$s“ jäi salvestamata.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d sündmus jäi salvestamata.</item>
+        <item quantity="other">%1$d sündmust jäi salvestamata.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d sündmus jäi salvestamata, sealhulgas „%2$s“.</item>
+        <item quantity="other">%1$d sündmust jäi salvestamata, sealhulgas „%2$s“.</item>
+    </plurals>
     <string name="insights_title">Statistika</string>
     <string name="insights_period_this_week">Nädal</string>
     <string name="insights_period_last_week">Eelmine nädal</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">Leht %1$s/%2$s</string>
     <string name="print_doc_numbers_note">Numbrid vastavad üksikasjadele, kus on kõik sündmused täielikult kirjas.</string>
     <string name="print_doc_times_in">Ajavöönd: %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MINU %1$s</string>
+    <string name="recap_persona_early_bird">Lõoke</string>
+    <string name="recap_persona_night_owl">Öökull</string>
+    <string name="recap_persona_weekend_warrior">Nädalavahetuse kangelane</string>
+    <string name="recap_persona_creature_of_habit">Harjumuste inimene</string>
+    <string name="recap_persona_juggler">Žonglöör</string>
+    <string name="recap_persona_free_spirit">Vaba hing</string>
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <string name="recap_persona_steady">Ühtlane tempo</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d päev algas enne %2$s</item>
+        <item quantity="other">%1$d päeva algasid enne %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d päev lõppes pärast %2$s</item>
+        <item quantity="other">%1$d päeva lõppesid pärast %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% sinu tundidest olid nädalavahetustel</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% sinu sündmustest kordusid</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d päev %2$d või enama sündmusega</item>
+        <item quantity="other">%1$d päeva %2$d või enama sündmusega</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% sinu päevadest olid vabad</string>
+    <string name="recap_persona_sprinter_line">%1$s oli %2$s korda tavalisest kuust tihedam</string>
+    <string name="recap_persona_steady_line">Iga kuu oli tavalise lähedal</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">tund</item>
+        <item quantity="other">tundi</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">sündmus</item>
+        <item quantity="other">sündmust</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">peamine kalender, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">peamine kalender</string>
+    <string name="recap_tile_busiest_month">kõige tihedam kuu</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">päev endale</item>
+        <item quantity="other">päeva endale</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Sinu %1$s</string>
+    <string name="recap_cover_line">Pilk tagasi sinu aastale</string>
+    <string name="recap_page_label">SINU %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">tund kalendris</item>
+        <item quantity="other">tundi kalendris</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">tund alates %1$s</item>
+        <item quantity="other">tundi alates %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">sündmus kalendris</item>
+        <item quantity="other">sündmust kalendris</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s sündmus</item>
+        <item quantity="other">%1$s sündmust</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">See on üle %1$d päeva</item>
+        <item quantity="other">See on üle %1$d päeva</item>
+    </plurals>
+    <string name="recap_hours_december">Koos ülejäänud detsembriga.</string>
+    <string name="recap_since_body">Sinu sünkroonimise ajalugu algab %1$s.</string>
+    <string name="recap_keep_full_year">Hoia terve aasta</string>
+    <string name="recap_sync_settings">Sünkroonimise seaded</string>
+    <string name="recap_top_calendar_title">Kõige rohkem aega: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Kõige rohkem aega läks ühele kalendrile</string>
+    <string name="recap_top_calendar_next">Järgmine oli %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s oli sinu kõige tihedam kuu</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Kõige tihedam päev: %1$s, %2$d sündmus.</item>
+        <item quantity="other">Kõige tihedam päev: %1$s, %2$d sündmust.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d kord</item>
+        <item quantity="other">%1$s, %2$d korda</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Siis %1$s, %2$d kord.</item>
+        <item quantity="other">Siis %1$s, %2$d korda.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d päev</item>
+        <item quantity="other">%1$d päeva</item>
+    </plurals>
+    <string name="recap_free_days_unit">ilma plaanideta</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d päev endale</item>
+        <item quantity="other">%1$d päeva endale</item>
+    </plurals>
+    <string name="recap_free_run">Pikim periood: %1$s kuni %2$s.</string>
+    <string name="recap_last_title">Terviseks, %1$s!</string>
+    <string name="recap_support_title">Arvutatud sinu telefonis, mitte serveris</string>
+    <string name="recap_support_detail">Ei reklaame ega jälgimist. Aita KashCalil selliseks jääda.</string>
+    <string name="recap_cd_calendars">Tunnid kalendrite kaupa: %1$s</string>
+    <string name="recap_cd_months">Sündmused kuude kaupa: %1$s</string>
+    <string name="recap_cd_repeats">Kõige sagedamini kordus: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, uus</string>
 
 </resources>

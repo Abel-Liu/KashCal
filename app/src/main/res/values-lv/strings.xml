@@ -111,6 +111,11 @@
     <string name="label_event_title">Notikuma nosaukums</string>
     <string name="label_location">Vieta</string>
     <string name="label_location_hint">Adrese vai saite</string>
+    <string name="location_shows_as_meeting">Tiek rādīts kā %1$s ar pogu Pievienoties</string>
+    <string name="action_join">Pievienoties</string>
+    <string name="cd_join_meeting">Pievienoties: %1$s</string>
+    <string name="cd_copy_link">Kopēt saiti</string>
+    <string name="link_copied">Saite nokopēta</string>
     <string name="label_notes">Piezīmes</string>
     <string name="label_categories">Birkas</string>
     <string name="tags_new">Jauna birka</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+vēl %1$d</string>
     <string name="tags_autocomplete_create_new">Izveidot “%1$s”</string>
     <string name="cd_tag">Birka: %1$s</string>
+    <string name="tags_show_events_click_label">Rādīt notikumus ar šo birku</string>
+    <string name="tags_show_events">Rādīt notikumus</string>
     <string name="cd_tags_move_menu">Pārvietot birkas</string>
     <string name="tags_move_above_notes">Pārvietot virs piezīmēm</string>
     <string name="tags_move_below_notes">Pārvietot zem piezīmēm</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Ievadiet 6 hex rakstzīmes (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Visi</string>
     <string name="view_week">Nedēļa</string>
     <string name="view_month">Mēnesis</string>
     <string name="label_all_day">Visu dienu</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Skatīt sinhronizācijas sesijas (pēdējās 48 stundas)</string>
     <string name="settings_import_subtitle">Pievienot notikumus no ICS faila jebkuram kalendāram</string>
     <string name="settings_birthday_reminder">Dzimšanas dienas atgādinājums</string>
-    <string name="settings_use_device_timezone">Izmantot ierīces laika joslu</string>
     <string name="settings_section_calendars">Kalendāri un konti</string>
     <string name="settings_section_appearance">Izskats</string>
     <string name="settings_section_creating_events">Notikumu iestatījumi</string>
@@ -464,7 +469,6 @@
     <string name="cd_recurring">Atkārtojošs</string>
     <string name="cd_enabled">Iespējots</string>
     <string name="cd_sync_error">Sinhronizācijas kļūda</string>
-    <string name="cd_select_label">Izvēlēties %1$s</string>
     <string name="cd_wheel_picker">Ritenīša izvēle ar %1$d iespējām</string>
     <string name="cd_time_entry_keyboard">Ievadīt precīzu laiku</string>
     <string name="time_entry_dialog_title">Ievadīt laiku</string>
@@ -517,7 +521,6 @@
     <string name="option_saturday">Sestdiena</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Notikumi nav atrasti</string>
     <string name="empty_no_upcoming_events">Nav gaidāmu notikumu</string>
     <string name="empty_no_calendars">Nav pieejamu kalendāru</string>
 
@@ -836,6 +839,8 @@
     <string name="cd_pick_month_year">Izvēlēties mēnesi un gadu</string>
     <string name="cd_previous_month">Iepriekšējais mēnesis</string>
     <string name="cd_next_month">Nākamais mēnesis</string>
+    <string name="cd_previous_day">Iepriekšējā diena</string>
+    <string name="cd_next_day">Nākamā diena</string>
     <string name="cd_month_year_picker">Mēneša un gada izvēle</string>
     <string name="cd_remove_alert">Noņemt atgādinājumu</string>
     <string name="cd_warning">Brīdinājums</string>
@@ -847,6 +852,23 @@
     <string name="label_ends">Beidzas</string>
     <string name="sheet_hint_change_end">Pieskaries dienai, lai mainītu beigas</string>
     <string name="label_timezone">Laika josla</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Meklēt pilsētu, valsti vai joslu</string>
+    <string name="timezone_section_this_event">Šis notikums</string>
+    <string name="timezone_section_device">Ierīces laika josla</string>
+    <string name="timezone_section_recent">Nesenās</string>
+    <string name="timezone_section_all">Visas laika joslas</string>
+    <string name="timezone_offsets_on">Nobīdes %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">No kalendāra: %1$s</string>
+    <string name="timezone_shown_in_device_time">Rādīts ierīces laikā</string>
+    <string name="timezone_loading">Ielādē laika joslas…</string>
+    <string name="timezone_no_match">Nav atbilstošu laika joslu</string>
+    <string name="timezone_no_match_hint">Mēģini pilsētu, valsti vai nobīdi, piemēram, +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Atgādinājumi</string>
     <string name="label_add_alert">Pievienot atgādinājumu</string>
     <string name="label_recurrence_never">Nekad</string>
@@ -856,7 +878,6 @@
     <string name="label_default_calendar_hint">Jauni notikumi tiks veidoti šajā kalendārā</string>
     <string name="label_reminders_truncated">%1$d nav rādīti (%2$d kopā, maks. %3$d rediģējami)</string>
     <string name="label_found_events">Atrasti: %1$d notikumi</string>
-    <string name="placeholder_search">Meklēt…</string>
     <string name="settings_search_placeholder">Meklēt iestatījumos…</string>
     <string name="settings_search_no_results">Pēc \"%1$s\" iestatījumi nav atrasti</string>
     <string name="cd_search_settings">Meklēt iestatījumos</string>
@@ -1148,6 +1169,8 @@
     <string name="event_untitled">Notikums bez nosaukuma</string>
     <string name="recurring_this_event">Šo notikumu</string>
     <string name="recurring_all_events">Visus notikumus</string>
+    <string name="recurring_scope_move_not_expressible">Atkārtošanas noteikums nevar atspoguļot šīs izmaiņas</string>
+    <string name="event_form_move_not_expressible">Atkārtošanas noteikums nevar atspoguļot šīs izmaiņas. Nekas netika saglabāts.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Dalībnieki</string>
@@ -1218,6 +1241,74 @@
     <string name="empty_no_events_day_4">Kalendāra statuss: brīnišķīgi tukšs.</string>
     <string name="empty_no_events_day_5">Nekas nav ieplānots. Baudi mieru.</string>
     <string name="filter_date">Datums</string>
+    <string name="search_tab_upcoming">Gaidāmie</string>
+    <string name="search_tab_past">Pagājušie</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="zero">%1$s, %2$d notikumu</item>
+        <item quantity="one">%1$s, %2$d notikums</item>
+        <item quantity="other">%1$s, %2$d notikumi</item>
+    </plurals>
+    <string name="search_date_this_week">Šī nedēļa</string>
+    <string name="search_date_this_month">Šis mēnesis</string>
+    <string name="search_date_pick">Izvēlēties datumus…</string>
+    <string name="search_next">Nākamais: %1$s</string>
+    <string name="search_last">Pēdējais: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Vieta:</string>
+    <string name="search_reason_notes">Piezīmes:</string>
+    <string name="search_reason_guest">Viesis:</string>
+    <string name="search_keep_typing">Turpini rakstīt, lai meklētu</string>
+    <string name="search_no_matches">Neviens notikums neatbilst “%1$s”</string>
+    <string name="search_no_events_tagged">Nav notikumu ar birkām “%1$s”</string>
+    <string name="search_lookback_line">Sinhronizācijas atskats: %1$s</string>
+    <string name="search_sync_settings">Sinhronizācijas iestatījumi</string>
+    <string name="cd_search_sync_settings">Atvērt sinhronizācijas atskata iestatījumu</string>
+    <plurals name="search_show_past">
+        <item quantity="zero">Rādīt %d pagājušo notikumu</item>
+        <item quantity="one">Rādīt %d pagājušo notikumu</item>
+        <item quantity="other">Rādīt %d pagājušos notikumus</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="zero">Vēl %d paslēptos kalendāros</item>
+        <item quantity="one">Vēl %d paslēptā kalendārā</item>
+        <item quantity="other">Vēl %d paslēptos kalendāros</item>
+    </plurals>
+    <string name="search_show">Rādīt</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="zero">Rādīt %d atbilsmju paslēptos kalendāros</item>
+        <item quantity="one">Rādīt %d atbilsmi paslēptā kalendārā</item>
+        <item quantity="other">Rādīt %d atbilsmes paslēptos kalendāros</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="zero">Rādīt %d paslēptos kalendāros</item>
+        <item quantity="one">Rādīt %d paslēptā kalendārā</item>
+        <item quantity="other">Rādīt %d paslēptos kalendāros</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="zero">Ieskaitot %d paslēpto kalendāru</item>
+        <item quantity="one">Ieskaitot %d paslēpto kalendāru</item>
+        <item quantity="other">Ieskaitot %d paslēptos kalendārus</item>
+    </plurals>
+    <string name="search_leave_out">Neiekļaut</string>
+    <string name="cd_search_leave_out">Neiekļaut paslēptos kalendārus</string>
+    <string name="search_hidden_calendar">%1$s · paslēpts</string>
+    <string name="cd_search_date_this_week">Rādīt atbilsmes šonedēļ</string>
+    <string name="cd_search_date_this_month">Rādīt atbilsmes šomēnes</string>
+    <string name="cd_search_date_pick">Izvēlēties meklēšanas datumus</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="zero">%d gaidāmo</item>
+        <item quantity="one">%d gaidāmais</item>
+        <item quantity="other">%d gaidāmie</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="zero">%d pagājušo</item>
+        <item quantity="one">%d pagājušais</item>
+        <item quantity="other">%d pagājušie</item>
+    </plurals>
+    <string name="search_no_past_events">Nav pagājušo notikumu</string>
+    <string name="search_no_events_in_dates">Šajos datumos nav notikumu</string>
     <string name="label_select_date">Izvēlēties datumu</string>
     <string name="hint_tap_date_range">Pieskarieties tam pašam datumam vienai dienai vai citam datumam diapazonam</string>
     <string name="cd_clear">Notīrīt</string>
@@ -1300,6 +1391,7 @@
     <string name="rrule_unit_year">Gads</string>
     <string name="cd_decrease_interval">Samazināt intervālu</string>
     <string name="cd_increase_interval">Palielināt intervālu</string>
+    <string name="error_recurrence_interval_range">Ievadi skaitli no %1$d līdz %2$d</string>
     <string name="rrule_starting">%1$s sākot ar %2$s%3$s</string>
     <string name="rrule_since">%1$s · kopš %2$s</string>
 
@@ -1484,6 +1576,17 @@
     <string name="ics_feed_error_access_denied">Šīs plūsmas serveris atteica piekļuvi.</string>
     <string name="ics_feed_error_too_large">Šī kalendāra plūsma ir pārāk liela, lai to lejupielādētu.</string>
     <string name="ics_feed_error_unreadable">Neizdevās parādīt šīs plūsmas notikumus.</string>
+    <string name="ics_feed_error_event_not_saved">“%1$s” netika saglabāts.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="zero">%1$d notikumi netika saglabāti.</item>
+        <item quantity="one">%1$d notikums netika saglabāts.</item>
+        <item quantity="other">%1$d notikumi netika saglabāti.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="zero">%1$d notikumi netika saglabāti, tostarp “%2$s”.</item>
+        <item quantity="one">%1$d notikums netika saglabāts, tostarp “%2$s”.</item>
+        <item quantity="other">%1$d notikumi netika saglabāti, tostarp “%2$s”.</item>
+    </plurals>
     <string name="insights_title">Statistika</string>
     <string name="insights_period_this_week">Nedēļa</string>
     <string name="insights_period_last_week">Iepr. nedēļa</string>
@@ -1666,5 +1769,127 @@
     <string name="print_doc_page_of">Lapa %1$s no %2$s</string>
     <string name="print_doc_numbers_note">Numuri atbilst detaļām, kurās visi notikumi norādīti pilnībā.</string>
     <string name="print_doc_times_in">Laika josla: %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MANS %1$s</string>
+    <string name="recap_persona_early_bird">Cīrulis</string>
+    <string name="recap_persona_night_owl">Pūce</string>
+    <string name="recap_persona_weekend_warrior">Nedēļas nogales varonis</string>
+    <string name="recap_persona_creature_of_habit">Ieradumu cilvēks</string>
+    <string name="recap_persona_juggler">Žonglieris</string>
+    <string name="recap_persona_free_spirit">Brīvs gars</string>
+    <string name="recap_persona_sprinter">Sprinteris</string>
+    <string name="recap_persona_steady">Vienmērīgs temps</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="zero">%1$d dienas sākās pirms %2$s</item>
+        <item quantity="one">%1$d diena sākās pirms %2$s</item>
+        <item quantity="other">%1$d dienas sākās pirms %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="zero">%1$d dienas ieilga pēc %2$s</item>
+        <item quantity="one">%1$d diena ieilga pēc %2$s</item>
+        <item quantity="other">%1$d dienas ieilga pēc %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% tavu stundu bija nedēļas nogalēs</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% tavu notikumu atkārtojās</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="zero">%1$d dienas ar %2$d vai vairāk notikumiem</item>
+        <item quantity="one">%1$d diena ar %2$d vai vairāk notikumiem</item>
+        <item quantity="other">%1$d dienas ar %2$d vai vairāk notikumiem</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% tavu dienu bija brīvas</string>
+    <string name="recap_persona_sprinter_line">%1$s bija %2$s reizes noslogotāks nekā parasti</string>
+    <string name="recap_persona_steady_line">Katrs mēnesis tuvu ierastajam</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="zero">stundas</item>
+        <item quantity="one">stunda</item>
+        <item quantity="other">stundas</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="zero">notikumi</item>
+        <item quantity="one">notikums</item>
+        <item quantity="other">notikumi</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">galvenais kalendārs, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">galvenais kalendārs</string>
+    <string name="recap_tile_busiest_month">noslogotākais mēnesis</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="zero">dienas sev</item>
+        <item quantity="one">diena sev</item>
+        <item quantity="other">dienas sev</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Tavs %1$s</string>
+    <string name="recap_cover_line">Atskats uz tavu gadu</string>
+    <string name="recap_page_label">TAVS %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="zero">stundas tavā kalendārā</item>
+        <item quantity="one">stunda tavā kalendārā</item>
+        <item quantity="other">stundas tavā kalendārā</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="zero">stundas kopš %1$s</item>
+        <item quantity="one">stunda kopš %1$s</item>
+        <item quantity="other">stundas kopš %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="zero">notikumi tavā kalendārā</item>
+        <item quantity="one">notikums tavā kalendārā</item>
+        <item quantity="other">notikumi tavā kalendārā</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="zero">%1$s notikumi</item>
+        <item quantity="one">%1$s notikums</item>
+        <item quantity="other">%1$s notikumi</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="zero">Tas ir vairāk nekā %1$d dienas</item>
+        <item quantity="one">Tas ir vairāk nekā %1$d diena</item>
+        <item quantity="other">Tas ir vairāk nekā %1$d dienas</item>
+    </plurals>
+    <string name="recap_hours_december">Ieskaitot atlikušo decembri.</string>
+    <string name="recap_since_body">Tava sinhronizācijas vēsture sākas %1$s.</string>
+    <string name="recap_keep_full_year">Glabāt visu gadu</string>
+    <string name="recap_sync_settings">Sinhronizācijas iestatījumi</string>
+    <string name="recap_top_calendar_title">Visvairāk laika: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Visvairāk laika aizņēma viens kalendārs</string>
+    <string name="recap_top_calendar_next">Tālāk %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s bija tavs noslogotākais mēnesis</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="zero">Noslogotākā diena: %1$s, %2$d notikumi.</item>
+        <item quantity="one">Noslogotākā diena: %1$s, %2$d notikums.</item>
+        <item quantity="other">Noslogotākā diena: %1$s, %2$d notikumi.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="zero">%1$s, %2$d reizes</item>
+        <item quantity="one">%1$s, %2$d reize</item>
+        <item quantity="other">%1$s, %2$d reizes</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="zero">Tad %1$s, %2$d reizes.</item>
+        <item quantity="one">Tad %1$s, %2$d reize.</item>
+        <item quantity="other">Tad %1$s, %2$d reizes.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="zero">%1$d dienas</item>
+        <item quantity="one">%1$d diena</item>
+        <item quantity="other">%1$d dienas</item>
+    </plurals>
+    <string name="recap_free_days_unit">bez plāniem</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="zero">%1$d dienas sev</item>
+        <item quantity="one">%1$d diena sev</item>
+        <item quantity="other">%1$d dienas sev</item>
+    </plurals>
+    <string name="recap_free_run">Garākais posms: %1$s – %2$s.</string>
+    <string name="recap_last_title">Uz %1$s!</string>
+    <string name="recap_support_title">Aprēķināts tavā telefonā, nevis serverī</string>
+    <string name="recap_support_detail">Bez reklāmām, bez izsekošanas. Palīdzi KashCal tādu saglabāt.</string>
+    <string name="recap_cd_calendars">Stundas pa kalendāriem: %1$s</string>
+    <string name="recap_cd_months">Notikumi pa mēnešiem: %1$s</string>
+    <string name="recap_cd_repeats">Visbiežāk atkārtojās: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, jauns</string>
 
 </resources>

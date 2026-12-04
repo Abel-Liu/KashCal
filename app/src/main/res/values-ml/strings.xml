@@ -111,6 +111,11 @@
     <string name="label_event_title">ഇവന്റ് ശീർഷകം</string>
     <string name="label_location">സ്ഥലം</string>
     <string name="label_location_hint">വിലാസം അല്ലെങ്കിൽ ലിങ്ക്</string>
+    <string name="location_shows_as_meeting">%1$s ആയി കാണിക്കും, ചേരുക ബട്ടണോടെ</string>
+    <string name="action_join">ചേരുക</string>
+    <string name="cd_join_meeting">%1$s-ൽ ചേരുക</string>
+    <string name="cd_copy_link">ലിങ്ക് പകർത്തുക</string>
+    <string name="link_copied">ലിങ്ക് പകർത്തി</string>
     <string name="label_notes">കുറിപ്പുകൾ</string>
     <string name="label_categories">ടാഗുകൾ</string>
     <string name="tags_new">പുതിയ ടാഗ്</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d കൂടുതൽ</string>
     <string name="tags_autocomplete_create_new">\"%1$s\" സൃഷ്ടിക്കുക</string>
     <string name="cd_tag">ടാഗ്: %1$s</string>
+    <string name="tags_show_events_click_label">ഈ ടാഗുള്ള ഇവന്റുകൾ കാണിക്കുക</string>
+    <string name="tags_show_events">ഇവന്റുകൾ കാണിക്കുക</string>
     <string name="cd_tags_move_menu">ടാഗുകൾ നീക്കുക</string>
     <string name="tags_move_above_notes">കുറിപ്പുകൾക്ക് മുകളിൽ നീക്കുക</string>
     <string name="tags_move_below_notes">കുറിപ്പുകൾക്ക് താഴെ നീക്കുക</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">6 hex അക്ഷരങ്ങൾ നൽകുക (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">എല്ലാം</string>
     <string name="view_week">ആഴ്ച</string>
     <string name="view_month">മാസം</string>
     <string name="label_all_day">മുഴുവൻ ദിവസം</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">സിങ്ക് സെഷനുകൾ കാണുക (കഴിഞ്ഞ 48 മണിക്കൂർ)</string>
     <string name="settings_import_subtitle">ICS ഫയലിൽ നിന്നുള്ള ഇവന്റുകൾ ഏത് കലണ്ടറിലേക്കും ചേർക്കുക</string>
     <string name="settings_birthday_reminder">ജന്മദിന റിമൈൻഡർ</string>
-    <string name="settings_use_device_timezone">ഉപകരണ ടൈംസോൺ ഉപയോഗിക്കുക</string>
     <string name="settings_section_calendars">കലണ്ടറുകളും അക്കൗണ്ടുകളും</string>
     <string name="settings_section_appearance">രൂപഭാവം</string>
     <string name="settings_section_creating_events">ഇവന്റ് മുൻഗണനകൾ</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">ആവർത്തിക്കുന്ന</string>
     <string name="cd_enabled">ഓൺ ആക്കി</string>
     <string name="cd_sync_error">സിങ്ക് പിശക്</string>
-    <string name="cd_select_label">%1$s തിരഞ്ഞെടുക്കുക</string>
     <string name="cd_wheel_picker">%1$d ഓപ്ഷനുകളുള്ള വീൽ പിക്കർ</string>
     <string name="cd_time_entry_keyboard">കൃത്യമായ സമയം നൽകുക</string>
     <string name="time_entry_dialog_title">സമയം നൽകുക</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">ശനി</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">ഇവന്റുകൾ കണ്ടെത്തിയില്ല</string>
     <string name="empty_no_upcoming_events">വരാനിരിക്കുന്ന ഇവന്റുകൾ ഇല്ല</string>
     <string name="empty_no_calendars">കലണ്ടറുകൾ ലഭ്യമല്ല</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">മാസവും വർഷവും തിരഞ്ഞെടുക്കുക</string>
     <string name="cd_previous_month">മുൻ മാസം</string>
     <string name="cd_next_month">അടുത്ത മാസം</string>
+    <string name="cd_previous_day">മുൻ ദിവസം</string>
+    <string name="cd_next_day">അടുത്ത ദിവസം</string>
     <string name="cd_month_year_picker">മാസവും വർഷവും പിക്കർ</string>
     <string name="cd_remove_alert">അലേർട്ട് നീക്കം ചെയ്യുക</string>
     <string name="cd_warning">മുന്നറിയിപ്പ്</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">അവസാനിക്കുന്നു</string>
     <string name="sheet_hint_change_end">അവസാനം മാറ്റാൻ ഒരു ദിവസം ടാപ്പ് ചെയ്യുക</string>
     <string name="label_timezone">സമയ മേഖല</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">നഗരം, രാജ്യം അല്ലെങ്കിൽ സമയ മേഖല തിരയുക</string>
+    <string name="timezone_section_this_event">ഈ ഇവന്റ്</string>
+    <string name="timezone_section_device">ഉപകരണ സമയ മേഖല</string>
+    <string name="timezone_section_recent">സമീപകാലം</string>
+    <string name="timezone_section_all">എല്ലാ സമയ മേഖലകളും</string>
+    <string name="timezone_offsets_on">%1$s-ലെ ഓഫ്‌സെറ്റുകൾ</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">കലണ്ടറിൽ നിന്ന്: %1$s</string>
+    <string name="timezone_shown_in_device_time">ഉപകരണ സമയത്തിൽ കാണിക്കുന്നു</string>
+    <string name="timezone_loading">സമയ മേഖലകൾ ലോഡ് ചെയ്യുന്നു…</string>
+    <string name="timezone_no_match">ഒരു സമയ മേഖലയും യോജിക്കുന്നില്ല</string>
+    <string name="timezone_no_match_hint">ഒരു നഗരം, രാജ്യം അല്ലെങ്കിൽ +5:30 പോലുള്ള ഓഫ്‌സെറ്റ് ശ്രമിക്കുക</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">അലേർട്ടുകൾ</string>
     <string name="label_add_alert">അലേർട്ട് ചേർക്കുക</string>
     <string name="label_recurrence_never">ഒരിക്കലും ഇല്ല</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">പുതിയ ഇവന്റുകൾ ഈ കലണ്ടറിൽ സൃഷ്ടിക്കും</string>
     <string name="label_reminders_truncated">%1$d കാണിച്ചില്ല (%2$d ആകെ, പരമാവധി %3$d തിരുത്താവുന്നവ)</string>
     <string name="label_found_events">കണ്ടെത്തി: %1$d ഇവന്റുകൾ</string>
-    <string name="placeholder_search">തിരയുക…</string>
     <string name="settings_search_placeholder">ക്രമീകരണങ്ങൾ തിരയുക…</string>
     <string name="settings_search_no_results">\"%1$s\" എന്നതിനായി ക്രമീകരണങ്ങളൊന്നും കണ്ടെത്തിയില്ല</string>
     <string name="cd_search_settings">ക്രമീകരണങ്ങൾ തിരയുക</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">ശീർഷകമില്ലാത്ത ഇവന്റ്</string>
     <string name="recurring_this_event">ഈ ഇവന്റ്</string>
     <string name="recurring_all_events">എല്ലാ ഇവന്റുകളും</string>
+    <string name="recurring_scope_move_not_expressible">ആവർത്തന നിയമത്തിന് ഈ മാറ്റം പിന്തുടരാനാകില്ല</string>
+    <string name="event_form_move_not_expressible">ആവർത്തന നിയമത്തിന് ഈ മാറ്റം പിന്തുടരാനാകില്ല. ഒന്നും സംരക്ഷിച്ചില്ല.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">പങ്കെടുക്കുന്നവർ</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">കലണ്ടർ നില: മനോഹരമായി ഒഴിഞ്ഞുകിടക്കുന്നു.</string>
     <string name="empty_no_events_day_5">ഒന്നും ക്രമീകരിച്ചിട്ടില്ല. ശാന്തത ആസ്വദിക്കൂ.</string>
     <string name="filter_date">തീയതി</string>
+    <string name="search_tab_upcoming">വരുന്നവ</string>
+    <string name="search_tab_past">കഴിഞ്ഞവ</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d ഇവന്റ്</item>
+        <item quantity="other">%1$s, %2$d ഇവന്റുകൾ</item>
+    </plurals>
+    <string name="search_date_this_week">ഈ ആഴ്ച</string>
+    <string name="search_date_this_month">ഈ മാസം</string>
+    <string name="search_date_pick">തീയതികൾ തിരഞ്ഞെടുക്കുക…</string>
+    <string name="search_next">അടുത്തത്: %1$s</string>
+    <string name="search_last">അവസാനം: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">സ്ഥലം:</string>
+    <string name="search_reason_notes">കുറിപ്പുകൾ:</string>
+    <string name="search_reason_guest">അതിഥി:</string>
+    <string name="search_keep_typing">തിരയാൻ ടൈപ്പ് ചെയ്യുന്നത് തുടരുക</string>
+    <string name="search_no_matches">“%1$s” എന്നതുമായി പൊരുത്തപ്പെടുന്ന ഇവന്റുകൾ ഇല്ല</string>
+    <string name="search_no_events_tagged">“%1$s” ടാഗ് ചെയ്ത ഇവന്റുകൾ ഇല്ല</string>
+    <string name="search_lookback_line">സിങ്ക് ലുക്ക്ബാക്ക്: %1$s</string>
+    <string name="search_sync_settings">സിങ്ക് ക്രമീകരണങ്ങൾ</string>
+    <string name="cd_search_sync_settings">സിങ്ക് ലുക്ക്ബാക്ക് ക്രമീകരണം തുറക്കുക</string>
+    <plurals name="search_show_past">
+        <item quantity="one">കഴിഞ്ഞ %d ഇവന്റ് കാണിക്കുക</item>
+        <item quantity="other">കഴിഞ്ഞ %d ഇവന്റുകൾ കാണിക്കുക</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">മറച്ച കലണ്ടറിൽ %d എണ്ണം കൂടി</item>
+        <item quantity="other">മറച്ച കലണ്ടറുകളിൽ %d എണ്ണം കൂടി</item>
+    </plurals>
+    <string name="search_show">കാണിക്കുക</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">മറച്ച കലണ്ടറിലെ %d പൊരുത്തം കാണിക്കുക</item>
+        <item quantity="other">മറച്ച കലണ്ടറുകളിലെ %d പൊരുത്തങ്ങൾ കാണിക്കുക</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">മറച്ച കലണ്ടറിലെ %d കാണിക്കുക</item>
+        <item quantity="other">മറച്ച കലണ്ടറുകളിലെ %d കാണിക്കുക</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">മറച്ച %d കലണ്ടർ ഉൾപ്പെടെ</item>
+        <item quantity="other">മറച്ച %d കലണ്ടറുകൾ ഉൾപ്പെടെ</item>
+    </plurals>
+    <string name="search_leave_out">ഒഴിവാക്കുക</string>
+    <string name="cd_search_leave_out">മറച്ച കലണ്ടറുകൾ ഒഴിവാക്കുക</string>
+    <string name="search_hidden_calendar">%1$s · മറച്ചത്</string>
+    <string name="cd_search_date_this_week">ഈ ആഴ്ചയിലെ പൊരുത്തങ്ങൾ കാണിക്കുക</string>
+    <string name="cd_search_date_this_month">ഈ മാസത്തെ പൊരുത്തങ്ങൾ കാണിക്കുക</string>
+    <string name="cd_search_date_pick">തിരയാൻ തീയതികൾ തിരഞ്ഞെടുക്കുക</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d വരുന്നവ</item>
+        <item quantity="other">%d വരുന്നവ</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d കഴിഞ്ഞവ</item>
+        <item quantity="other">%d കഴിഞ്ഞവ</item>
+    </plurals>
+    <string name="search_no_past_events">കഴിഞ്ഞ ഇവന്റുകൾ ഇല്ല</string>
+    <string name="search_no_events_in_dates">ഈ തീയതികളിൽ ഇവന്റുകൾ ഇല്ല</string>
     <string name="label_select_date">ഒരു തീയതി തിരഞ്ഞെടുക്കുക</string>
     <string name="hint_tap_date_range">ഒറ്റ ദിവസത്തിന് അതേ തീയതി ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ പരിധിക്ക് മറ്റൊരു തീയതി</string>
     <string name="cd_clear">ക്ലിയർ</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">വർഷം</string>
     <string name="cd_decrease_interval">ഇടവേള കുറയ്ക്കുക</string>
     <string name="cd_increase_interval">ഇടവേള വർദ്ധിപ്പിക്കുക</string>
+    <string name="error_recurrence_interval_range">%1$d മുതൽ %2$d വരെയുള്ള ഒരു സംഖ്യ നൽകുക</string>
     <string name="rrule_starting">%1$s %2$s മുതൽ ആരംഭിക്കുന്നു%3$s</string>
     <string name="rrule_since">%1$s · %2$s മുതൽ</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">ഈ ഫീഡിന്റെ സെർവർ ആക്സസ് നിഷേധിച്ചു.</string>
     <string name="ics_feed_error_too_large">ഈ കലണ്ടർ ഫീഡ് ഡൗൺലോഡ് ചെയ്യാൻ കഴിയാത്തത്ര വലുതാണ്.</string>
     <string name="ics_feed_error_unreadable">ഈ ഫീഡിലെ ഇവന്റുകൾ കാണിക്കാനായില്ല.</string>
+    <string name="ics_feed_error_event_not_saved">“%1$s” സേവ് ചെയ്തിട്ടില്ല.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d ഇവന്റ് സേവ് ചെയ്തിട്ടില്ല.</item>
+        <item quantity="other">%1$d ഇവന്റുകൾ സേവ് ചെയ്തിട്ടില്ല.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">“%2$s” ഉൾപ്പെടെ %1$d ഇവന്റ് സേവ് ചെയ്തിട്ടില്ല.</item>
+        <item quantity="other">“%2$s” ഉൾപ്പെടെ %1$d ഇവന്റുകൾ സേവ് ചെയ്തിട്ടില്ല.</item>
+    </plurals>
     <string name="insights_title">ഇൻസൈറ്റുകൾ</string>
     <string name="insights_period_this_week">ആഴ്ച</string>
     <string name="insights_period_last_week">കഴിഞ്ഞ ആഴ്ച</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">%2$s-ൽ പേജ് %1$s</string>
     <string name="print_doc_numbers_note">സംഖ്യകൾ വിശദാംശ പേജുമായി യോജിക്കുന്നു, അവിടെ ഓരോ ഇവന്റും പൂർണ്ണമായി നൽകിയിരിക്കുന്നു.</string>
     <string name="print_doc_times_in">സമയം %1$s പ്രകാരം കാണിക്കുന്നു</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">എന്റെ %1$s</string>
+    <string name="recap_persona_early_bird">നേരത്തേ തുടങ്ങുന്നവർ</string>
+    <string name="recap_persona_night_owl">രാത്രി വൈകിയും സജീവം</string>
+    <string name="recap_persona_weekend_warrior">വീക്കെൻഡ് താരം</string>
+    <string name="recap_persona_creature_of_habit">ശീലങ്ങളുടെ ആൾ</string>
+    <string name="recap_persona_juggler">പലതും ഒരുമിച്ച്</string>
+    <string name="recap_persona_free_spirit">സ്വതന്ത്ര മനസ്സ്</string>
+    <string name="recap_persona_sprinter">കുതിപ്പിന്റെ ആൾ</string>
+    <string name="recap_persona_steady">സ്ഥിരമായ താളം</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d ദിവസം %2$s-ന് മുമ്പ് തുടങ്ങി</item>
+        <item quantity="other">%1$d ദിവസങ്ങൾ %2$s-ന് മുമ്പ് തുടങ്ങി</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d ദിവസം %2$s കഴിഞ്ഞും നീണ്ടു</item>
+        <item quantity="other">%1$d ദിവസങ്ങൾ %2$s കഴിഞ്ഞും നീണ്ടു</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">നിങ്ങളുടെ സമയത്തിന്റെ %1$d%% വാരാന്ത്യങ്ങളിലായിരുന്നു</string>
+    <string name="recap_persona_creature_of_habit_line">നിങ്ങളുടെ ഇവന്റുകളിൽ %1$d%% ആവർത്തിക്കുന്നവയായിരുന്നു</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d-ഓ അതിലധികമോ ഇവന്റുകളുള്ള %1$d ദിവസം</item>
+        <item quantity="other">%2$d-ഓ അതിലധികമോ ഇവന്റുകളുള്ള %1$d ദിവസങ്ങൾ</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">നിങ്ങളുടെ ദിവസങ്ങളിൽ %1$d%% ഒഴിവായിരുന്നു</string>
+    <string name="recap_persona_sprinter_line">%1$s നിങ്ങളുടെ സാധാരണ മാസത്തിന്റെ %2$s മടങ്ങായിരുന്നു</string>
+    <string name="recap_persona_steady_line">എല്ലാ മാസവും സാധാരണയോട് അടുത്ത്</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">മണിക്കൂർ</item>
+        <item quantity="other">മണിക്കൂർ</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">ഇവന്റ്</item>
+        <item quantity="other">ഇവന്റുകൾ</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">മുൻനിര കലണ്ടർ, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">മുൻനിര കലണ്ടർ</string>
+    <string name="recap_tile_busiest_month">ഏറ്റവും തിരക്കുള്ള മാസം</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">നിങ്ങൾക്കായുള്ള ദിവസം</item>
+        <item quantity="other">നിങ്ങൾക്കായുള്ള ദിവസങ്ങൾ</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">നിങ്ങളുടെ %1$s</string>
+    <string name="recap_cover_line">നിങ്ങളുടെ വർഷത്തിലേക്ക് ഒരു തിരിഞ്ഞുനോട്ടം</string>
+    <string name="recap_page_label">നിങ്ങളുടെ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">മണിക്കൂർ നിങ്ങളുടെ കലണ്ടറിൽ</item>
+        <item quantity="other">മണിക്കൂർ നിങ്ങളുടെ കലണ്ടറിൽ</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">മണിക്കൂർ, %1$s മുതൽ</item>
+        <item quantity="other">മണിക്കൂർ, %1$s മുതൽ</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">ഇവന്റ് നിങ്ങളുടെ കലണ്ടറിൽ</item>
+        <item quantity="other">ഇവന്റുകൾ നിങ്ങളുടെ കലണ്ടറിൽ</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s ഇവന്റ്</item>
+        <item quantity="other">%1$s ഇവന്റുകൾ</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">അതായത് %1$d ദിവസത്തിലധികം</item>
+        <item quantity="other">അതായത് %1$d ദിവസത്തിലധികം</item>
+    </plurals>
+    <string name="recap_hours_december">ഡിസംബറിലെ ബാക്കി ദിവസങ്ങൾ ഉൾപ്പെടെ.</string>
+    <string name="recap_since_body">നിങ്ങളുടെ സിങ്ക് ചരിത്രം %1$s-ന് തുടങ്ങുന്നു.</string>
+    <string name="recap_keep_full_year">ഒരു വർഷം മുഴുവൻ സൂക്ഷിക്കുക</string>
+    <string name="recap_sync_settings">സിങ്ക് ക്രമീകരണങ്ങൾ</string>
+    <string name="recap_top_calendar_title">നിങ്ങളുടെ കൂടുതൽ സമയവും %1$s-നായിരുന്നു</string>
+    <string name="recap_top_calendar_title_unnamed">നിങ്ങളുടെ കൂടുതൽ സമയവും ഒരു കലണ്ടറിനായിരുന്നു</string>
+    <string name="recap_top_calendar_next">തൊട്ടുപിന്നിൽ %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s ആയിരുന്നു ഏറ്റവും തിരക്കുള്ള മാസം</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">ഏറ്റവും തിരക്കുള്ള ദിവസം: %1$s, %2$d ഇവന്റ്.</item>
+        <item quantity="other">ഏറ്റവും തിരക്കുള്ള ദിവസം: %1$s, %2$d ഇവന്റുകൾ.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d തവണ</item>
+        <item quantity="other">%1$s, %2$d തവണ</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">പിന്നെ %1$s, %2$d തവണ.</item>
+        <item quantity="other">പിന്നെ %1$s, %2$d തവണ.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d ദിവസം</item>
+        <item quantity="other">%1$d ദിവസങ്ങൾ</item>
+    </plurals>
+    <string name="recap_free_days_unit">ഒന്നും ഷെഡ്യൂൾ ചെയ്യാതെ</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">നിങ്ങൾക്കായി %1$d ദിവസം</item>
+        <item quantity="other">നിങ്ങൾക്കായി %1$d ദിവസങ്ങൾ</item>
+    </plurals>
+    <string name="recap_free_run">ഏറ്റവും നീണ്ട ഇടവേള: %1$s മുതൽ %2$s വരെ.</string>
+    <string name="recap_last_title">%1$s-ന് ആശംസകൾ!</string>
+    <string name="recap_support_title">നിങ്ങളുടെ ഫോണിൽ തയ്യാറാക്കിയത്, സെർവറിലല്ല</string>
+    <string name="recap_support_detail">പരസ്യങ്ങളില്ല, ട്രാക്കിങ്ങില്ല. KashCal ഇങ്ങനെ തന്നെ നിലനിർത്താൻ സഹായിക്കുക.</string>
+    <string name="recap_cd_calendars">കലണ്ടർ തിരിച്ചുള്ള മണിക്കൂറുകൾ: %1$s</string>
+    <string name="recap_cd_months">മാസം തിരിച്ചുള്ള ഇവന്റുകൾ: %1$s</string>
+    <string name="recap_cd_repeats">കൂടുതൽ ആവർത്തിച്ചവ: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, പുതിയത്</string>
 
 </resources>

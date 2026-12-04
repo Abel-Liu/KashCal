@@ -111,6 +111,11 @@
     <string name="label_event_title">Назва падзеі</string>
     <string name="label_location">Месца</string>
     <string name="label_location_hint">Адрас або спасылка</string>
+    <string name="location_shows_as_meeting">Паказваецца як %1$s, з кнопкай «Далучыцца»</string>
+    <string name="action_join">Далучыцца</string>
+    <string name="cd_join_meeting">Далучыцца да %1$s</string>
+    <string name="cd_copy_link">Скапіяваць спасылку</string>
+    <string name="link_copied">Спасылка скапіявана</string>
     <string name="label_notes">Нататкі</string>
     <string name="label_categories">Тэгі</string>
     <string name="tags_new">Новы тэг</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+яшчэ %1$d</string>
     <string name="tags_autocomplete_create_new">Стварыць «%1$s»</string>
     <string name="cd_tag">Тэг: %1$s</string>
+    <string name="tags_show_events_click_label">Паказаць падзеі з гэтым тэгам</string>
+    <string name="tags_show_events">Паказаць падзеі</string>
     <string name="cd_tags_move_menu">Перамясціць тэгі</string>
     <string name="tags_move_above_notes">Перамясціць над нататкамі</string>
     <string name="tags_move_below_notes">Перамясціць пад нататкі</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Увядзіце 6 hex-сімвалаў (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Усе</string>
     <string name="view_week">Тыдзень</string>
     <string name="view_month">Месяц</string>
     <string name="label_all_day">Увесь дзень</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Прагляд сеансаў сінхранізацыі (за 48 гадзін)</string>
     <string name="settings_import_subtitle">Дадаць падзеі з файла ICS у любы каляндар</string>
     <string name="settings_birthday_reminder">Напамінанне пра дзень нараджэння</string>
-    <string name="settings_use_device_timezone">Часавы пояс прылады</string>
     <string name="settings_section_calendars">Календары і акаўнты</string>
     <string name="settings_section_appearance">Выгляд</string>
     <string name="settings_section_creating_events">Налады падзей</string>
@@ -465,7 +470,6 @@
     <string name="cd_recurring">Паўтаральная</string>
     <string name="cd_enabled">Уключана</string>
     <string name="cd_sync_error">Памылка сінхранізацыі</string>
-    <string name="cd_select_label">Выбраць %1$s</string>
     <string name="cd_wheel_picker">Колца выбару, варыянтаў: %1$d</string>
     <string name="cd_time_entry_keyboard">Увесці дакладны час</string>
     <string name="time_entry_dialog_title">Увод часу</string>
@@ -518,7 +522,6 @@
     <string name="option_saturday">Субота</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Падзей не знойдзена</string>
     <string name="empty_no_upcoming_events">Няма будучых падзей</string>
     <string name="empty_no_calendars">Няма даступных календароў</string>
 
@@ -847,6 +850,8 @@
     <string name="cd_pick_month_year">Выбраць месяц і год</string>
     <string name="cd_previous_month">Папярэдні месяц</string>
     <string name="cd_next_month">Наступны месяц</string>
+    <string name="cd_previous_day">Папярэдні дзень</string>
+    <string name="cd_next_day">Наступны дзень</string>
     <string name="cd_month_year_picker">Выбар месяца і года</string>
     <string name="cd_remove_alert">Выдаліць напамінанне</string>
     <string name="cd_warning">Папярэджанне</string>
@@ -858,6 +863,23 @@
     <string name="label_ends">Заканчваецца</string>
     <string name="sheet_hint_change_end">Націсні дзень, каб змяніць канец</string>
     <string name="label_timezone">Часавы пояс</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Пошук горада, краіны або пояса</string>
+    <string name="timezone_section_this_event">Гэта падзея</string>
+    <string name="timezone_section_device">Часавы пояс прылады</string>
+    <string name="timezone_section_recent">Нядаўнія</string>
+    <string name="timezone_section_all">Усе часавыя паясы</string>
+    <string name="timezone_offsets_on">Зрухі на %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">З календара: %1$s</string>
+    <string name="timezone_shown_in_device_time">Паказана ў часе прылады</string>
+    <string name="timezone_loading">Загрузка часавых паясоў…</string>
+    <string name="timezone_no_match">Няма адпаведных часавых паясоў</string>
+    <string name="timezone_no_match_hint">Пошук па горадзе, краіне або зруху, напрыклад +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Напамінанні</string>
     <string name="label_add_alert">Дадаць напамінанне</string>
     <string name="label_recurrence_never">Ніколі</string>
@@ -867,7 +889,6 @@
     <string name="label_default_calendar_hint">Новыя падзеі ствараюцца ў гэтым календары</string>
     <string name="label_reminders_truncated">%1$d не паказана (%2$d усяго, макс. %3$d для рэдагавання)</string>
     <string name="label_found_events">Знойдзена: %1$d падзей</string>
-    <string name="placeholder_search">Пошук…</string>
     <string name="settings_search_placeholder">Пошук у наладах…</string>
     <string name="settings_search_no_results">Нічога не знойдзена па запыце \"%1$s\"</string>
     <string name="cd_search_settings">Пошук у наладах</string>
@@ -1199,6 +1220,8 @@
     <string name="event_untitled">Падзея без назвы</string>
     <string name="recurring_this_event">Гэта падзея</string>
     <string name="recurring_all_events">Усе падзеі</string>
+    <string name="recurring_scope_move_not_expressible">Правіла паўтарэння не можа ўлічыць гэту змену</string>
+    <string name="event_form_move_not_expressible">Правіла паўтарэння не можа ўлічыць гэту змену. Нічога не захавана.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Удзельнікі</string>
@@ -1275,6 +1298,82 @@
     <string name="empty_no_events_day_4">Статус календара: цудоўна пуста.</string>
     <string name="empty_no_events_day_5">Нічога не запланавана. Атрымлівай асалоду ад спакою.</string>
     <string name="filter_date">Дата</string>
+    <string name="search_tab_upcoming">Будучыя</string>
+    <string name="search_tab_past">Мінулыя</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d падзея</item>
+        <item quantity="few">%1$s, %2$d падзеі</item>
+        <item quantity="many">%1$s, %2$d падзей</item>
+        <item quantity="other">%1$s, %2$d падзеі</item>
+    </plurals>
+    <string name="search_date_this_week">Гэты тыдзень</string>
+    <string name="search_date_this_month">Гэты месяц</string>
+    <string name="search_date_pick">Выбраць даты…</string>
+    <string name="search_next">Наступная: %1$s</string>
+    <string name="search_last">Апошняя: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Месца:</string>
+    <string name="search_reason_notes">Нататкі:</string>
+    <string name="search_reason_guest">Госць:</string>
+    <string name="search_keep_typing">Працягвай уводзіць, каб пачаць пошук</string>
+    <string name="search_no_matches">Няма падзей па запыце «%1$s»</string>
+    <string name="search_no_events_tagged">Няма падзей з тэгамі «%1$s»</string>
+    <string name="search_lookback_line">Глыбіня сінхранізацыі: %1$s</string>
+    <string name="search_sync_settings">Налады сінхранізацыі</string>
+    <string name="cd_search_sync_settings">Адкрыць наладу глыбіні сінхранізацыі</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Паказаць %d мінулую падзею</item>
+        <item quantity="few">Паказаць %d мінулыя падзеі</item>
+        <item quantity="many">Паказаць %d мінулых падзей</item>
+        <item quantity="other">Паказаць %d мінулай падзеі</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">Яшчэ %d у схаваным календары</item>
+        <item quantity="few">Яшчэ %d у схаваных календарах</item>
+        <item quantity="many">Яшчэ %d у схаваных календарах</item>
+        <item quantity="other">Яшчэ %d у схаваных календарах</item>
+    </plurals>
+    <string name="search_show">Паказаць</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Паказаць %d супадзенне ў схаваным календары</item>
+        <item quantity="few">Паказаць %d супадзенні ў схаваных календарах</item>
+        <item quantity="many">Паказаць %d супадзенняў у схаваных календарах</item>
+        <item quantity="other">Паказаць %d супадзення ў схаваных календарах</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Паказаць %d у схаваным календары</item>
+        <item quantity="few">Паказаць %d у схаваных календарах</item>
+        <item quantity="many">Паказаць %d у схаваных календарах</item>
+        <item quantity="other">Паказаць %d у схаваных календарах</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Разам з %d схаваным календаром</item>
+        <item quantity="few">Разам з %d схаванымі календарамі</item>
+        <item quantity="many">Разам з %d схаванымі календарамі</item>
+        <item quantity="other">Разам з %d схаванымі календарамі</item>
+    </plurals>
+    <string name="search_leave_out">Прыбраць</string>
+    <string name="cd_search_leave_out">Прыбраць схаваныя календары</string>
+    <string name="search_hidden_calendar">%1$s · схаваны</string>
+    <string name="cd_search_date_this_week">Паказаць супадзенні за гэты тыдзень</string>
+    <string name="cd_search_date_this_month">Паказаць супадзенні за гэты месяц</string>
+    <string name="cd_search_date_pick">Выбраць даты для пошуку</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d будучая</item>
+        <item quantity="few">%d будучыя</item>
+        <item quantity="many">%d будучых</item>
+        <item quantity="other">%d будучай</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d мінулая</item>
+        <item quantity="few">%d мінулыя</item>
+        <item quantity="many">%d мінулых</item>
+        <item quantity="other">%d мінулай</item>
+    </plurals>
+    <string name="search_no_past_events">Няма мінулых падзей</string>
+    <string name="search_no_events_in_dates">Няма падзей у гэтыя даты</string>
     <string name="label_select_date">Выбраць дату</string>
     <string name="hint_tap_date_range">Націсніце на тую ж дату для аднаго дня або на іншую для дыяпазону</string>
     <string name="cd_clear">Ачысціць</string>
@@ -1358,6 +1457,7 @@
     <string name="rrule_unit_year">Год</string>
     <string name="cd_decrease_interval">Паменшыць інтэрвал</string>
     <string name="cd_increase_interval">Павялічыць інтэрвал</string>
+    <string name="error_recurrence_interval_range">Увядзі лік ад %1$d да %2$d</string>
     <string name="rrule_starting">%1$s пачынаючы з %2$s%3$s</string>
     <string name="rrule_since">%1$s · з %2$s</string>
 
@@ -1552,6 +1652,19 @@
     <string name="ics_feed_error_access_denied">Сервер гэтага канала адмовіў у доступе.</string>
     <string name="ics_feed_error_too_large">Гэты каляндарны канал занадта вялікі для спампоўвання.</string>
     <string name="ics_feed_error_unreadable">Не ўдалося паказаць падзеі гэтага канала.</string>
+    <string name="ics_feed_error_event_not_saved">«%1$s» не захавана.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d падзея не захавана.</item>
+        <item quantity="few">%1$d падзеі не захаваны.</item>
+        <item quantity="many">%1$d падзей не захавана.</item>
+        <item quantity="other">%1$d падзей не захавана.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d падзея не захавана, у тым ліку «%2$s».</item>
+        <item quantity="few">%1$d падзеі не захаваны, у тым ліку «%2$s».</item>
+        <item quantity="many">%1$d падзей не захавана, у тым ліку «%2$s».</item>
+        <item quantity="other">%1$d падзей не захавана, у тым ліку «%2$s».</item>
+    </plurals>
     <string name="insights_title">Аналітыка</string>
     <string name="insights_period_this_week">Тыдзень</string>
     <string name="insights_period_last_week">Мін. тыдзень</string>
@@ -1741,5 +1854,143 @@
     <string name="print_doc_page_of">Старонка %1$s з %2$s</string>
     <string name="print_doc_numbers_note">Нумары адпавядаюць падрабязнасцям, дзе ўсе падзеі пададзены цалкам.</string>
     <string name="print_doc_times_in">Часавы пояс: %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">МОЙ %1$s</string>
+    <string name="recap_persona_early_bird">Жаўранак</string>
+    <string name="recap_persona_night_owl">Сава</string>
+    <string name="recap_persona_weekend_warrior">Герой выхадных</string>
+    <string name="recap_persona_creature_of_habit">Чалавек звычкі</string>
+    <string name="recap_persona_juggler">Жанглёр</string>
+    <string name="recap_persona_free_spirit">Вольная душа</string>
+    <string name="recap_persona_sprinter">Спрынтар</string>
+    <string name="recap_persona_steady">Роўны тэмп</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d дзень пачаўся да %2$s</item>
+        <item quantity="few">%1$d дні пачаліся да %2$s</item>
+        <item quantity="many">%1$d дзён пачаліся да %2$s</item>
+        <item quantity="other">%1$d дня пачаліся да %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d дзень скончыўся пасля %2$s</item>
+        <item quantity="few">%1$d дні скончыліся пасля %2$s</item>
+        <item quantity="many">%1$d дзён скончыліся пасля %2$s</item>
+        <item quantity="other">%1$d дня скончыліся пасля %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% тваіх гадзін прыпала на выхадныя</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% тваіх падзей паўтараліся</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d дзень з %2$d і больш падзеямі</item>
+        <item quantity="few">%1$d дні з %2$d і больш падзеямі</item>
+        <item quantity="many">%1$d дзён з %2$d і больш падзеямі</item>
+        <item quantity="other">%1$d дня з %2$d і больш падзеямі</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% тваіх дзён былі вольныя</string>
+    <string name="recap_persona_sprinter_line">%1$s: у %2$s раза больш, чым звычайна</string>
+    <string name="recap_persona_steady_line">Кожны месяц блізкі да звычайнага</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">гадзіна</item>
+        <item quantity="few">гадзіны</item>
+        <item quantity="many">гадзін</item>
+        <item quantity="other">гадзіны</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">падзея</item>
+        <item quantity="few">падзеі</item>
+        <item quantity="many">падзей</item>
+        <item quantity="other">падзеі</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">галоўны каляндар, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">галоўны каляндар</string>
+    <string name="recap_tile_busiest_month">самы загружаны месяц</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">дзень для сябе</item>
+        <item quantity="few">дні для сябе</item>
+        <item quantity="many">дзён для сябе</item>
+        <item quantity="other">дня для сябе</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Твой %1$s</string>
+    <string name="recap_cover_line">Погляд на твой год</string>
+    <string name="recap_page_label">ТВОЙ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">гадзіна ў календары</item>
+        <item quantity="few">гадзіны ў календары</item>
+        <item quantity="many">гадзін у календары</item>
+        <item quantity="other">гадзіны ў календары</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">гадзіна з %1$s</item>
+        <item quantity="few">гадзіны з %1$s</item>
+        <item quantity="many">гадзін з %1$s</item>
+        <item quantity="other">гадзіны з %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">падзея ў календары</item>
+        <item quantity="few">падзеі ў календары</item>
+        <item quantity="many">падзей у календары</item>
+        <item quantity="other">падзеі ў календары</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s падзея</item>
+        <item quantity="few">%1$s падзеі</item>
+        <item quantity="many">%1$s падзей</item>
+        <item quantity="other">%1$s падзеі</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Гэта больш за %1$d дзень</item>
+        <item quantity="few">Гэта больш за %1$d дні</item>
+        <item quantity="many">Гэта больш за %1$d дзён</item>
+        <item quantity="other">Гэта больш за %1$d дня</item>
+    </plurals>
+    <string name="recap_hours_december">Уключаючы рэшту снежня.</string>
+    <string name="recap_since_body">Гісторыя сінхранізацыі пачынаецца з %1$s.</string>
+    <string name="recap_keep_full_year">Захоўваць увесь год</string>
+    <string name="recap_sync_settings">Налады сінхранізацыі</string>
+    <string name="recap_top_calendar_title">Найбольш часу: %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Найбольш часу пайшло на адзін каляндар</string>
+    <string name="recap_top_calendar_next">Далей %1$s: %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s: самы загружаны месяц</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Самы загружаны дзень: %1$s, %2$d падзея.</item>
+        <item quantity="few">Самы загружаны дзень: %1$s, %2$d падзеі.</item>
+        <item quantity="many">Самы загружаны дзень: %1$s, %2$d падзей.</item>
+        <item quantity="other">Самы загружаны дзень: %1$s, %2$d падзеі.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d раз</item>
+        <item quantity="few">%1$s, %2$d разы</item>
+        <item quantity="many">%1$s, %2$d разоў</item>
+        <item quantity="other">%1$s, %2$d разу</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Потым %1$s, %2$d раз.</item>
+        <item quantity="few">Потым %1$s, %2$d разы.</item>
+        <item quantity="many">Потым %1$s, %2$d разоў.</item>
+        <item quantity="other">Потым %1$s, %2$d разу.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d дзень</item>
+        <item quantity="few">%1$d дні</item>
+        <item quantity="many">%1$d дзён</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="recap_free_days_unit">без планаў</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d дзень для сябе</item>
+        <item quantity="few">%1$d дні для сябе</item>
+        <item quantity="many">%1$d дзён для сябе</item>
+        <item quantity="other">%1$d дня для сябе</item>
+    </plurals>
+    <string name="recap_free_run">Найдаўжэйшы перыяд: з %1$s па %2$s.</string>
+    <string name="recap_last_title">За %1$s!</string>
+    <string name="recap_support_title">Падлічана на тэлефоне, а не на серверы</string>
+    <string name="recap_support_detail">Без рэкламы і сачэння. Дапамажы KashCal такім і застацца.</string>
+    <string name="recap_cd_calendars">Гадзіны па календарах: %1$s</string>
+    <string name="recap_cd_months">Падзеі па месяцах: %1$s</string>
+    <string name="recap_cd_repeats">Найчасцей паўтараліся: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, новае</string>
 
 </resources>

@@ -1,7 +1,7 @@
 package org.onekash.kashcal.sync.integration.multiserver
 
 import android.content.Context
-import androidx.room.Room
+import org.onekash.kashcal.data.db.EventIcsStore
 import androidx.test.core.app.ApplicationProvider
 import io.mockk.every
 import io.mockk.mockk
@@ -40,6 +40,7 @@ import org.onekash.kashcal.sync.strategy.PushResult
 import org.onekash.kashcal.sync.strategy.PullStrategy
 import org.onekash.kashcal.sync.strategy.PushStrategy
 import org.onekash.kashcal.testutil.TestDataStoreFactory
+import org.onekash.kashcal.testutil.TestDatabases
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.Instant
@@ -71,7 +72,7 @@ import java.util.UUID
  * run's operations are queued, and the only resource updated or deleted is the URL this run's own
  * create returned, which carries its full UID. Skips a server without credentials, a calendar-user
  * address or an accepted calendar (Zoho reports no sharing properties, so only the reschedule tests
- * reach it); Fastmail isn't covered.
+ * reach it).
  *
  * A create the server refuses because it already holds the UID runs on the local servers only.
  * The UID cases use plain files (no METHOD, organizer or guests), so they run on every server:
@@ -111,14 +112,13 @@ class MultiServerIcsInvitationImportTest(private val config: CalDavServerConfig)
 
     @Before
     fun setUp() {
-        assumeTrue("Fastmail is not covered by this suite", config.name != CalDavServerConfig.FASTMAIL.name)
         val pair = CalDavTestServerLoader.createClient(config)
         assumeTrue("${config.name} credentials not available", pair != null)
         client = pair!!.first
         creds = pair.second
         assumeTrue("${config.name} server not reachable", CalDavTestServerLoader.isServerReachable(creds.davEndpoint))
         val context: Context = ApplicationProvider.getApplicationContext()
-        db = Room.inMemoryDatabaseBuilder(context, KashCalDatabase::class.java).allowMainThreadQueries().build()
+        db = TestDatabases.inMemory(context).allowMainThreadQueries().build()
     }
 
     @After
@@ -337,6 +337,7 @@ class MultiServerIcsInvitationImportTest(private val config: CalDavServerConfig)
             inviteNotifier = mockk(relaxed = true),
             accountRepository = mockk(relaxed = true),
             reminderScheduler = mockk(relaxed = true),
+            icsSource = EventIcsStore(db),
         ).pull(db.calendarsDao().getById(calendar.id)!!, forceFullSync = true, client = client)
         println("ICS364|${config.name}|pull ${pulled::class.simpleName}")
     }
@@ -627,6 +628,7 @@ class MultiServerIcsInvitationImportTest(private val config: CalDavServerConfig)
         accountRepository = accountRepository(),
         attendeesDao = db.attendeesDao(),
         pendingCancelsDao = db.pendingCancelsDao(),
+        icsSource = EventIcsStore(db),
     )
 
     private fun accountRepository(): AccountRepository = AccountRepositoryImpl(

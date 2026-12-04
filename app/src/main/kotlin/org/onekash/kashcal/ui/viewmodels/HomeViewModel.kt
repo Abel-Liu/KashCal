@@ -69,6 +69,9 @@ import org.onekash.kashcal.domain.changes.isSeriesRow
 import org.onekash.kashcal.domain.changes.opens
 import org.onekash.kashcal.domain.coordinator.EventCoordinator
 import org.onekash.kashcal.domain.rrule.RruleShift
+import org.onekash.kashcal.domain.rrule.MoveNotExpressibleException
+import org.onekash.kashcal.domain.rrule.SeriesMove
+import org.onekash.kashcal.util.zone.ZoneCatalog
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.domain.model.isStripItem
 import org.onekash.kashcal.domain.planner.PlannerWeekState
@@ -79,7 +82,6 @@ import org.onekash.kashcal.domain.onboarding.shouldShowOnboarding
 import org.onekash.kashcal.domain.model.AccountProvider
 import org.onekash.kashcal.ui.util.plannerPageForDate
 import org.onekash.kashcal.ui.util.plannerWeekStart
-import org.onekash.kashcal.domain.model.SearchResult
 import org.onekash.kashcal.domain.model.toEventForDuplicate
 import org.onekash.kashcal.domain.reader.DeviceEventReader
 import org.onekash.kashcal.domain.reader.DisplayEventRepository
@@ -118,6 +120,8 @@ import org.onekash.kashcal.KashCalApplication
 import org.onekash.kashcal.util.DateTimeUtils
 import org.onekash.kashcal.util.TimezoneUtils
 import org.onekash.kashcal.util.ZoneSource
+import org.onekash.kashcal.domain.search.SearchQuery
+import org.onekash.kashcal.domain.search.SearchOutcome
 import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
@@ -126,6 +130,9 @@ import java.util.Calendar
 import javax.inject.Inject
 
 private const val TAG = "HomeViewModel"
+
+/** Quiet time after a keystroke before search runs. */
+private const val SEARCH_TYPING_DELAY_MS = 300L
 
 /** Upcoming window shown by the agenda view (90 days). */
 private const val AGENDA_WINDOW_MS = 90L * 24 * 60 * 60 * 1000
@@ -496,6 +503,18 @@ class HomeViewModel(
         viewModelScope.launch { dataStore.setTagsAboveNotes(above) }
     }
 
+    /**
+     * Zones picked before in the event form's time zone sheet, newest first. Its own flow, kept
+     * out of the UI state's combines, so a data store that never emits can't hold them up.
+     */
+    val recentTimeZones: StateFlow<List<String>> = dataStore.recentTimeZones
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /** Records [zoneId] as recent with [KashCalDataStore.addRecentTimeZone]. */
+    fun recordRecentTimeZone(zoneId: String) {
+        viewModelScope.launch { dataStore.addRecentTimeZone(zoneId, TimezoneUtils.getDeviceTimezone()) }
+    }
+
     /** Persists whether the Agenda view's top week bar is expanded. */
     fun setAgendaWeekBarExpanded(expanded: Boolean) {
         viewModelScope.launch { dataStore.setAgendaWeekBarExpanded(expanded) }
@@ -737,6 +756,62 @@ class HomeViewModel(
                 }
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), persistentMapOf())
+
+    /** Holds one read of the day sheet's day: its day code and that day's events. */
+    private data class DayDetailRead(val dayCode: Int, val events: ImmutableList<DisplayEvent>)
+
+    /**
+     * The day sheet's shown day and its events, read on their own for that one day, so a step
+     * needs no other view to have the day loaded. Null while the sheet is closed and until the
+     * shown day's first read after opening. A step keeps the previous day until the next one
+     * reads, so the sheet never shows an empty list between two days; a failed read shows its
+     * day with no events. The time of day and the arrows follow [HomeUiState.dayDetailDate] at
+     * once whenever it is still the read's day, as after a zone change keeps the local day.
+     */
+    @Suppress("OPT_IN_USAGE")
+    val dayDetail: StateFlow<DayDetailState?> =
+        _uiState
+            .map { state -> if (state.isDayDetailOpen) DayPagerUtils.msToDayCode(state.dayDetailDate) else null }
+            .distinctUntilChanged()
+            .restartOnZoneChange()
+            .flatMapLatest { dayCode ->
+                if (dayCode == null) {
+                    flowOf(null)
+                } else {
+                    displayEventRepository.getDisplayEventsForDateRange(dayCode, dayCode)
+                        .map { byDay -> DayDetailRead(dayCode, byDay[dayCode] ?: persistentListOf()) }
+                        .catch { e ->
+                            if (e is CancellationException) throw e
+                            Log.e(TAG, "Error loading day sheet events", e)
+                            emit(DayDetailRead(dayCode, persistentListOf()))
+                        }
+                }
+            }
+            .combine(_uiState) { read, state -> read?.let { dayDetailState(it, state) } }
+            .distinctUntilChanged()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    /**
+     * Returns [read] as the sheet shows it: at [HomeUiState.dayDetailDate]'s time of day while
+     * that is still the read's day, else at the read day's noon until the next read lands; the
+     * arrows stop at the [CalendarSpan] ends.
+     */
+    private fun dayDetailState(read: DayDetailRead, state: HomeUiState): DayDetailState {
+        val zone = ZoneId.systemDefault()
+        val day = DayPagerUtils.dayCodeToLocalDate(read.dayCode)
+        val dateMs = if (state.isDayDetailOpen && DayPagerUtils.msToDayCode(state.dayDetailDate) == read.dayCode) {
+            state.dayDetailDate
+        } else {
+            day.atTime(12, 0).atZone(zone).toInstant().toEpochMilli()
+        }
+        return DayDetailState(
+            dayCode = read.dayCode,
+            dateMs = dateMs,
+            events = read.events,
+            canGoBack = CalendarSpan.canStepDay(day, -1),
+            canGoForward = CalendarSpan.canStepDay(day, 1),
+        )
+    }
 
     // Planner events, keyed by the day code of the settled week's first day: set only while
     // PLANNER is active, null otherwise, like monthGridKey.
@@ -1505,7 +1580,7 @@ class HomeViewModel(
                 dayDetailDate = rezoneLocalDateTime(it.dayDetailDate, oldZone, newZone),
                 searchDateRangeStart = it.searchDateRangeStart
                     ?.let { ms -> rezoneMidnight(ms, oldZone, newZone) },
-                searchDateFilter = rezoneDateFilter(it.searchDateFilter, oldZone, newZone),
+                searchDateFilter = it.searchDateFilter?.let { filter -> rezoneDateFilter(filter, oldZone, newZone) },
                 loadedMonths = persistentSetOf(),
                 loadedYears = persistentSetOf(),
                 eventDots = persistentMapOf(),
@@ -1527,19 +1602,17 @@ class HomeViewModel(
         if (_uiState.value.viewMode == ViewMode.MONTH_FULL && center != 0L) {
             loadEventsForDayPagerRange(center)
         }
-        // Search results hold the old zone's ranges and day codes.
-        val query = _uiState.value.searchQuery
-        if (_uiState.value.isSearchActive && query.length >= 2) {
-            performSearch(query)
-        }
+        // Search results hold the old zone's ranges, day codes and past rule.
+        restartSearch()
     }
 
     // ==================== Sync Operations ====================
 
     /**
-     * Runs a pull-to-refresh sync, the only sync that shows the refresh spinner, and a contact
-     * sync. Unconfigured it shows a snackbar and offline an error; while a sync runs it does
-     * nothing.
+     * Runs a pull-to-refresh sync, the only sync that shows the refresh spinner, a contact sync
+     * and a refresh of every feed that is not paused. Unconfigured it shows a snackbar.
+     * While another sync runs (including one waiting offline for the network) it only requests
+     * the feed refresh; otherwise, offline, it shows an error.
      */
     fun refreshSync() {
         if (!_uiState.value.isConfigured) {
@@ -1548,7 +1621,10 @@ class HomeViewModel(
             return
         }
         if (_uiState.value.isSyncing) {
-            Log.d(TAG, "Sync already in progress, ignoring refresh")
+            Log.d(TAG, "Sync already in progress, skipping calendar sync, requesting feeds")
+            // A resume or startup sync doesn't refresh the feeds. Repeat requests are safe:
+            // see [SyncScheduler.requestImmediateIcsRefresh].
+            syncScheduler.requestImmediateIcsRefresh()
             return
         }
         if (!networkMonitor.isOnline.value) {
@@ -1563,6 +1639,11 @@ class HomeViewModel(
         // The contact worker syncs only accounts with contact sync enabled, so requesting it
         // unconditionally is cheap.
         syncScheduler.requestImmediateContactSync()
+        // Feeds need their own request ([SyncScheduler.requestImmediateIcsRefresh]). Of the
+        // syncs Home starts only the pull refreshes them: a resume would re-download every feed
+        // each time the app is opened. [IcsSubscriptionRepository.forceRefreshAll] skips paused
+        // feeds.
+        syncScheduler.requestImmediateIcsRefresh()
     }
 
     /**
@@ -2589,6 +2670,22 @@ class HomeViewModel(
         }
     }
 
+    /**
+     * Moves the day sheet [step] days (-1 or 1), keeping the time of day it was opened with; a
+     * time inside a spring-forward gap moves forward as [java.time.ZonedDateTime.plusDays] does.
+     * Only the sheet's day changes: the selected day, the viewing month and the Planner week stay
+     * where the user left them, so closing the sheet returns there. Does nothing while the sheet
+     * is closed or past the [CalendarSpan] ends.
+     */
+    fun stepDayDetail(step: Int) {
+        val state = _uiState.value
+        if (!state.isDayDetailOpen) return
+        val shown = Instant.ofEpochMilli(state.dayDetailDate).atZone(ZoneId.systemDefault())
+        if (!CalendarSpan.canStepDay(shown.toLocalDate(), step)) return
+        val next = shown.plusDays(step.toLong()).toInstant().toEpochMilli()
+        _uiState.update { it.copy(dayDetailDate = next) }
+    }
+
     fun dismissDayDetail() {
         _uiState.update {
             it.copy(showDayDetailSheet = false, dayDetailDate = 0L)
@@ -2659,77 +2756,167 @@ class HomeViewModel(
 
     // ==================== Search ====================
 
-    /** Opens search with an empty query and the Upcoming filter. */
+    /**
+     * Opens search with an empty query, Upcoming selected, no date range and hidden calendars
+     * left out. Every entry point (toolbar, widget, shortcut, notification) comes through here.
+     */
     fun activateSearch() {
-        _uiState.update {
-            it.copy(
-                isSearchActive = true,
-                searchQuery = "",
-                searchResults = persistentListOf(),
-                searchDateFilter = DateFilter.Upcoming,
-                showSearchDatePicker = false,
-                searchDateRangeStart = null
-            )
-        }
-    }
-
-    /** Closes search and resets its state, the date filter included. */
-    fun deactivateSearch() {
-        _uiState.update {
-            it.copy(
-                isSearchActive = false,
-                searchQuery = "",
-                searchResults = persistentListOf(),
-                searchDateFilter = DateFilter.Upcoming,
-                showSearchDatePicker = false,
-                searchDateRangeStart = null
-            )
-        }
+        searchJob?.cancel()
+        _uiState.update { it.withSearchReset(active = true) }
     }
 
     /**
-     * Sets the search query and searches 300 ms later, cancelling a pending search. A query
-     * under 2 characters clears the results instead.
+     * Opens search on the events tagged [name], with [SearchQuery.tagText] as the query, the
+     * keyboard down and any day sheet closed; does nothing for a name no search text reads back
+     * as that tag.
+     */
+    fun openTagSearch(name: String) {
+        val text = SearchQuery.tagText(name) ?: return
+        activateSearch()
+        // A day sheet the quick view was opened from would cover the results.
+        dismissDayDetail()
+        _uiState.update { it.copy(searchFocusOnOpen = false, tagSearchOpens = it.tagSearchOpens + 1) }
+        updateSearchQuery(text)
+    }
+
+    /** Closes search and resets its state; see [activateSearch]. */
+    fun deactivateSearch() {
+        searchJob?.cancel()
+        _uiState.update { it.withSearchReset(active = false) }
+    }
+
+    private fun HomeUiState.withSearchReset(active: Boolean) = copy(
+        isSearchActive = active,
+        searchQuery = "",
+        searchFocusOnOpen = true,
+        searchState = SearchResultsState.Idle,
+        searchTab = SearchTab.UPCOMING,
+        searchDateFilter = null,
+        searchIncludeHidden = false,
+        showSearchDateMenu = false,
+        showSearchDatePicker = false,
+        searchDateRangeStart = null,
+    )
+
+    /**
+     * Sets the search query and searches [SEARCH_TYPING_DELAY_MS] later, cancelling the search
+     * before. A query that isn't [SearchQuery.isSearchable] (one-letter words and no tag, only
+     * separators) shows [SearchResultsState.TooShort]; an empty one [SearchResultsState.Idle].
+     * The selected list, the date range and the hidden-calendar choice stay.
      */
     fun updateSearchQuery(query: String) {
         _uiState.update { it.copy(searchQuery = query) }
-
         searchJob?.cancel()
-
-        if (query.length >= 2) {
-            searchJob = viewModelScope.launch {
-                delay(300)
-                performSearch(query)
+        val parsed = SearchQuery.of(query)
+        when {
+            query.isEmpty() -> _uiState.update { it.copy(searchState = SearchResultsState.Idle) }
+            !parsed.isSearchable -> _uiState.update { it.copy(searchState = SearchResultsState.TooShort) }
+            else -> searchJob = viewModelScope.launch {
+                delay(SEARCH_TYPING_DELAY_MS)
+                collectSearch(parsed)
             }
-        } else {
-            _uiState.update { it.copy(searchResults = persistentListOf()) }
         }
+    }
+
+    /** Runs the current query again at once, for a new date range or zone. */
+    private fun restartSearch() {
+        val state = _uiState.value
+        val parsed = SearchQuery.of(state.searchQuery)
+        if (!state.isSearchActive || !parsed.isSearchable) return
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch { collectSearch(parsed) }
+    }
+
+    /**
+     * Shows [query]'s results until cancelled: one observed search
+     * ([DisplayEventRepository.observeSearch]) whose every emission replaces the results, so an
+     * edit or a sync while search is open shows at once. Logs one timing line for the first
+     * result; the query text is not logged. An error is logged and puts back the results shown
+     * before this search started.
+     */
+    private suspend fun collectSearch(query: SearchQuery) {
+        val state = _uiState.value
+        val zone = _displayZone.value
+        val range = state.searchDateFilter?.getTimeRange(zone, state.firstDayOfWeek)?.let { (from, to) -> from..to }
+        val before = state.searchState
+        _uiState.update { it.copy(searchState = SearchResultsState.Loading) }
+        val started = System.nanoTime()
+        var logged = false
+        try {
+            displayEventRepository.observeSearch(query, System.currentTimeMillis(), zone, range).collect { outcome ->
+                _uiState.update { it.copy(searchState = SearchResultsState.Loaded(outcome)) }
+                if (!logged) {
+                    logged = true
+                    logSearchTiming(query, outcome, (System.nanoTime() - started) / 1_000_000)
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "Search error", e)
+            _uiState.update {
+                if (it.searchState == SearchResultsState.Loading) it.copy(searchState = before) else it
+            }
+        }
+    }
+
+    private fun logSearchTiming(query: SearchQuery, outcome: SearchOutcome, totalMs: Long) {
+        val t = outcome.timing
+        Log.i(
+            TAG,
+            "Search timing: words=${query.words.size} tags=${query.tags.size} room=${t.roomMs}ms device=${t.deviceMs}ms total=${totalMs}ms " +
+                "coverage=${t.coverageMs?.let { "${it}ms" } ?: "none"} upcoming=${outcome.upcoming.size} " +
+                "past=${outcome.past.size} hidden=${outcome.hiddenUpcoming.size + outcome.hiddenPast.size} " +
+                "range=${outcome.range?.size ?: "none"}"
+        )
+    }
+
+    /**
+     * Shows the Upcoming or Past list without searching again, and clears a date range: the
+     * running search already holds both lists.
+     */
+    fun selectSearchTab(tab: SearchTab) {
+        _uiState.update { it.copy(searchTab = tab, searchDateFilter = null, showSearchDateMenu = false) }
+    }
+
+    /** Opens the Date chip's menu. */
+    fun openSearchDateMenu() {
+        _uiState.update { it.copy(showSearchDateMenu = true) }
+    }
+
+    /** Closes the Date chip's menu. */
+    fun dismissSearchDateMenu() {
+        _uiState.update { it.copy(showSearchDateMenu = false) }
+    }
+
+    /** Shows or leaves out matches in calendars hidden in the app, for this search only. */
+    fun setSearchIncludeHidden(include: Boolean) {
+        _uiState.update { it.copy(searchIncludeHidden = include) }
     }
 
     // ==================== Search Date Filter ====================
 
     /**
-     * Sets the search date filter, closes the date picker and re-runs a query of 2 or more
-     * characters. Called for a filter chip tap and a date picked in the picker.
+     * Narrows search to [filter], closes the Date menu and the date picker, and searches again
+     * for that range. Called for This week, This month and a date picked in the picker.
      */
     fun setSearchDateFilter(filter: DateFilter) {
         _uiState.update {
             it.copy(
                 searchDateFilter = filter,
+                showSearchDateMenu = false,
                 showSearchDatePicker = false,
                 searchDateRangeStart = null
             )
         }
-
-        if (_uiState.value.searchQuery.length >= 2) {
-            performSearch(_uiState.value.searchQuery)
-        }
+        restartSearch()
     }
 
-    /** Shows the search date picker sheet with no range started. */
+    /** Shows the search date picker sheet with no range started, closing the Date menu. */
     fun showSearchDatePicker() {
         _uiState.update {
             it.copy(
+                showSearchDateMenu = false,
                 showSearchDatePicker = true,
                 searchDateRangeStart = null
             )
@@ -2781,108 +2968,6 @@ class HomeViewModel(
         val instant = Instant.ofEpochMilli(epochMs)
         val localDate = instant.atZone(ZoneId.systemDefault()).toLocalDate()
         return localDate.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-    }
-
-    /**
-     * Searches Room and device events for [query] under the current date filter and shows the
-     * results from visible calendars. Errors are logged and leave the results as they were.
-     *
-     * Room time filters use the occurrences table: the default Upcoming filter keeps events
-     * with an occurrence not yet ended, so a multi-day event in progress and a series both
-     * match; a filter with a time range keeps events with an occurrence in it; [DateFilter.AnyTime]
-     * keeps past events too.
-     */
-    private fun performSearch(query: String) {
-        viewModelScope.launch {
-            try {
-                val dateFilter = _uiState.value.searchDateFilter
-                val timeRange = dateFilter.getTimeRange(ZoneId.systemDefault(), _uiState.value.firstDayOfWeek)
-                val calendarMap = _uiState.value.calendars.associateBy { it.id }
-
-                // Day range for the device calendar search.
-                val today = LocalDate.now()
-                val todayCode = today.year * 10000 + today.monthValue * 100 + today.dayOfMonth
-                val (searchStartDayCode, searchEndDayCode) = when {
-                    timeRange != null -> {
-                        DayPagerUtils.msToDayCode(timeRange.first) to DayPagerUtils.msToDayCode(timeRange.second)
-                    }
-                    dateFilter is DateFilter.AnyTime -> {
-                        val syncPastDays = dataStore.syncPastDays.first()
-                        val pastDate = if (syncPastDays == Int.MAX_VALUE) {
-                            today.minusYears(10)  // A practical limit for the device search
-                        } else {
-                            today.minusDays(syncPastDays.toLong())
-                        }
-                        val futureDate = today.plusYears(2)
-                        (pastDate.year * 10000 + pastDate.monthValue * 100 + pastDate.dayOfMonth) to
-                            (futureDate.year * 10000 + futureDate.monthValue * 100 + futureDate.dayOfMonth)
-                    }
-                    else -> {
-                        val futureDate = today.plusYears(2)
-                        todayCode to (futureDate.year * 10000 + futureDate.monthValue * 100 + futureDate.dayOfMonth)
-                    }
-                }
-
-                // Room FTS search, each result shown at its next occurrence (or its own start).
-                val roomSearcher: suspend (String) -> List<SearchResult> = { q ->
-                    val ewnoResults = when {
-                        timeRange != null -> {
-                            // The range filter reads occurrence rows, which may not reach it yet.
-                            eventCoordinator.ensureOccurrencesCover(timeRange.first, timeRange.second)
-                            eventReader.searchEventsInRangeWithNextOccurrence(q, timeRange.first, timeRange.second)
-                        }
-                        dateFilter is DateFilter.AnyTime -> eventReader.searchEventsWithNextOccurrence(q)
-                        else -> eventReader.searchEventsExcludingPastWithNextOccurrence(q)
-                    }
-                    ewnoResults.map { ewno ->
-                        val event = ewno.event
-                        val calendar = calendarMap[event.calendarId]
-                        val syntheticOcc = Occurrence(
-                            eventId = event.id,
-                            calendarId = event.calendarId,
-                            startTs = event.startTs,
-                            endTs = event.endTs,
-                            startDay = DateTimeUtils.eventTsToDayCode(event.startTs, event.isAllDay),
-                            endDay = DateTimeUtils.eventTsToEndDayCode(
-                                endTs = event.endTs,
-                                startTs = event.startTs,
-                                isAllDay = event.isAllDay
-                            ),
-                            isCancelled = false,
-                            exceptionEventId = null
-                        )
-                        SearchResult(
-                            displayEvent = DisplayEvent.Room(event, syntheticOcc, calendar),
-                            displayTs = ewno.nextOccurrenceTs ?: event.startTs
-                        )
-                    }
-                }
-
-                val results = withContext(ioDispatcher) {
-                    displayEventRepository.searchDisplayEvents(
-                        query, searchStartDayCode, searchEndDayCode, roomSearcher
-                    )
-                }
-
-                // Room results from visible calendars (Calendar.isVisible).
-                val visibleCalendarIds = _uiState.value.calendars
-                    .filter { it.isVisible }
-                    .map { it.id }
-                    .toSet()
-                val filteredResults = results.filter { result ->
-                    when (val de = result.displayEvent) {
-                        is DisplayEvent.Room -> de.event.calendarId in visibleCalendarIds
-                        is DisplayEvent.Device -> true // only visible ones were searched
-                    }
-                }
-
-                _uiState.update { it.copy(searchResults = filteredResults.toPersistentList()) }
-
-                Log.d(TAG, "Search '$query' returned ${filteredResults.size} results (filter=${dateFilter::class.simpleName})")
-            } catch (e: Exception) {
-                Log.e(TAG, "Search error", e)
-            }
-        }
     }
 
     // ==================== UI Sheets/Dialogs ====================
@@ -3508,6 +3593,7 @@ class HomeViewModel(
         formState: EventFormState,
         scope: EditScope? = null,
     ): Result<org.onekash.kashcal.data.db.entity.Event> {
+        _uiState.update { it.copy(formSaveError = null) }
         return withContext(ioDispatcher) {
             try {
                 // toStartEndTs is shared with the Save-and-notify change detection, so both use
@@ -3620,30 +3706,31 @@ class HomeViewModel(
                         }
                     val targetEventId = existingEvent.id
 
-                    // "All events" from a form opened on a later occurrence: the
-                    // form holds that occurrence's date, but the series starts
-                    // earlier. Keep the series' own first date so no occurrence
-                    // before this one is cut; only a changed clock time moves it.
-                    // A changed date isn't offered for a later occurrence (the
-                    // scope sheet withholds All events), so it is refused here too.
-                    val laterOccurrence = formState.editingOccurrenceTs?.takeIf { openedOn ->
-                        scope == EditScope.ALL_EVENTS && loadedEvent.originalEventId == null &&
-                            !existingEvent.rrule.isNullOrEmpty() && openedOn > existingEvent.startTs
+                    // ALL_EVENTS on a series keeps its first date ([seriesEdit]); null when a date
+                    // change on a later occurrence is refused.
+                    val seriesTiming = if (scope == EditScope.ALL_EVENTS && !existingEvent.rrule.isNullOrEmpty()) {
+                        seriesEdit(formState, existingEvent, EditScope.ALL_EVENTS, openedOnException = loadedEvent.originalEventId != null)
+                            ?: return@withContext Result.failure(
+                                IllegalStateException("Date change on a later occurrence can't apply to all events")
+                            )
+                    } else {
+                        null
                     }
-                    if (laterOccurrence != null && formState.occurrenceDateChanged(laterOccurrence, existingEvent.isAllDay)) {
-                        return@withContext Result.failure(
-                            IllegalStateException("Date change on a later occurrence can't apply to all events")
-                        )
-                    }
-                    val (seriesStartTs, seriesEndTs) = laterOccurrence?.let {
-                        formState.startEndAnchoredToSeries(it, existingEvent.startTs, existingEvent.isAllDay)
-                    } ?: (startTs to endTs)
+                    val seriesStartTs = seriesTiming?.startTs ?: startTs
+                    val seriesEndTs = seriesTiming?.endTs ?: endTs
 
                     val calendarChanged = existingEvent.calendarId != calendarId
 
                     // EventWriter bumps SEQUENCE; the ViewModel doesn't.
 
                     if (calendarChanged) {
+                        // Check the series move before the calendar move, so a refused one moves
+                        // nothing.
+                        if (seriesTiming != null &&
+                            SeriesMove.planSave(existingEvent, seriesTiming, existingEvent.startTs, eventReader.getExceptionsForMaster(existingEvent.id)) == null
+                        ) {
+                            throw MoveNotExpressibleException()
+                        }
                         // The coordinator queues the server side of the move (a MOVE, or a
                         // CREATE and DELETE, depending on the accounts).
                         eventCoordinator.moveEventToCalendar(targetEventId, calendarId)
@@ -3721,6 +3808,10 @@ class HomeViewModel(
                 Log.d(TAG, "Event saved: ${savedEvent.title} (id=${savedEvent.id})")
                 Result.success(savedEvent)
 
+            } catch (e: MoveNotExpressibleException) {
+                Log.w(TAG, "The repeat rule can't express this edit", e)
+                _uiState.update { it.copy(formSaveError = context.getString(R.string.event_form_move_not_expressible)) }
+                Result.failure(e)
             } catch (e: Exception) {
                 Log.e(TAG, "Error saving event", e)
                 Result.failure(e)
@@ -3755,17 +3846,19 @@ class HomeViewModel(
         }
 
         if (displayEvent.isSeriesOccurrence && editScope == EditScope.THIS_EVENT) {
-            // A same-day drop blocks nothing and is known at once; a cross-day
-            // drop is checked off the main thread against the stored series,
-            // and the sheet greys the series scopes until the check lands.
-            val crossDay = isCrossDayMove(displayEvent, droppedStartTs(displayEvent, targetDate, targetStartMinutes))
+            // A cross-day drop, and a same-day drop of a Room series (whose rule may pin
+            // clock times), is checked off the main thread against the stored series, and
+            // the sheet greys the series scopes until the check lands. A same-day device
+            // drop blocks nothing and is known at once.
+            val needsCheck = displayEvent is DisplayEvent.Room ||
+                isCrossDayMove(displayEvent, droppedStartTs(displayEvent, targetDate, targetStartMinutes))
             val pending = PendingDragReschedule(
                 displayEvent, targetDate, targetStartMinutes,
-                blockedScopes = if (crossDay) null else emptySet(),
+                blockedScopes = if (needsCheck) null else emptySet(),
             )
             dragAvailabilityJob?.cancel()
             _uiState.update { it.copy(pendingDragReschedule = pending) }
-            if (crossDay) resolveDragAvailability(pending)
+            if (needsCheck) resolveDragAvailability(pending)
             return
         }
 
@@ -3885,12 +3978,25 @@ class HomeViewModel(
         }
 
     /**
-     * The series scopes a cross-day drop of [room] can't use, read from the
-     * stored series (not the snapshot the timeline showed).
+     * The series scopes a drop of [room] can't use, read from the stored series (not the
+     * snapshot the timeline showed). A same-day drop is checked against what the save writes
+     * ([SeriesMove.planSave], [SeriesMove.canSplit]); a cross-day drop with
+     * [RruleShift.dragAvailability].
      */
     private suspend fun blockedDragScopes(room: DisplayEvent.Room, droppedStartTs: Long): Set<EditScope> {
         val master = eventReader.getEventById(room.event.originalEventId ?: room.event.id)
             ?: return setOf(EditScope.ALL_EVENTS, EditScope.THIS_AND_FUTURE)
+        if (!isCrossDayMove(room, droppedStartTs)) {
+            val exceptions = eventReader.getExceptionsForMaster(master.id)
+            val delta = droppedStartTs - room.occurrence.startTs
+            val allEvents = master.copy(startTs = master.startTs + delta, endTs = master.endTs + delta)
+            val draggedLength = room.endTs - room.startTs
+            val thisAndFuture = master.copy(startTs = droppedStartTs, endTs = droppedStartTs + draggedLength)
+            return buildSet {
+                if (SeriesMove.planSave(master, allEvents, master.startTs, exceptions) == null) add(EditScope.ALL_EVENTS)
+                if (!SeriesMove.canSplit(master, room.occurrence.startTs, thisAndFuture, exceptions)) add(EditScope.THIS_AND_FUTURE)
+            }
+        }
         val availability = RruleShift.dragAvailability(
             master = master,
             exceptions = eventReader.getExceptionsForMaster(master.id),
@@ -3948,6 +4054,13 @@ class HomeViewModel(
         isRecurringDevice: Boolean,
         loadedIsAllDay: Boolean,
     ) {
+        val (formStart, _) = formState.toStartEndTs()
+        // A Room series edit that moves the start, zone or all-day flag is checked against the
+        // stored series before its series scopes are offered.
+        val checksMove = !isRecurringDevice && formState.editingEventId != null && (
+            formStart != occurrenceTs || formState.isAllDay != loadedIsAllDay ||
+                (!formState.isAllDay && !ZoneCatalog.sameZone(formState.timezone ?: formState.editingZone, formState.editingZone))
+            )
         _uiState.update {
             it.copy(
                 pendingFormSave = PendingFormSave(
@@ -3959,12 +4072,95 @@ class HomeViewModel(
                     isRecurringDevice = isRecurringDevice,
                     loadedIsAllDay = loadedIsAllDay,
                     occurrenceDateChanged = formState.occurrenceDateChanged(occurrenceTs, loadedIsAllDay),
+                    blockedScopes = if (checksMove) null else emptySet(),
                 )
             )
         }
+        formScopeCheckJob?.cancel()
+        if (!checksMove) return
+        val editingId = formState.editingEventId ?: return
+        formScopeCheckJob = viewModelScope.launch {
+            val blocked = withContext(ioDispatcher) {
+                try {
+                    formBlockedScopes(formState, editingId, occurrenceTs)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "Couldn't check the form save's scopes", e)
+                    setOf(EditScope.ALL_EVENTS, EditScope.THIS_AND_FUTURE)
+                }
+            }
+            _uiState.update { state ->
+                val pending = state.pendingFormSave
+                if (pending != null && pending.formState == formState) {
+                    state.copy(pendingFormSave = pending.copy(blockedScopes = blocked))
+                } else {
+                    state
+                }
+            }
+        }
+    }
+
+    private var formScopeCheckJob: Job? = null
+
+    /**
+     * The series scopes a form save of [formState] can't use: what [saveEvent] would write for
+     * each, planned against the stored series ([SeriesMove.planSave], [SeriesMove.canSplit]).
+     */
+    private suspend fun formBlockedScopes(formState: org.onekash.kashcal.ui.components.EventFormState, editingId: Long, occurrenceTs: Long): Set<EditScope> {
+        val loaded = eventReader.getEventById(editingId) ?: return setOf(EditScope.ALL_EVENTS, EditScope.THIS_AND_FUTURE)
+        val master = loaded.originalEventId?.let { eventReader.getEventById(it) } ?: loaded
+        val exceptions = eventReader.getExceptionsForMaster(master.id)
+        return buildSet {
+            val all = seriesEdit(formState, master, EditScope.ALL_EVENTS, openedOnException = loaded.originalEventId != null)
+            if (all != null && SeriesMove.planSave(master, all, master.startTs, exceptions) == null) add(EditScope.ALL_EVENTS)
+            val future = seriesEdit(formState, master, EditScope.THIS_AND_FUTURE, openedOnException = loaded.originalEventId != null)
+            if (future != null && !SeriesMove.canSplit(master, occurrenceTs, future, exceptions)) add(EditScope.THIS_AND_FUTURE)
+        }
+    }
+
+    /**
+     * The series start, end, all-day flag, zone and rule an All events or This and future save
+     * of [formState] writes over [master], or null when All events refuses a date change made
+     * on a later occurrence. One computation for [saveEvent] and its scope check.
+     */
+    private fun seriesEdit(
+        formState: org.onekash.kashcal.ui.components.EventFormState,
+        master: org.onekash.kashcal.data.db.entity.Event,
+        scope: EditScope,
+        openedOnException: Boolean,
+    ): org.onekash.kashcal.data.db.entity.Event? {
+        val (startTs, endTs) = formState.toStartEndTs()
+        val (seriesStart, seriesEnd) = if (scope == EditScope.ALL_EVENTS) {
+            // "All events" from a form opened on a later occurrence: the form holds that
+            // occurrence's date, but the series starts earlier. Keep the series' own first date
+            // so no occurrence before this one is cut; only a changed clock time or zone moves it.
+            // A changed date isn't offered for a later occurrence (the scope sheet withholds All
+            // events), so it is refused here too.
+            val later = formState.editingOccurrenceTs?.takeIf { openedOn ->
+                !openedOnException && !master.rrule.isNullOrEmpty() && openedOn > master.startTs
+            }
+            if (later != null && formState.occurrenceDateChanged(later, master.isAllDay)) return null
+            later?.let { formState.startEndAnchoredToSeries(it, master.startTs, master.isAllDay, master.timezone) } ?: (startTs to endTs)
+        } else {
+            startTs to endTs
+        }
+        return master.copy(
+            startTs = seriesStart,
+            endTs = seriesEnd,
+            isAllDay = formState.isAllDay,
+            timezone = if (formState.isAllDay) null else (formState.timezone ?: master.timezone),
+            rrule = formState.rrule,
+        )
+    }
+
+    /** Clears the form's inline save error, when the form closes. */
+    fun clearFormSaveError() {
+        _uiState.update { it.copy(formSaveError = null) }
     }
 
     fun cancelPendingFormSave() {
+        formScopeCheckJob?.cancel()
         _uiState.update { it.copy(pendingFormSave = null) }
     }
 
@@ -4092,12 +4288,11 @@ class HomeViewModel(
             throw MoveRefusedException("This move can't be applied to $scope")
         }
         val now = System.currentTimeMillis()
+        // The writer rewrites the stored rule for the move ([SeriesMove]).
         if (scope == EditScope.ALL_EVENTS) {
             val start = RruleShift.movedStart(master, occurrenceTs, newStartTs)
-            val rule = master.rrule?.let { RruleShift.shift(it, master.startTs, start, master.timezone, master.isAllDay) }
-                ?: throw MoveRefusedException("The repeat rule can't follow this move")
             eventCoordinator.updateEvent(
-                master.copy(startTs = start, endTs = start + (master.endTs - master.startTs), rrule = rule, updatedAt = now)
+                master.copy(startTs = start, endTs = start + (master.endTs - master.startTs), updatedAt = now)
             )
         } else {
             val draggedDuration = room.endTs - room.startTs
@@ -4105,13 +4300,11 @@ class HomeViewModel(
                 masterEventId = masterId,
                 splitTimeMs = occurrenceTs,
                 changes = { fresh ->
-                    val rule = fresh.rrule?.let { RruleShift.shift(it, occurrenceTs, newStartTs, fresh.timezone, fresh.isAllDay) }
-                        ?: throw MoveRefusedException("The repeat rule can't follow this move")
                     // The check refused any deleted or added date from the split on, so the ones
                     // left are all before it. Carried over they could hit a slot of the new series
                     // (a move to an earlier day), so the new series starts without them.
                     fresh.copy(
-                        startTs = newStartTs, endTs = newStartTs + draggedDuration, rrule = rule,
+                        startTs = newStartTs, endTs = newStartTs + draggedDuration,
                         exdate = null, rdate = null, updatedAt = now,
                     )
                 },
@@ -4159,7 +4352,10 @@ class HomeViewModel(
     /**
      * Re-reads the event [move] changes and, when it is as the grid showed it at the drop
      * ([checkRoomMove], [checkDeviceMove]), writes the move through the event's own path:
-     * [EventCoordinator] for a Room event, [DeviceEventWriter] for a device one.
+     * [EventCoordinator] for a Room event, [DeviceEventWriter] for a device one. A Room
+     * occurrence already changed moves as that occurrence of its series
+     * ([EventCoordinator.editSingleOccurrence]), keyed by its original start (RFC 5545
+     * §3.8.4.4), so it stays one override, uploaded with the series on a synced calendar.
      */
     private suspend fun writeMove(move: PendingMove): MoveSaveOutcome {
         val displayEvent = move.original
@@ -4184,7 +4380,21 @@ class HomeViewModel(
                         val isException = event.originalEventId != null
 
                         when {
-                            !isRecurring || isException -> {
+                            isException -> {
+                                // Without its key the occurrence can't be found in its series,
+                                // and writing it would add a second override.
+                                val key = event.originalInstanceTime ?: return@withContext MoveSaveOutcome.CHANGED
+                                eventCoordinator.editSingleOccurrence(
+                                    masterEventId = requireNotNull(event.originalEventId),
+                                    occurrenceTimeMs = key,
+                                    // The occurrence's own row, not the series projection the
+                                    // lambda receives, so its title and other edits stay.
+                                    changes = {
+                                        event.copy(startTs = newStartTs, endTs = newEndTs, updatedAt = System.currentTimeMillis())
+                                    },
+                                )
+                            }
+                            !isRecurring -> {
                                 eventCoordinator.updateEvent(
                                     event.copy(startTs = newStartTs, endTs = newEndTs, updatedAt = System.currentTimeMillis())
                                 )
@@ -4252,11 +4462,11 @@ class HomeViewModel(
                             DragSaveCheck.FRESH -> Unit
                         }
                         // Provider writes set AVAILABILITY and EVENT_COLOR on every call,
-                        // and a new exception row otherwise gets the defaults, so carry the
-                        // instance's current values or the drag resets the event to busy and
-                        // strips its per-event colour. Guests and tags are not passed: an
-                        // existing row keeps its own, and a new exception or the future half
-                        // of a split copies the series'.
+                        // and a new row otherwise gets the defaults, so carry the instance's
+                        // current values or the drag resets the event to busy and strips its
+                        // per-event colour. Guests and tags are not passed: an existing row
+                        // keeps its own, and a new row or the future half of a split copies
+                        // the series'.
                         // Reminders are null so the provider keeps them as stored, types
                         // included: the instance only carries their minutes, and none at all
                         // when the range load failed to read them.
@@ -4317,6 +4527,9 @@ class HomeViewModel(
         } catch (e: MoveRefusedException) {
             Log.w(TAG, "The stored series no longer allows the move", e)
             MoveSaveOutcome.CHANGED
+        } catch (e: MoveNotExpressibleException) {
+            Log.w(TAG, "The repeat rule can't express the move", e)
+            MoveSaveOutcome.CHANGED
         } catch (e: Exception) {
             Log.e(TAG, "Error rescheduling event", e)
             MoveSaveOutcome.FAILED
@@ -4362,7 +4575,7 @@ class HomeViewModel(
             newEndTs = newEndTs,
         )
         val needsCheck = move.scope != EditScope.THIS_EVENT && original.isSeriesOccurrence &&
-            isCrossDayMove(original, newStartTs)
+            (original is DisplayEvent.Room || isCrossDayMove(original, newStartTs))
         if (!needsCheck) {
             stageMove(retargeted)
             return
@@ -4737,8 +4950,7 @@ class HomeViewModel(
     }
 
     /**
-     * Deletes one occurrence of a device series: a cancelled exception row, or the existing
-     * exception row cancelled.
+     * Deletes one occurrence of a device series ([DeviceEventWriter.deleteSingleOccurrence]).
      */
     suspend fun deleteDeviceSingleOccurrence(
         masterEventId: Long,
@@ -4893,7 +5105,8 @@ class HomeViewModel(
      * Saves a device event from the form, picking the writer method for the edit scope the way
      * [saveEvent] picks EventCoordinator's:
      * - "This and future" on an occurrence: split the series there
-     * - One occurrence: create or update its exception row
+     * - One occurrence: update its exception row, or save it as a new row
+     *   ([DeviceEventWriter.editSingleOccurrence])
      * - A non-recurring event in another calendar: move it
      * - An existing event: update it in place (a whole series for "All events")
      * - Otherwise: create a new event
@@ -4984,7 +5197,7 @@ class HomeViewModel(
                                 ).also { showError(CalendarError.DeviceCalendar.WriteFailed("Date change on a later occurrence")) }
                             }
                             val (seriesStart, seriesEnd) =
-                                formState.startEndAnchoredToSeries(openedOn, existing.startTs, existing.isAllDay)
+                                formState.startEndAnchoredToSeries(openedOn, existing.startTs, existing.isAllDay, existing.timezone)
                             draft = draft.copy(startTs = seriesStart, endTs = seriesEnd)
                         }
                     }
@@ -5335,7 +5548,7 @@ internal fun rezoneLocalDateTime(ms: Long, oldZone: ZoneId, newZone: ZoneId): Lo
 
 /**
  * Returns [filter] with the dates a picked day or range holds as local midnights moved to the
- * same dates in [newZone]; the relative filters (Upcoming, This week and the like) are kept.
+ * same dates in [newZone]; This week and This month are kept, since they follow today's date.
  */
 internal fun rezoneDateFilter(filter: DateFilter, oldZone: ZoneId, newZone: ZoneId): DateFilter =
     when (filter) {

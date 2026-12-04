@@ -111,6 +111,11 @@
     <string name="label_event_title">事件标题</string>
     <string name="label_location">地点</string>
     <string name="label_location_hint">地址或链接</string>
+    <string name="location_shows_as_meeting">显示为 %1$s，并带有“加入”按钮</string>
+    <string name="action_join">加入</string>
+    <string name="cd_join_meeting">加入 %1$s</string>
+    <string name="cd_copy_link">复制链接</string>
+    <string name="link_copied">已复制链接</string>
     <string name="label_notes">备注</string>
     <string name="label_categories">标签</string>
     <string name="tags_new">新建标签</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">还有 %1$d 个</string>
     <string name="tags_autocomplete_create_new">创建“%1$s”</string>
     <string name="cd_tag">标签：%1$s</string>
+    <string name="tags_show_events_click_label">显示具有此标签的事件</string>
+    <string name="tags_show_events">显示事件</string>
     <string name="cd_tags_move_menu">移动标签</string>
     <string name="tags_move_above_notes">上移到备注上方</string>
     <string name="tags_move_below_notes">下移到备注下方</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">输入6位十六进制字符 (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">全部</string>
     <string name="view_week">周</string>
     <string name="view_month">月</string>
     <string name="label_all_day">全天</string>
@@ -201,7 +207,6 @@
     <string name="settings_sync_history_subtitle">查看同步会话（过去48小时）</string>
     <string name="settings_import_subtitle">从 ICS 文件将事件添加到任意日历</string>
     <string name="settings_birthday_reminder">生日提醒</string>
-    <string name="settings_use_device_timezone">使用设备时区</string>
     <string name="settings_section_calendars">日历与账户</string>
     <string name="settings_section_appearance">外观</string>
     <string name="settings_section_creating_events">事件偏好设置</string>
@@ -465,7 +470,6 @@
     <string name="cd_recurring">重复</string>
     <string name="cd_enabled">已启用</string>
     <string name="cd_sync_error">同步错误</string>
-    <string name="cd_select_label">选择%1$s</string>
     <string name="cd_wheel_picker">有 %1$d 个选项的滚轮选择器</string>
     <string name="cd_time_entry_keyboard">输入精确时间</string>
     <string name="time_entry_dialog_title">输入时间</string>
@@ -518,7 +522,6 @@
     <string name="option_saturday">星期六</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">未找到事件</string>
     <string name="empty_no_upcoming_events">没有即将到来的事件</string>
     <string name="empty_no_calendars">没有可用的日历</string>
 
@@ -820,6 +823,8 @@
     <string name="cd_pick_month_year">选择月和年</string>
     <string name="cd_previous_month">上个月</string>
     <string name="cd_next_month">下个月</string>
+    <string name="cd_previous_day">前一天</string>
+    <string name="cd_next_day">后一天</string>
     <string name="cd_month_year_picker">月和年选择器</string>
     <string name="cd_remove_alert">移除提醒</string>
     <string name="cd_warning">警告</string>
@@ -831,6 +836,23 @@
     <string name="label_ends">结束</string>
     <string name="sheet_hint_change_end">点按某一天可更改结束日期</string>
     <string name="label_timezone">时区</string>
+    <string name="timezone_row_city_zone">%1$s（%2$s）</string>
+    <string name="cd_timezone_city_name_offset">%1$s，%2$s，%3$s</string>
+    <string name="cd_timezone_city_offset">%1$s，%2$s</string>
+    <string name="timezone_search_hint">搜索城市、国家或时区</string>
+    <string name="timezone_section_this_event">此事件</string>
+    <string name="timezone_section_device">设备时区</string>
+    <string name="timezone_section_recent">最近使用</string>
+    <string name="timezone_section_all">所有时区</string>
+    <string name="timezone_offsets_on">%1$s 的时差</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">日历中的名称：%1$s</string>
+    <string name="timezone_shown_in_device_time">按设备时间显示</string>
+    <string name="timezone_loading">正在加载时区…</string>
+    <string name="timezone_no_match">没有匹配的时区</string>
+    <string name="timezone_no_match_hint">试试城市、国家或 +5:30 这样的时差</string>
+    <string name="cd_timezone_join">%1$s，%2$s</string>
     <string name="label_alerts">提醒</string>
     <string name="label_add_alert">添加提醒</string>
     <string name="label_recurrence_never">永不</string>
@@ -840,7 +862,6 @@
     <string name="label_default_calendar_hint">新事件将在此日历中创建</string>
     <string name="label_reminders_truncated">%1$d 个未显示（共 %2$d 个，最多可编辑 %3$d 个）</string>
     <string name="label_found_events">发现：%1$d 个事件</string>
-    <string name="placeholder_search">搜索…</string>
     <string name="settings_search_placeholder">搜索设置…</string>
     <string name="settings_search_no_results">未找到与 \"%1$s\" 匹配的设置</string>
     <string name="cd_search_settings">搜索设置</string>
@@ -1052,6 +1073,8 @@
     <string name="event_untitled">无标题事件</string>
     <string name="recurring_this_event">仅此事件</string>
     <string name="recurring_all_events">所有事件</string>
+    <string name="recurring_scope_move_not_expressible">重复规则无法适应此更改</string>
+    <string name="event_form_move_not_expressible">重复规则无法适应此更改。未保存任何内容。</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">参加者</string>
@@ -1110,6 +1133,58 @@
     <string name="empty_no_events_day_4">日历状态：空得妙不可言。</string>
     <string name="empty_no_events_day_5">没有安排，享受这份宁静吧。</string>
     <string name="filter_date">日期</string>
+    <string name="search_tab_upcoming">未来</string>
+    <string name="search_tab_past">过去</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="other">%1$s，%2$d 个事件</item>
+    </plurals>
+    <string name="search_date_this_week">本周</string>
+    <string name="search_date_this_month">本月</string>
+    <string name="search_date_pick">选择日期…</string>
+    <string name="search_next">下次：%1$s</string>
+    <string name="search_last">上次：%1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">地点：</string>
+    <string name="search_reason_notes">备注：</string>
+    <string name="search_reason_guest">嘉宾：</string>
+    <string name="search_keep_typing">继续输入以搜索</string>
+    <string name="search_no_matches">没有与“%1$s”匹配的事件</string>
+    <string name="search_no_events_tagged">没有标记为“%1$s”的事件</string>
+    <string name="search_lookback_line">同步回溯范围：%1$s</string>
+    <string name="search_sync_settings">同步设置</string>
+    <string name="cd_search_sync_settings">打开同步回溯范围设置</string>
+    <plurals name="search_show_past">
+        <item quantity="other">显示 %d 个过去的事件</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="other">隐藏的日历中还有 %d 个</item>
+    </plurals>
+    <string name="search_show">显示</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="other">显示隐藏日历中的 %d 个匹配项</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="other">显示隐藏日历中的 %d 个</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="other">包括 %d 个隐藏的日历</item>
+    </plurals>
+    <string name="search_leave_out">排除</string>
+    <string name="cd_search_leave_out">排除隐藏的日历</string>
+    <string name="search_hidden_calendar">%1$s · 已隐藏</string>
+    <string name="cd_search_date_this_week">显示本周的匹配项</string>
+    <string name="cd_search_date_this_month">显示本月的匹配项</string>
+    <string name="cd_search_date_pick">选择要搜索的日期</string>
+    <string name="search_announce">%1$s，%2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="other">未来 %d 个</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="other">过去 %d 个</item>
+    </plurals>
+    <string name="search_no_past_events">没有过去的事件</string>
+    <string name="search_no_events_in_dates">这些日期没有事件</string>
     <string name="label_select_date">选择日期</string>
     <string name="hint_tap_date_range">点击同一日期选择单天，或点击另一日期选择范围</string>
     <string name="cd_clear">清除</string>
@@ -1190,6 +1265,7 @@
     <string name="rrule_unit_year">年</string>
     <string name="cd_decrease_interval">减少间隔</string>
     <string name="cd_increase_interval">增加间隔</string>
+    <string name="error_recurrence_interval_range">请输入 %1$d 到 %2$d 之间的数字</string>
     <string name="rrule_starting">%1$s从%2$s开始%3$s</string>
     <string name="rrule_since">%1$s · 自%2$s起</string>
 
@@ -1354,6 +1430,13 @@
     <string name="ics_feed_error_access_denied">此订阅源的服务器拒绝了访问。</string>
     <string name="ics_feed_error_too_large">此日历订阅源太大，无法下载。</string>
     <string name="ics_feed_error_unreadable">无法显示此订阅源中的事件。</string>
+    <string name="ics_feed_error_event_not_saved">“%1$s”未保存。</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="other">%1$d 个事件未保存。</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="other">%1$d 个事件未保存，包括“%2$s”。</item>
+    </plurals>
     <string name="insights_title">洞察</string>
     <string name="insights_period_this_week">周</string>
     <string name="insights_period_last_week">上周</string>
@@ -1521,5 +1604,95 @@
     <string name="print_doc_page_of">第 %1$s 页，共 %2$s 页</string>
     <string name="print_doc_numbers_note">编号与详情页对应，详情页完整列出每个事件。</string>
     <string name="print_doc_times_in">时间以%1$s显示</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">我的%1$s</string>
+    <string name="recap_persona_early_bird">早起达人</string>
+    <string name="recap_persona_night_owl">夜猫子</string>
+    <string name="recap_persona_weekend_warrior">周末达人</string>
+    <string name="recap_persona_creature_of_habit">规律派</string>
+    <string name="recap_persona_juggler">多面手</string>
+    <string name="recap_persona_free_spirit">自在随性</string>
+    <string name="recap_persona_sprinter">冲刺型</string>
+    <string name="recap_persona_steady">稳健型</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%1$d 天在%2$s前开始</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%1$d 天忙到%2$s以后</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% 的时间在周末</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% 的事件是重复事件</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">%1$d 天有 %2$d 个或更多事件</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% 的日子没有安排</string>
+    <string name="recap_persona_sprinter_line">%1$s是平常月份的 %2$s 倍</string>
+    <string name="recap_persona_steady_line">每个月都接近平常水平</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">小时</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">事件</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">最常用日历，%1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">最常用日历</string>
+    <string name="recap_tile_busiest_month">最忙的月份</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">属于自己的日子</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">你的%1$s</string>
+    <string name="recap_cover_line">回顾你的一年</string>
+    <string name="recap_page_label">你的%1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">日历上的小时数</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">自%1$s以来的小时数</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">日历上的事件</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">%1$s 个事件</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">超过 %1$d 天</item>
+    </plurals>
+    <string name="recap_hours_december">包括 12 月剩余的日子。</string>
+    <string name="recap_since_body">你的同步记录从%1$s开始。</string>
+    <string name="recap_keep_full_year">保留一整年</string>
+    <string name="recap_sync_settings">同步设置</string>
+    <string name="recap_top_calendar_title">你大部分时间花在了%1$s</string>
+    <string name="recap_top_calendar_title_unnamed">你大部分时间花在了一个日历上</string>
+    <string name="recap_top_calendar_next">其次是%1$s，占 %2$d%%。</string>
+    <string name="recap_busiest_month_title">%1$s是你最忙的月份</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">最忙的一天：%1$s，%2$d 个事件。</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s，%2$d 次</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">其次是%1$s，%2$d 次。</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <string name="recap_free_days_unit">没有任何安排</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">属于自己的 %1$d 天</item>
+    </plurals>
+    <string name="recap_free_run">最长的空闲：%1$s至%2$s。</string>
+    <string name="recap_last_title">敬%1$s</string>
+    <string name="recap_support_title">在你的手机上生成，而非服务器</string>
+    <string name="recap_support_detail">无广告，无跟踪。帮助开序历保持如此。</string>
+    <string name="recap_cd_calendars">各日历时长：%1$s</string>
+    <string name="recap_cd_months">每月事件数：%1$s</string>
+    <string name="recap_cd_repeats">重复最多：%1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s，新</string>
 
 </resources>

@@ -111,6 +111,11 @@
     <string name="label_event_title">Kichwa cha tukio</string>
     <string name="label_location">Mahali</string>
     <string name="label_location_hint">Anwani au kiungo</string>
+    <string name="location_shows_as_meeting">Huonyeshwa kama %1$s, pamoja na kitufe cha Jiunge</string>
+    <string name="action_join">Jiunge</string>
+    <string name="cd_join_meeting">Jiunge na %1$s</string>
+    <string name="cd_copy_link">Nakili kiungo</string>
+    <string name="link_copied">Kiungo kimenakiliwa</string>
     <string name="label_notes">Maelezo</string>
     <string name="label_categories">Lebo</string>
     <string name="tags_new">Lebo mpya</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d zaidi</string>
     <string name="tags_autocomplete_create_new">Unda \"%1$s\"</string>
     <string name="cd_tag">Lebo: %1$s</string>
+    <string name="tags_show_events_click_label">Onyesha matukio yenye lebo hii</string>
+    <string name="tags_show_events">Onyesha matukio</string>
     <string name="cd_tags_move_menu">Hamisha lebo</string>
     <string name="tags_move_above_notes">Hamisha juu ya madokezo</string>
     <string name="tags_move_below_notes">Hamisha chini ya madokezo</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Ingiza herufi 6 za hex (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Zote</string>
     <string name="view_week">Wiki</string>
     <string name="view_month">Mwezi</string>
     <string name="label_all_day">Siku nzima</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Tazama vipindi vya kusawazisha (saa 48 zilizopita)</string>
     <string name="settings_import_subtitle">Ongeza matukio kutoka faili ya ICS kwenye kalenda yoyote</string>
     <string name="settings_birthday_reminder">Ukumbusho wa Siku ya Kuzaliwa</string>
-    <string name="settings_use_device_timezone">Tumia eneo la saa la kifaa</string>
     <string name="settings_section_calendars">Kalenda &amp; akaunti</string>
     <string name="settings_section_appearance">Mwonekano</string>
     <string name="settings_section_creating_events">Mapendeleo ya tukio</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">Inarudia</string>
     <string name="cd_enabled">Imewashwa</string>
     <string name="cd_sync_error">Hitilafu ya kusawazisha</string>
-    <string name="cd_select_label">Chagua %1$s</string>
     <string name="cd_wheel_picker">Kichagua gurudumu chenye chaguo %1$d</string>
     <string name="cd_time_entry_keyboard">Weka saa kamili</string>
     <string name="time_entry_dialog_title">Weka saa</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">Jumamosi</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Hakuna matukio yaliyopatikana</string>
     <string name="empty_no_upcoming_events">Hakuna matukio yanayokuja</string>
     <string name="empty_no_calendars">Hakuna kalenda zinazopatikana</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">Chagua mwezi na mwaka</string>
     <string name="cd_previous_month">Mwezi uliopita</string>
     <string name="cd_next_month">Mwezi ujao</string>
+    <string name="cd_previous_day">Siku iliyopita</string>
+    <string name="cd_next_day">Siku inayofuata</string>
     <string name="cd_month_year_picker">Kichagua mwezi na mwaka</string>
     <string name="cd_remove_alert">Ondoa tahadhari</string>
     <string name="cd_warning">Onyo</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">Inaisha</string>
     <string name="sheet_hint_change_end">Gusa siku ili kubadilisha mwisho</string>
     <string name="label_timezone">Eneo la saa</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Tafuta jiji, nchi au eneo</string>
+    <string name="timezone_section_this_event">Tukio hili</string>
+    <string name="timezone_section_device">Eneo la saa la kifaa</string>
+    <string name="timezone_section_recent">Za hivi karibuni</string>
+    <string name="timezone_section_all">Maeneo yote ya saa</string>
+    <string name="timezone_offsets_on">Tofauti za saa tarehe %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Kutoka kwa kalenda: %1$s</string>
+    <string name="timezone_shown_in_device_time">Inaonyeshwa kwa saa ya kifaa</string>
+    <string name="timezone_loading">Inapakia maeneo ya saa…</string>
+    <string name="timezone_no_match">Hakuna eneo la saa linalolingana</string>
+    <string name="timezone_no_match_hint">Jaribu jiji, nchi au tofauti ya saa kama +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Tahadhari</string>
     <string name="label_add_alert">Ongeza Tahadhari</string>
     <string name="label_recurrence_never">Kamwe</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">Matukio mapya yataundwa katika kalenda hii</string>
     <string name="label_reminders_truncated">%1$d hazikuonyeshwa (jumla %2$d, upeo %3$d zinazoweza kuhaririwa)</string>
     <string name="label_found_events">Zimepatikana: matukio %1$d</string>
-    <string name="placeholder_search">Tafuta…</string>
     <string name="settings_search_placeholder">Tafuta mipangilio…</string>
     <string name="settings_search_no_results">Hakuna mipangilio iliyopatikana kwa \"%1$s\"</string>
     <string name="cd_search_settings">Tafuta mipangilio</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">Tukio lisilo na kichwa</string>
     <string name="recurring_this_event">Tukio hili</string>
     <string name="recurring_all_events">Matukio yote</string>
+    <string name="recurring_scope_move_not_expressible">Kanuni ya kurudia haiwezi kufuata mabadiliko haya</string>
+    <string name="event_form_move_not_expressible">Kanuni ya kurudia haiwezi kufuata mabadiliko haya. Hakuna kilichohifadhiwa.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Washiriki</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">Hali ya kalenda: tupu kwa fahari.</string>
     <string name="empty_no_events_day_5">Hakuna kilichopangwa. Furahia utulivu.</string>
     <string name="filter_date">Tarehe</string>
+    <string name="search_tab_upcoming">Yajayo</string>
+    <string name="search_tab_past">Yaliyopita</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, tukio %2$d</item>
+        <item quantity="other">%1$s, matukio %2$d</item>
+    </plurals>
+    <string name="search_date_this_week">Wiki hii</string>
+    <string name="search_date_this_month">Mwezi huu</string>
+    <string name="search_date_pick">Chagua tarehe…</string>
+    <string name="search_next">Lijalo: %1$s</string>
+    <string name="search_last">La mwisho: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Mahali:</string>
+    <string name="search_reason_notes">Maelezo:</string>
+    <string name="search_reason_guest">Mgeni:</string>
+    <string name="search_keep_typing">Endelea kuandika ili kutafuta</string>
+    <string name="search_no_matches">Hakuna matukio yanayolingana na “%1$s”</string>
+    <string name="search_no_events_tagged">Hakuna matukio yaliyowekwa lebo “%1$s”</string>
+    <string name="search_lookback_line">Muda wa Kusawazisha Nyuma: %1$s</string>
+    <string name="search_sync_settings">Mipangilio ya kusawazisha</string>
+    <string name="cd_search_sync_settings">Fungua mpangilio wa muda wa kusawazisha nyuma</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Onyesha tukio %d lililopita</item>
+        <item quantity="other">Onyesha matukio %d yaliyopita</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">%d zaidi katika kalenda iliyofichwa</item>
+        <item quantity="other">%d zaidi katika kalenda zilizofichwa</item>
+    </plurals>
+    <string name="search_show">Onyesha</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Onyesha tokeo %d katika kalenda iliyofichwa</item>
+        <item quantity="other">Onyesha matokeo %d katika kalenda zilizofichwa</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Onyesha %d katika kalenda iliyofichwa</item>
+        <item quantity="other">Onyesha %d katika kalenda zilizofichwa</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Ikijumuisha kalenda %d iliyofichwa</item>
+        <item quantity="other">Ikijumuisha kalenda %d zilizofichwa</item>
+    </plurals>
+    <string name="search_leave_out">Ondoa</string>
+    <string name="cd_search_leave_out">Ondoa kalenda zilizofichwa</string>
+    <string name="search_hidden_calendar">%1$s · imefichwa</string>
+    <string name="cd_search_date_this_week">Onyesha matokeo ya wiki hii</string>
+    <string name="cd_search_date_this_month">Onyesha matokeo ya mwezi huu</string>
+    <string name="cd_search_date_pick">Chagua tarehe za kutafuta</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d yajayo</item>
+        <item quantity="other">%d yajayo</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d lililopita</item>
+        <item quantity="other">%d yaliyopita</item>
+    </plurals>
+    <string name="search_no_past_events">Hakuna matukio yaliyopita</string>
+    <string name="search_no_events_in_dates">Hakuna matukio katika tarehe hizi</string>
     <string name="label_select_date">Chagua tarehe</string>
     <string name="hint_tap_date_range">Gusa tarehe hiyo hiyo kwa siku moja, au tarehe nyingine kwa kipindi</string>
     <string name="cd_clear">Futa</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">Mwaka</string>
     <string name="cd_decrease_interval">Punguza muda</string>
     <string name="cd_increase_interval">Ongeza muda</string>
+    <string name="error_recurrence_interval_range">Ingiza nambari kuanzia %1$d hadi %2$d</string>
     <string name="rrule_starting">%1$s kuanzia %2$s%3$s</string>
     <string name="rrule_since">%1$s · tangu %2$s</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">Seva ya mlisho huu imekataa ufikiaji.</string>
     <string name="ics_feed_error_too_large">Mlisho huu wa kalenda ni mkubwa mno kupakuliwa.</string>
     <string name="ics_feed_error_unreadable">Matukio ya mlisho huu hayakuweza kuonyeshwa.</string>
+    <string name="ics_feed_error_event_not_saved">“%1$s” haikuhifadhiwa.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">Tukio %1$d halikuhifadhiwa.</item>
+        <item quantity="other">Matukio %1$d hayakuhifadhiwa.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">Tukio %1$d halikuhifadhiwa, likiwemo “%2$s”.</item>
+        <item quantity="other">Matukio %1$d hayakuhifadhiwa, likiwemo “%2$s”.</item>
+    </plurals>
     <string name="insights_title">Maarifa</string>
     <string name="insights_period_this_week">Wiki</string>
     <string name="insights_period_last_week">Wiki iliyopita</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">Ukurasa %1$s kati ya %2$s</string>
     <string name="print_doc_numbers_note">Nambari zinalingana na maelezo, yanayoorodhesha kila tukio kikamilifu.</string>
     <string name="print_doc_times_in">Saa zimeonyeshwa kwa %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">%1$s YANGU</string>
+    <string name="recap_persona_early_bird">Mwamkaji wa mapema</string>
+    <string name="recap_persona_night_owl">Mkeshaji wa usiku</string>
+    <string name="recap_persona_weekend_warrior">Shujaa wa wikendi</string>
+    <string name="recap_persona_creature_of_habit">Mtu wa mazoea</string>
+    <string name="recap_persona_juggler">Mwenye shughuli nyingi</string>
+    <string name="recap_persona_free_spirit">Roho huru</string>
+    <string name="recap_persona_sprinter">Mkimbiaji wa kasi</string>
+    <string name="recap_persona_steady">Mwendo thabiti</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">Siku %1$d ilianza kabla ya %2$s</item>
+        <item quantity="other">Siku %1$d zilianza kabla ya %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">Siku %1$d iliendelea baada ya %2$s</item>
+        <item quantity="other">Siku %1$d ziliendelea baada ya %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% ya saa zako zilikuwa wikendi</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% ya matukio yako yalijirudia</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">Siku %1$d yenye matukio %2$d au zaidi</item>
+        <item quantity="other">Siku %1$d zenye matukio %2$d au zaidi</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% ya siku zako zilikuwa huru</string>
+    <string name="recap_persona_sprinter_line">%1$s ilikuwa mara %2$s ya mwezi wako wa kawaida</string>
+    <string name="recap_persona_steady_line">Kila mwezi karibu na kawaida yako</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">saa</item>
+        <item quantity="other">saa</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">tukio</item>
+        <item quantity="other">matukio</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">kalenda kuu, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">kalenda kuu</string>
+    <string name="recap_tile_busiest_month">mwezi wenye shughuli nyingi zaidi</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">siku ya kwako mwenyewe</item>
+        <item quantity="other">siku za kwako mwenyewe</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">%1$s Yako</string>
+    <string name="recap_cover_line">Kuangalia nyuma mwaka wako</string>
+    <string name="recap_page_label">%1$s YAKO</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">saa kwenye kalenda yako</item>
+        <item quantity="other">saa kwenye kalenda yako</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">saa tangu %1$s</item>
+        <item quantity="other">saa tangu %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">tukio kwenye kalenda yako</item>
+        <item quantity="other">matukio kwenye kalenda yako</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">Tukio %1$s</item>
+        <item quantity="other">Matukio %1$s</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Hiyo ni zaidi ya siku %1$d</item>
+        <item quantity="other">Hiyo ni zaidi ya siku %1$d</item>
+    </plurals>
+    <string name="recap_hours_december">Ikijumuisha sehemu iliyobaki ya Desemba.</string>
+    <string name="recap_since_body">Historia yako ya kusawazisha inaanza %1$s.</string>
+    <string name="recap_keep_full_year">Hifadhi mwaka mzima</string>
+    <string name="recap_sync_settings">Mipangilio ya kusawazisha</string>
+    <string name="recap_top_calendar_title">Muda wako mwingi ulienda kwa %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Muda wako mwingi ulienda kwa kalenda moja</string>
+    <string name="recap_top_calendar_next">%1$s ilifuata, kwa %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s ulikuwa mwezi wako wenye shughuli nyingi zaidi</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Siku yako yenye shughuli nyingi zaidi: %1$s, tukio %2$d.</item>
+        <item quantity="other">Siku yako yenye shughuli nyingi zaidi: %1$s, matukio %2$d.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, mara %2$d</item>
+        <item quantity="other">%1$s, mara %2$d</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Kisha %1$s, mara %2$d.</item>
+        <item quantity="other">Kisha %1$s, mara %2$d.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">Siku %1$d</item>
+        <item quantity="other">Siku %1$d</item>
+    </plurals>
+    <string name="recap_free_days_unit">bila chochote kilichopangwa</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">Siku %1$d ya kwako mwenyewe</item>
+        <item quantity="other">Siku %1$d za kwako mwenyewe</item>
+    </plurals>
+    <string name="recap_free_run">Kipindi kirefu zaidi: %1$s hadi %2$s.</string>
+    <string name="recap_last_title">Heri ya %1$s</string>
+    <string name="recap_support_title">Imetengenezwa kwenye simu yako, si kwenye seva</string>
+    <string name="recap_support_detail">Hakuna matangazo, hakuna ufuatiliaji. Saidia KashCal ibaki hivyo.</string>
+    <string name="recap_cd_calendars">Saa kwa kila kalenda: %1$s</string>
+    <string name="recap_cd_months">Matukio kwa mwezi: %1$s</string>
+    <string name="recap_cd_repeats">Yanayorudiwa zaidi: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, mpya</string>
 
 </resources>

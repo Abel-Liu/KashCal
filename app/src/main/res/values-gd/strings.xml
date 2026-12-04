@@ -111,6 +111,11 @@
     <string name="label_event_title">Tiotal an tachartais</string>
     <string name="label_location">Àite</string>
     <string name="label_location_hint">Seòladh no ceangal</string>
+    <string name="location_shows_as_meeting">Nochdaidh e mar %1$s, le putan Gabh pàirt</string>
+    <string name="action_join">Gabh pàirt</string>
+    <string name="cd_join_meeting">Gabh pàirt ann an %1$s</string>
+    <string name="cd_copy_link">Dèan lethbhreac dhen cheangal</string>
+    <string name="link_copied">Chaidh lethbhreac a dhèanamh dhen cheangal</string>
     <string name="label_notes">Notaichean</string>
     <string name="label_categories">Tagaichean</string>
     <string name="tags_new">Taga ùr</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d eile</string>
     <string name="tags_autocomplete_create_new">Cruthaich «%1$s»</string>
     <string name="cd_tag">Taga: %1$s</string>
+    <string name="tags_show_events_click_label">Seall tachartasan leis an taga seo</string>
+    <string name="tags_show_events">Seall tachartasan</string>
     <string name="cd_tags_move_menu">Gluais tagaichean</string>
     <string name="tags_move_above_notes">Gluais os cionn nan nòtaichean</string>
     <string name="tags_move_below_notes">Gluais fo na nòtaichean</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Cuir a-steach 6 caractaran hex (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Na h-Uile</string>
     <string name="view_week">Seachdain</string>
     <string name="view_month">Mìos</string>
     <string name="label_all_day">Fad an latha</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Seall seiseanan sioncronachaidh (48 uairean mu dheireadh)</string>
     <string name="settings_import_subtitle">Cuir tachartasan bho fhaidhle ICS ri mìosachan sam bith</string>
     <string name="settings_birthday_reminder">Cuimhneachan Co-là Breith</string>
-    <string name="settings_use_device_timezone">Cleachd roinn-tìde an uidheim</string>
     <string name="settings_section_calendars">Mìosachain is cunntasan</string>
     <string name="settings_section_appearance">Coltas</string>
     <string name="settings_section_creating_events">Roghainnean thachartasan</string>
@@ -465,7 +470,6 @@
     <string name="cd_recurring">Ath-thachairteil</string>
     <string name="cd_enabled">Air a chur an comas</string>
     <string name="cd_sync_error">Mearachd sioncronachaidh</string>
-    <string name="cd_select_label">Tagh %1$s</string>
     <string name="cd_wheel_picker">Roghadair cuibhle le %1$d roghainn</string>
     <string name="cd_time_entry_keyboard">Cuir a-steach an t-àm mionaideach</string>
     <string name="time_entry_dialog_title">Cuir a-steach an t-àm</string>
@@ -518,7 +522,6 @@
     <string name="option_saturday">Disathairne</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Cha deach tachartasan a lorg</string>
     <string name="empty_no_upcoming_events">Gun tachartasan a\' tighinn</string>
     <string name="empty_no_calendars">Chan eil mìosachain ri fhaighinn</string>
 
@@ -847,6 +850,8 @@
     <string name="cd_pick_month_year">Tagh mìos is bliadhna</string>
     <string name="cd_previous_month">Am mìos roimhe</string>
     <string name="cd_next_month">An ath mhìos</string>
+    <string name="cd_previous_day">An latha roimhe</string>
+    <string name="cd_next_day">An ath latha</string>
     <string name="cd_month_year_picker">Roghadair mìosa is bliadhna</string>
     <string name="cd_remove_alert">Thoir rabhadh air falbh</string>
     <string name="cd_warning">Rabhadh</string>
@@ -858,6 +863,23 @@
     <string name="label_ends">A\' Crìochnachadh</string>
     <string name="sheet_hint_change_end">Thoir gnogag air latha gus an deireadh atharrachadh</string>
     <string name="label_timezone">Roinn-tìde</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Lorg baile, dùthaich no roinn-tìde</string>
+    <string name="timezone_section_this_event">An tachartas seo</string>
+    <string name="timezone_section_device">Roinn-tìde an uidheim</string>
+    <string name="timezone_section_recent">O chionn goirid</string>
+    <string name="timezone_section_all">Gach roinn-tìde</string>
+    <string name="timezone_offsets_on">Eadar-dhealachaidhean air %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Bhon mhìosachan: %1$s</string>
+    <string name="timezone_shown_in_device_time">Ga shealltainn ann an tìde an uidheim</string>
+    <string name="timezone_loading">A\' luchdadh nan roinnean-tìde…</string>
+    <string name="timezone_no_match">Chan eil roinn-tìde a\' freagairt</string>
+    <string name="timezone_no_match_hint">Feuch baile, dùthaich no eadar-dhealachadh mar +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Rabhaidhean</string>
     <string name="label_add_alert">Cuir Rabhadh Ris</string>
     <string name="label_recurrence_never">Gu bràth</string>
@@ -867,7 +889,6 @@
     <string name="label_default_calendar_hint">Thèid tachartasan ùra a chruthachadh sa mhìosachan seo</string>
     <string name="label_reminders_truncated">%1$d gun sealltainn (%2$d san iomlan, as motha %3$d ri dheasachadh)</string>
     <string name="label_found_events">Air lorg: %1$d tachartas</string>
-    <string name="placeholder_search">Lorg…</string>
     <string name="settings_search_placeholder">Lorg sna roghainnean…</string>
     <string name="settings_search_no_results">Cha deach roghainn a lorg airson \"%1$s\"</string>
     <string name="cd_search_settings">Lorg sna roghainnean</string>
@@ -1199,6 +1220,8 @@
     <string name="event_untitled">Tachartas gun tiotal</string>
     <string name="recurring_this_event">An tachartas seo</string>
     <string name="recurring_all_events">Gach tachartas</string>
+    <string name="recurring_scope_move_not_expressible">Chan urrainn do riaghailt an ath-dhèanaimh an atharrachadh seo a leantainn</string>
+    <string name="event_form_move_not_expressible">Chan urrainn do riaghailt an ath-dhèanaimh an atharrachadh seo a leantainn. Cha deach dad a shàbhaladh.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Luchd-frithealaidh</string>
@@ -1275,6 +1298,82 @@
     <string name="empty_no_events_day_4">Inbhe a\' mhìosachain: àlainn falamh.</string>
     <string name="empty_no_events_day_5">Chan eil dad air a phlanadh. Gabh tlachd às an t-sàmhchair.</string>
     <string name="filter_date">Ceann-là</string>
+    <string name="search_tab_upcoming">Ri thighinn</string>
+    <string name="search_tab_past">Seachad</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d thachartas</item>
+        <item quantity="two">%1$s, %2$d thachartas</item>
+        <item quantity="few">%1$s, %2$d tachartasan</item>
+        <item quantity="other">%1$s, %2$d tachartas</item>
+    </plurals>
+    <string name="search_date_this_week">An t-seachdain seo</string>
+    <string name="search_date_this_month">Am mìos seo</string>
+    <string name="search_date_pick">Tagh cinn-latha…</string>
+    <string name="search_next">An ath thuras: %1$s</string>
+    <string name="search_last">Mu dheireadh: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Àite:</string>
+    <string name="search_reason_notes">Notaichean:</string>
+    <string name="search_reason_guest">Aoigh:</string>
+    <string name="search_keep_typing">Cùm ort a\' sgrìobhadh gus lorg</string>
+    <string name="search_no_matches">Chan eil tachartas a\' freagairt ri “%1$s”</string>
+    <string name="search_no_events_tagged">Chan eil tachartas le taga “%1$s”</string>
+    <string name="search_lookback_line">Coimhead Air Ais Sioncronachaidh: %1$s</string>
+    <string name="search_sync_settings">Roghainnean sioncronachaidh</string>
+    <string name="cd_search_sync_settings">Fosgail roghainn coimhead air ais sioncronachaidh</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Seall %d thachartas a chaidh seachad</item>
+        <item quantity="two">Seall %d thachartas a chaidh seachad</item>
+        <item quantity="few">Seall %d tachartasan a chaidh seachad</item>
+        <item quantity="other">Seall %d tachartas a chaidh seachad</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">%d eile ann am mìosachan falaichte</item>
+        <item quantity="two">%d eile ann am mìosachain fhalaichte</item>
+        <item quantity="few">%d eile ann am mìosachain fhalaichte</item>
+        <item quantity="other">%d eile ann am mìosachain fhalaichte</item>
+    </plurals>
+    <string name="search_show">Seall</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Seall %d toradh ann am mìosachan falaichte</item>
+        <item quantity="two">Seall %d thoradh ann am mìosachain fhalaichte</item>
+        <item quantity="few">Seall %d toraidhean ann am mìosachain fhalaichte</item>
+        <item quantity="other">Seall %d toradh ann am mìosachain fhalaichte</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Seall %d ann am mìosachan falaichte</item>
+        <item quantity="two">Seall %d ann am mìosachain fhalaichte</item>
+        <item quantity="few">Seall %d ann am mìosachain fhalaichte</item>
+        <item quantity="other">Seall %d ann am mìosachain fhalaichte</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">A\' gabhail a-steach %d mhìosachan falaichte</item>
+        <item quantity="two">A\' gabhail a-steach %d mhìosachan fhalaichte</item>
+        <item quantity="few">A\' gabhail a-steach %d mìosachain fhalaichte</item>
+        <item quantity="other">A\' gabhail a-steach %d mìosachan falaichte</item>
+    </plurals>
+    <string name="search_leave_out">Fàg às</string>
+    <string name="cd_search_leave_out">Fàg às mìosachain fhalaichte</string>
+    <string name="search_hidden_calendar">%1$s · falaichte</string>
+    <string name="cd_search_date_this_week">Seall toraidhean na seachdain seo</string>
+    <string name="cd_search_date_this_month">Seall toraidhean a\' mhìos seo</string>
+    <string name="cd_search_date_pick">Tagh cinn-latha airson lorg</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d ri thighinn</item>
+        <item quantity="two">%d ri thighinn</item>
+        <item quantity="few">%d ri thighinn</item>
+        <item quantity="other">%d ri thighinn</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d seachad</item>
+        <item quantity="two">%d seachad</item>
+        <item quantity="few">%d seachad</item>
+        <item quantity="other">%d seachad</item>
+    </plurals>
+    <string name="search_no_past_events">Chan eil tachartas seachad ann</string>
+    <string name="search_no_events_in_dates">Chan eil tachartas air na cinn-latha seo</string>
     <string name="label_select_date">Tagh ceann-là</string>
     <string name="hint_tap_date_range">Thoir gnogag air an aon cheann-là airson aon là, no ceann-là eile airson raon</string>
     <string name="cd_clear">Glan</string>
@@ -1358,6 +1457,7 @@
     <string name="rrule_unit_year">Bliadhna</string>
     <string name="cd_decrease_interval">Lùghdaich an eadaramh</string>
     <string name="cd_increase_interval">Meudaich an eadaramh</string>
+    <string name="error_recurrence_interval_range">Cuir a-steach àireamh o %1$d gu %2$d</string>
     <string name="rrule_starting">%1$s a\' tòiseachadh %2$s%3$s</string>
     <string name="rrule_since">%1$s · bho %2$s</string>
 
@@ -1552,6 +1652,19 @@
     <string name="ics_feed_error_access_denied">Dhiùlt am frithealaiche inntrigeadh dhan inbhir seo.</string>
     <string name="ics_feed_error_too_large">Tha an t-inbhir mìosachain seo ro mhòr airson a luchdadh a-nuas.</string>
     <string name="ics_feed_error_unreadable">Cha b\'urrainnear na tachartasan san inbhir seo a shealltainn.</string>
+    <string name="ics_feed_error_event_not_saved">Cha deach “%1$s” a shàbhaladh.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">Cha deach %1$d tachartas a shàbhaladh.</item>
+        <item quantity="two">Cha deach %1$d thachartas a shàbhaladh.</item>
+        <item quantity="few">Cha deach %1$d tachartasan a shàbhaladh.</item>
+        <item quantity="other">Cha deach %1$d tachartas a shàbhaladh.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">Cha deach %1$d tachartas a shàbhaladh, a\' gabhail a-steach “%2$s”.</item>
+        <item quantity="two">Cha deach %1$d thachartas a shàbhaladh, a\' gabhail a-steach “%2$s”.</item>
+        <item quantity="few">Cha deach %1$d tachartasan a shàbhaladh, a\' gabhail a-steach “%2$s”.</item>
+        <item quantity="other">Cha deach %1$d tachartas a shàbhaladh, a\' gabhail a-steach “%2$s”.</item>
+    </plurals>
     <string name="insights_title">Fiosrachaidhean</string>
     <string name="insights_period_this_week">Seachdain</string>
     <string name="insights_period_last_week">Seachd. sa chaidh</string>
@@ -1741,5 +1854,143 @@
     <string name="print_doc_page_of">Duilleag %1$s à %2$s</string>
     <string name="print_doc_numbers_note">Tha na h-àireamhan a\' freagairt ris a\' mhion-fhiosrachadh, far a bheil gach tachartas gu slàn.</string>
     <string name="print_doc_times_in">Amannan a rèir %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">MO %1$s</string>
+    <string name="recap_persona_early_bird">Moch-èiriche</string>
+    <string name="recap_persona_night_owl">Eun na h-oidhche</string>
+    <string name="recap_persona_weekend_warrior">Gaisgeach na deireadh-sheachdain</string>
+    <string name="recap_persona_creature_of_habit">Creutair nan cleachdaidhean</string>
+    <string name="recap_persona_juggler">Cleasaiche</string>
+    <string name="recap_persona_free_spirit">Spiorad saor</string>
+    <string name="recap_persona_sprinter">Spurtair</string>
+    <string name="recap_persona_steady">Cunbhalach</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">Thòisich %1$d latha ro %2$s</item>
+        <item quantity="two">Thòisich %1$d latha ro %2$s</item>
+        <item quantity="few">Thòisich %1$d làithean ro %2$s</item>
+        <item quantity="other">Thòisich %1$d latha ro %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">Lean %1$d latha seachad air %2$s</item>
+        <item quantity="two">Lean %1$d latha seachad air %2$s</item>
+        <item quantity="few">Lean %1$d làithean seachad air %2$s</item>
+        <item quantity="other">Lean %1$d latha seachad air %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">Bha %1$d%% den ùine agad air an deireadh-sheachdain</string>
+    <string name="recap_persona_creature_of_habit_line">Bha %1$d%% de na tachartasan agad nan ath-aithris</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d latha le %2$d tachartas no barrachd</item>
+        <item quantity="two">%1$d latha le %2$d tachartas no barrachd</item>
+        <item quantity="few">%1$d làithean le %2$d tachartas no barrachd</item>
+        <item quantity="other">%1$d latha le %2$d tachartas no barrachd</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">Bha %1$d%% de na làithean agad saor</string>
+    <string name="recap_persona_sprinter_line">Bha %1$s %2$s uiread ri mìos àbhaisteach</string>
+    <string name="recap_persona_steady_line">Gach mìos faisg air an àbhaist</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">uair a thìde</item>
+        <item quantity="two">uair a thìde</item>
+        <item quantity="few">uairean a thìde</item>
+        <item quantity="other">uair a thìde</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">thachartas</item>
+        <item quantity="two">thachartas</item>
+        <item quantity="few">tachartasan</item>
+        <item quantity="other">tachartas</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">prìomh mhìosachan, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">prìomh mhìosachan</string>
+    <string name="recap_tile_busiest_month">a\' mhìos as trainge</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">latha dhut fhèin</item>
+        <item quantity="two">latha dhut fhèin</item>
+        <item quantity="few">làithean dhut fhèin</item>
+        <item quantity="other">latha dhut fhèin</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Do %1$s</string>
+    <string name="recap_cover_line">Sùil air ais air a\' bhliadhna agad</string>
+    <string name="recap_page_label">DO %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">uair a thìde air a\' mhìosachan agad</item>
+        <item quantity="two">uair a thìde air a\' mhìosachan agad</item>
+        <item quantity="few">uairean a thìde air a\' mhìosachan agad</item>
+        <item quantity="other">uair a thìde air a\' mhìosachan agad</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">uair a thìde bho %1$s</item>
+        <item quantity="two">uair a thìde bho %1$s</item>
+        <item quantity="few">uairean a thìde bho %1$s</item>
+        <item quantity="other">uair a thìde bho %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">thachartas air a\' mhìosachan agad</item>
+        <item quantity="two">thachartas air a\' mhìosachan agad</item>
+        <item quantity="few">tachartasan air a\' mhìosachan agad</item>
+        <item quantity="other">tachartas air a\' mhìosachan agad</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s thachartas</item>
+        <item quantity="two">%1$s thachartas</item>
+        <item quantity="few">%1$s tachartasan</item>
+        <item quantity="other">%1$s tachartas</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Sin barrachd air %1$d latha</item>
+        <item quantity="two">Sin barrachd air %1$d latha</item>
+        <item quantity="few">Sin barrachd air %1$d làithean</item>
+        <item quantity="other">Sin barrachd air %1$d latha</item>
+    </plurals>
+    <string name="recap_hours_december">A\' gabhail a-steach a\' chòrr den Dùbhlachd.</string>
+    <string name="recap_since_body">Tha an eachdraidh sioncronachaidh agad a\' tòiseachadh air %1$s.</string>
+    <string name="recap_keep_full_year">Cùm bliadhna shlàn</string>
+    <string name="recap_sync_settings">Roghainnean sioncronachaidh</string>
+    <string name="recap_top_calendar_title">Chaidh a\' mhòr-chuid den ùine agad gu %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Chaidh a\' mhòr-chuid den ùine agad gu aon mhìosachan</string>
+    <string name="recap_top_calendar_next">An uair sin %1$s, aig %2$d%%.</string>
+    <string name="recap_busiest_month_title">B\' e %1$s a\' mhìos as trainge agad</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">An là as trainge agad: %1$s, %2$d thachartas.</item>
+        <item quantity="two">An là as trainge agad: %1$s, %2$d thachartas.</item>
+        <item quantity="few">An là as trainge agad: %1$s, %2$d tachartasan.</item>
+        <item quantity="other">An là as trainge agad: %1$s, %2$d tachartas.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d turas</item>
+        <item quantity="two">%1$s, %2$d thuras</item>
+        <item quantity="few">%1$s, %2$d tursan</item>
+        <item quantity="other">%1$s, %2$d turas</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">An uair sin %1$s, %2$d turas.</item>
+        <item quantity="two">An uair sin %1$s, %2$d thuras.</item>
+        <item quantity="few">An uair sin %1$s, %2$d tursan.</item>
+        <item quantity="other">An uair sin %1$s, %2$d turas.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d latha</item>
+        <item quantity="two">%1$d latha</item>
+        <item quantity="few">%1$d làithean</item>
+        <item quantity="other">%1$d latha</item>
+    </plurals>
+    <string name="recap_free_days_unit">gun dad clàraichte</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d latha dhut fhèin</item>
+        <item quantity="two">%1$d latha dhut fhèin</item>
+        <item quantity="few">%1$d làithean dhut fhèin</item>
+        <item quantity="other">%1$d latha dhut fhèin</item>
+    </plurals>
+    <string name="recap_free_run">An sreath as fhaide: %1$s gu %2$s.</string>
+    <string name="recap_last_title">Slàinte do %1$s!</string>
+    <string name="recap_support_title">Air a dhèanamh air d\' fhòn, chan ann air frithealaiche</string>
+    <string name="recap_support_detail">Gun sanasan, gun tracadh. Cuidich le KashCal a chumail mar sin.</string>
+    <string name="recap_cd_calendars">Uairean a rèir mìosachain: %1$s</string>
+    <string name="recap_cd_months">Tachartasan gach mìos: %1$s</string>
+    <string name="recap_cd_repeats">As trice: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ùr</string>
 
 </resources>

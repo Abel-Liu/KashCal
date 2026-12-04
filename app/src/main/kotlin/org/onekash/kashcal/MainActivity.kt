@@ -48,7 +48,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.reader.DeviceEventReader
+import org.onekash.kashcal.domain.recap.YearRecapGate
 import org.onekash.kashcal.domain.share.singleOccurrenceForShare
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.data.ics.IcsImportFile
@@ -76,6 +78,7 @@ import org.onekash.kashcal.ui.components.importSummary
 import org.onekash.kashcal.ui.components.NotificationPermissionDialog
 import org.onekash.kashcal.ui.components.OnboardingSheet
 import org.onekash.kashcal.ui.components.WhatsNewBanner
+import org.onekash.kashcal.ui.components.recap.YearRecapSheet
 import org.onekash.kashcal.ui.components.QuickAddDialog
 import org.onekash.kashcal.ui.components.ShareAvailabilitySheet
 import org.onekash.kashcal.ui.components.RecentChangesSheet
@@ -103,14 +106,17 @@ import org.onekash.kashcal.ui.viewmodels.HomeViewModel
 import org.onekash.kashcal.ui.viewmodels.PendingAction
 import org.onekash.kashcal.ui.viewmodels.PrintEvent
 import org.onekash.kashcal.ui.viewmodels.PrintWeekViewModel
+import org.onekash.kashcal.ui.viewmodels.YearRecapViewModel
 import org.onekash.kashcal.ui.viewmodels.QuickAddViewModel
 import org.onekash.kashcal.ui.viewmodels.ShareAvailabilityViewModel
 import org.onekash.kashcal.util.CalendarContractAction
 import org.onekash.kashcal.util.CalendarIntentData
 import org.onekash.kashcal.util.CalendarIntentParser
 import org.onekash.kashcal.util.DateTimeUtils
+import org.onekash.kashcal.util.ExternalLinks
 import org.onekash.kashcal.util.IcsExporter
 import org.onekash.kashcal.util.IcsShareIntentParser
+import org.onekash.kashcal.util.SearchIntentRouter
 import org.onekash.kashcal.util.ShareChooser
 import org.onekash.kashcal.util.ShareIntentRouter
 import org.onekash.kashcal.util.IcsFileReader
@@ -129,6 +135,7 @@ class MainActivity : FragmentActivity() {
     private val homeViewModel: HomeViewModel by viewModels()
     private val appLockViewModel: AppLockViewModel by viewModels()
     private val printViewModel: PrintWeekViewModel by viewModels()
+    private val yearRecapViewModel: YearRecapViewModel by viewModels()
     // The last print job's launcher, which holds the WebView until the print system is done.
     private var printLauncher: WebViewPrintLauncher? = null
     // True from a print request until its launcher reports Started or Failed.
@@ -191,6 +198,13 @@ class MainActivity : FragmentActivity() {
 
         handleIncomingIntent(intent)
 
+        // Only a fresh launcher open may open the year recap; every create still loads it, so
+        // the drawer row survives a process-death restore.
+        yearRecapViewModel.start(
+            plainLauncherOpen = savedInstanceState == null &&
+                YearRecapGate.isPlainLauncherOpen(intent?.action, intent?.categories),
+        )
+
         setContent {
             val themeMode by homeViewModel.themeMode.collectAsStateWithLifecycle(initialValue = initialThemeMode)
             val colorSource by homeViewModel.colorSource.collectAsStateWithLifecycle(initialValue = initialColorSource)
@@ -201,6 +215,8 @@ class MainActivity : FragmentActivity() {
                 val agendaEvents by homeViewModel.agendaEvents.collectAsStateWithLifecycle()
                 val monthEvents by homeViewModel.monthEvents.collectAsStateWithLifecycle()
                 val plannerState by homeViewModel.plannerState.collectAsStateWithLifecycle()
+                val recentTimeZones by homeViewModel.recentTimeZones.collectAsStateWithLifecycle()
+                val dayDetail by homeViewModel.dayDetail.collectAsStateWithLifecycle()
                 val displayZone by homeViewModel.displayZone.collectAsStateWithLifecycle()
                 val isOnline by homeViewModel.isOnline.collectAsStateWithLifecycle()
                 val appLockEnabled by appLockViewModel.appLockEnabled.collectAsStateWithLifecycle()
@@ -208,6 +224,8 @@ class MainActivity : FragmentActivity() {
                 val defaultReminderAllDay by homeViewModel.defaultReminderAllDay.collectAsStateWithLifecycle()
                 val defaultEventDuration by homeViewModel.defaultEventDuration.collectAsStateWithLifecycle()
                 val quickAddEnabled by homeViewModel.quickAddEnabled.collectAsStateWithLifecycle()
+                val yearRecapState by yearRecapViewModel.uiState.collectAsStateWithLifecycle()
+                val appLocked by appLockViewModel.lockState.collectAsStateWithLifecycle()
 
                 val coroutineScope = rememberCoroutineScope()
 
@@ -325,6 +343,11 @@ class MainActivity : FragmentActivity() {
                 // Drive form-side attendee state when the form opens for an existing event.
                 androidx.compose.runtime.LaunchedEffect(showEventFormSheet, editingEventId) {
                     homeViewModel.setFormEventId(if (showEventFormSheet) editingEventId else null)
+                }
+                // A refused save's error belongs to that form: every open and close starts clean,
+                // including closes that skip the sheet's own dismiss (Quick Add from the title).
+                androidx.compose.runtime.LaunchedEffect(showEventFormSheet) {
+                    homeViewModel.clearFormSaveError()
                 }
                 // Resolve the form's attendee-editing context and the contacts permission state
                 // when the sheet opens.
@@ -499,6 +522,9 @@ class MainActivity : FragmentActivity() {
                                 is PendingAction.OpenSearch -> {
                                     homeViewModel.activateSearch()
                                 }
+                                is PendingAction.OpenTagSearch -> {
+                                    homeViewModel.openTagSearch(action.name)
+                                }
                                 is PendingAction.GoToToday -> {
                                     homeViewModel.goToToday()
                                 }
@@ -620,11 +646,14 @@ class MainActivity : FragmentActivity() {
                 ) {
 
                 HomeScreen(
+                    yearRecapRow = yearRecapState.drawerRow,
+                    onYearRecapClick = { yearRecapViewModel.openFromDrawer() },
                     uiState = uiState,
                     weekEvents = weekEvents,
                     agendaEvents = agendaEvents,
                     monthEvents = monthEvents,
                     plannerState = plannerState,
+                    dayDetail = dayDetail,
                     isOnline = isOnline,
                     // Navigation callbacks
                     onDateSelected = { dateMillis -> homeViewModel.selectDate(dateMillis) },
@@ -698,12 +727,23 @@ class MainActivity : FragmentActivity() {
                     onSearchClick = { homeViewModel.activateSearch() },
                     onSearchClose = { homeViewModel.deactivateSearch() },
                     onSearchQueryChange = { query -> homeViewModel.updateSearchQuery(query) },
-                    onSearchResultClick = { event, nextOccurrenceTs ->
+                    onSearchResultClick = { event, occurrenceTs ->
                         quickViewEvent = event
-                        quickViewOccurrenceTs = nextOccurrenceTs  // Next occurrence of a series.
+                        // The occurrence the result is dated at.
+                        quickViewOccurrenceTs = occurrenceTs
                         showQuickViewSheet = true
                     },
                     // Search date filter callbacks
+                    onSearchTabSelect = { tab -> homeViewModel.selectSearchTab(tab) },
+                    onSearchDateChipClick = { homeViewModel.openSearchDateMenu() },
+                    onSearchDateMenuDismiss = { homeViewModel.dismissSearchDateMenu() },
+                    onSearchIncludeHiddenChange = { include -> homeViewModel.setSearchIncludeHidden(include) },
+                    onSearchOpenSyncSettings = {
+                        launchInternalActivity(
+                            Intent(this@MainActivity, SettingsActivity::class.java)
+                                .putExtra(SettingsActivity.EXTRA_OPEN_SYNC_LOOKBACK, true)
+                        )
+                    },
                     onSearchDateFilterChange = { filter -> homeViewModel.setSearchDateFilter(filter) },
                     onSearchShowDatePicker = { homeViewModel.showSearchDatePicker() },
                     onSearchHideDatePicker = { homeViewModel.hideSearchDatePicker() },
@@ -851,6 +891,7 @@ class MainActivity : FragmentActivity() {
                     // Day detail sheet callbacks
                     onShowDayDetail = { dateMs -> homeViewModel.showDayDetail(dateMs) },
                     onDismissDayDetail = { homeViewModel.dismissDayDetail() },
+                    onStepDayDetail = { step -> homeViewModel.stepDayDetail(step) },
                     // Day pager cache callbacks
                     onLoadEventsForDayPagerRange = { centerDateMs -> homeViewModel.loadEventsForDayPagerRange(centerDateMs) },
                     shouldRefreshDayPagerCache = { currentDateMs -> homeViewModel.shouldRefreshDayPagerCache(currentDateMs) },
@@ -890,6 +931,12 @@ class MainActivity : FragmentActivity() {
                             showQuickViewSheet = false
                             quickViewEvent = null
                             quickViewOccurrenceTs = null
+                        },
+                        onTagClick = { tag ->
+                            showQuickViewSheet = false
+                            quickViewEvent = null
+                            quickViewOccurrenceTs = null
+                            homeViewModel.openTagSearch(tag)
                         },
                         onEdit = { openEventEditor(event, quickViewOccurrenceTs) },
                         onEditOccurrence = { /* unused after save-time scope */ },
@@ -1153,7 +1200,10 @@ class MainActivity : FragmentActivity() {
 
                     org.onekash.kashcal.ui.components.share.ShareCardSheet(
                         title = event.title,
-                        location = event.location,
+                        // The card is a picture, so it names the meeting instead of its URL.
+                        location = remember(event) {
+                            event.meetingDisplay().compactText()
+                        },
                         timeRangeText = timeRangeText,
                         dateChip = dateChip,
                         stripe = stripe,
@@ -1172,7 +1222,7 @@ class MainActivity : FragmentActivity() {
                         icsUriProvider = {
                             // A single-occurrence copy, so the recipient
                             // gets one standalone entry instead of the series,
-                            // without the sender's rawIcal, organizer or X-*
+                            // without the sender's stored ICS, organizer or X-*
                             // properties ([singleOccurrenceForShare]). File
                             // I/O runs on Dispatchers.IO so the Send tap
                             // doesn't jank. A failure here is non-fatal: the
@@ -1241,6 +1291,11 @@ class MainActivity : FragmentActivity() {
                         onDismiss = {
                             showDeviceQuickViewSheet = false
                             deviceQuickViewEvent = null
+                        },
+                        onTagClick = { tag ->
+                            showDeviceQuickViewSheet = false
+                            deviceQuickViewEvent = null
+                            homeViewModel.openTagSearch(tag)
                         },
                         onEdit = { openDeviceEventEditor(deviceDisplayEvent) },
                         onEditOccurrence = { /* unused after save-time scope */ },
@@ -1601,6 +1656,9 @@ class MainActivity : FragmentActivity() {
                         },
                         contactsDeclined = contactsDeclined,
                         onDeclineContacts = { homeViewModel.declineContactSuggestions() },
+                        recentTimeZones = recentTimeZones,
+                        onTimeZonePicked = homeViewModel::recordRecentTimeZone,
+                        formSaveError = uiState.formSaveError,
                     )
                 }
 
@@ -1708,6 +1766,35 @@ class MainActivity : FragmentActivity() {
                     )
                 }
 
+                // The year recap never shares the screen with onboarding or What's New, and never
+                // shows while locked: the sheet has its own window, above the lock veil.
+                val yearRecap = yearRecapState.recap
+                if (yearRecap != null && YearRecapGate.sheetVisible(
+                        open = yearRecapState.open,
+                        onboardingShowing = uiState.showOnboardingSheet,
+                        whatsNewShowing = uiState.whatsNewReleases.isNotEmpty(),
+                        locked = appLocked,
+                    )
+                ) {
+                    val is24Hour = android.text.format.DateFormat.is24HourFormat(this@MainActivity)
+                    val recapTimePattern = remember(uiState.timeFormat, is24Hour) {
+                        DateTimeUtils.getTimePattern(uiState.timeFormat, is24Hour)
+                    }
+                    YearRecapSheet(
+                        recap = yearRecap,
+                        timePattern = recapTimePattern,
+                        renderer = shareCardRenderer,
+                        onDismiss = { yearRecapViewModel.dismiss() },
+                        onSupport = { ExternalLinks.openUrl(this@MainActivity, ExternalLinks.DONATE) },
+                        onOpenSyncSettings = {
+                            launchInternalActivity(
+                                Intent(this@MainActivity, SettingsActivity::class.java)
+                                    .putExtra(SettingsActivity.EXTRA_OPEN_SYNC_LOOKBACK, true)
+                            )
+                        },
+                    )
+                }
+
                 // Recent changes sheet
                 if (uiState.isRecentChangesOpen) {
                     val is24Hour = android.text.format.DateFormat.is24HourFormat(this@MainActivity)
@@ -1808,9 +1895,8 @@ class MainActivity : FragmentActivity() {
                 // The app lock veil is composed last so it draws above all content and the
                 // calendar is never visible while locked. Locking fires the unlock prompt and
                 // sets FLAG_SECURE, so the recents thumbnail is hidden only while locked.
-                val isLocked by appLockViewModel.lockState.collectAsStateWithLifecycle()
-                LaunchedEffect(isLocked) {
-                    if (isLocked) {
+                LaunchedEffect(appLocked) {
+                    if (appLocked) {
                         window.setFlags(
                             WindowManager.LayoutParams.FLAG_SECURE,
                             WindowManager.LayoutParams.FLAG_SECURE,
@@ -1820,7 +1906,7 @@ class MainActivity : FragmentActivity() {
                         window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                     }
                 }
-                if (isLocked) {
+                if (appLocked) {
                     AppLockVeil(onUnlock = { promptForUnlock() })
                 }
                 } // end LocalTagColors provider
@@ -2051,6 +2137,8 @@ class MainActivity : FragmentActivity() {
 
     override fun onStart() {
         super.onStart()
+        // The drawer row follows the 1 December to 31 January window while the app stays alive.
+        yearRecapViewModel.refresh()
         // onStart runs before onResume resets returningFromInternalActivity, so the flag still
         // holds here. Suppressing the re-lock on those returns means a user who just enabled
         // the lock, or lingered on the system enrollment screen past the grace window, isn't
@@ -2218,8 +2306,12 @@ class MainActivity : FragmentActivity() {
                     return
                 }
                 org.onekash.kashcal.widget.ACTION_OPEN_SEARCH -> {
-                    Log.d(TAG, "Shortcut: opening search")
-                    homeViewModel.setPendingAction(PendingAction.OpenSearch)
+                    val routed = SearchIntentRouter.route(intent) ?: PendingAction.OpenSearch
+                    Log.d(TAG, "Opening search: ${routed::class.simpleName}")
+                    // A tag search is consumed so a recreation keeps the search it opened; the
+                    // shortcut's extras are kept.
+                    if (routed is PendingAction.OpenTagSearch) SearchIntentRouter.consume(intent)
+                    homeViewModel.setPendingAction(routed)
                     return
                 }
             }

@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
@@ -30,6 +31,7 @@ import org.onekash.kashcal.R
 import org.onekash.kashcal.data.contacts.ContactEventTitleFormatter
 import org.onekash.kashcal.data.db.entity.Event
 import org.onekash.kashcal.domain.EmojiMatcher
+import org.onekash.kashcal.domain.meeting.meetingDisplay
 import org.onekash.kashcal.domain.model.DisplayEvent
 import org.onekash.kashcal.util.DateTimeUtils
 import java.time.Instant
@@ -38,6 +40,13 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
+/**
+ * Shows one event in the month view's day list and the day sheet: title, time, the location as
+ * [MeetingLocationLines] shows it, guests and tags.
+ *
+ * @param now the list's minute clock; with it, a meeting card shows a [MeetingJoinChip] inside its
+ *   join window, and without it, never
+ */
 @Composable
 internal fun EventCard(
     displayEvent: DisplayEvent,
@@ -47,8 +56,10 @@ internal fun EventCard(
     timePattern: String = "h:mm a",
     attendees: List<org.onekash.kashcal.ui.components.attendees.AttendeeUiModel> = emptyList(),
     verticalPadding: Dp = 12.dp,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    now: (() -> Long)? = null
 ) {
+    val meeting = remember(displayEvent) { displayEvent.meetingDisplay() }
     val resources = LocalResources.current
     val displayTitle = remember(displayEvent, showEventEmojis) {
         formatDisplayEventTitle(displayEvent, showEventEmojis, resources)
@@ -90,13 +101,11 @@ internal fun EventCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                 )
-                if (!displayEvent.location.isNullOrEmpty()) {
-                    Text(
-                        displayEvent.location!!,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                    )
-                }
+                MeetingLocationLines(
+                    display = meeting,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                )
                 if (attendees.isNotEmpty()) {
                     org.onekash.kashcal.ui.components.attendees.EventCardAttendeeBadge(
                         models = attendees
@@ -109,6 +118,14 @@ internal fun EventCard(
                     )
                 }
             }
+            MeetingJoinChip(
+                displayEvent = displayEvent,
+                meeting = meeting,
+                now = now,
+                modifier = Modifier
+                    .align(Alignment.CenterVertically)
+                    .padding(end = 12.dp)
+            )
         }
     }
 }

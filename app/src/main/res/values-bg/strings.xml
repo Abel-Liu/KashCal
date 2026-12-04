@@ -111,6 +111,11 @@
     <string name="label_event_title">Заглавие на събитие</string>
     <string name="label_location">Местоположение</string>
     <string name="label_location_hint">Адрес или връзка</string>
+    <string name="location_shows_as_meeting">Показва се като %1$s с бутон „Присъединяване“</string>
+    <string name="action_join">Присъединяване</string>
+    <string name="cd_join_meeting">Присъединяване към %1$s</string>
+    <string name="cd_copy_link">Копиране на връзката</string>
+    <string name="link_copied">Връзката е копирана</string>
     <string name="label_notes">Бележки</string>
     <string name="label_categories">Етикети</string>
     <string name="tags_new">Нов етикет</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+още %1$d</string>
     <string name="tags_autocomplete_create_new">Създаване на „%1$s“</string>
     <string name="cd_tag">Етикет: %1$s</string>
+    <string name="tags_show_events_click_label">Показване на събития с този етикет</string>
+    <string name="tags_show_events">Показване на събития</string>
     <string name="cd_tags_move_menu">Преместване на етикетите</string>
     <string name="tags_move_above_notes">Преместване над бележките</string>
     <string name="tags_move_below_notes">Преместване под бележките</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Въведи 6 hex символа (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Всички</string>
     <string name="view_week">Седмица</string>
     <string name="view_month">Месец</string>
     <string name="label_all_day">Цял ден</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Преглед на сесиите за синхронизиране (последните 48 часа)</string>
     <string name="settings_import_subtitle">Добави събития от ICS файл към произволен календар</string>
     <string name="settings_birthday_reminder">Напомняне за рожден ден</string>
-    <string name="settings_use_device_timezone">Използвай часовата зона на устройството</string>
     <string name="settings_section_calendars">Календари и профили</string>
     <string name="settings_section_appearance">Облик</string>
     <string name="settings_section_creating_events">Предпочитания за събития</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">Повтарящо се</string>
     <string name="cd_enabled">Включено</string>
     <string name="cd_sync_error">Грешка при синхронизиране</string>
-    <string name="cd_select_label">Избери %1$s</string>
     <string name="cd_wheel_picker">Ролков избирач с %1$d опции</string>
     <string name="cd_time_entry_keyboard">Въведете точен час</string>
     <string name="time_entry_dialog_title">Въведете час</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">Събота</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">Няма намерени събития</string>
     <string name="empty_no_upcoming_events">Няма предстоящи събития</string>
     <string name="empty_no_calendars">Няма налични календари</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">Избери месец и година</string>
     <string name="cd_previous_month">Предишен месец</string>
     <string name="cd_next_month">Следващ месец</string>
+    <string name="cd_previous_day">Предишен ден</string>
+    <string name="cd_next_day">Следващ ден</string>
     <string name="cd_month_year_picker">Избирач на месец и година</string>
     <string name="cd_remove_alert">Премахни напомняне</string>
     <string name="cd_warning">Предупреждение</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">Край</string>
     <string name="sheet_hint_change_end">Докоснете ден, за да промените края</string>
     <string name="label_timezone">Часова зона</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Търсене на град, държава или зона</string>
+    <string name="timezone_section_this_event">Това събитие</string>
+    <string name="timezone_section_device">Часова зона на устройството</string>
+    <string name="timezone_section_recent">Последни</string>
+    <string name="timezone_section_all">Всички часови зони</string>
+    <string name="timezone_offsets_on">Отмествания към %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">От календара: %1$s</string>
+    <string name="timezone_shown_in_device_time">Показва се в часа на устройството</string>
+    <string name="timezone_loading">Зареждане на часовите зони…</string>
+    <string name="timezone_no_match">Няма съвпадащи часови зони</string>
+    <string name="timezone_no_match_hint">Опитайте с град, държава или отместване като +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Напомняния</string>
     <string name="label_add_alert">Добави напомняне</string>
     <string name="label_recurrence_never">Никога</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">Новите събития ще се създават в този календар</string>
     <string name="label_reminders_truncated">%1$d не са показани (%2$d общо, макс. %3$d редактируеми)</string>
     <string name="label_found_events">Намерени: %1$d събития</string>
-    <string name="placeholder_search">Търсене…</string>
     <string name="settings_search_placeholder">Търсене в настройките…</string>
     <string name="settings_search_no_results">Няма намерени настройки за \"%1$s\"</string>
     <string name="cd_search_settings">Търсене в настройките</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">Събитие без заглавие</string>
     <string name="recurring_this_event">Това събитие</string>
     <string name="recurring_all_events">Всички събития</string>
+    <string name="recurring_scope_move_not_expressible">Правилото за повторение не може да отрази тази промяна</string>
+    <string name="event_form_move_not_expressible">Правилото за повторение не може да отрази тази промяна. Нищо не е запазено.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Участници</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">Състояние на календара: прекрасно празен.</string>
     <string name="empty_no_events_day_5">Нищо планирано. Насладете се на спокойствието.</string>
     <string name="filter_date">Дата</string>
+    <string name="search_tab_upcoming">Предстоящи</string>
+    <string name="search_tab_past">Минали</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d събитие</item>
+        <item quantity="other">%1$s, %2$d събития</item>
+    </plurals>
+    <string name="search_date_this_week">Тази седмица</string>
+    <string name="search_date_this_month">Този месец</string>
+    <string name="search_date_pick">Избор на дати…</string>
+    <string name="search_next">Следващо: %1$s</string>
+    <string name="search_last">Последно: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Местоположение:</string>
+    <string name="search_reason_notes">Бележки:</string>
+    <string name="search_reason_guest">Гост:</string>
+    <string name="search_keep_typing">Продължете да пишете, за да търсите</string>
+    <string name="search_no_matches">Няма събития, отговарящи на „%1$s“</string>
+    <string name="search_no_events_tagged">Няма събития с етикет „%1$s“</string>
+    <string name="search_lookback_line">Период за синхронизиране назад: %1$s</string>
+    <string name="search_sync_settings">Настройки за синхронизиране</string>
+    <string name="cd_search_sync_settings">Отваряне на настройката за период за синхронизиране назад</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Показване на %d минало събитие</item>
+        <item quantity="other">Показване на %d минали събития</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">Още %d в скрит календар</item>
+        <item quantity="other">Още %d в скрити календари</item>
+    </plurals>
+    <string name="search_show">Показване</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Показване на %d съвпадение в скрит календар</item>
+        <item quantity="other">Показване на %d съвпадения в скрити календари</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Показване на %d в скрит календар</item>
+        <item quantity="other">Показване на %d в скрити календари</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Включително %d скрит календар</item>
+        <item quantity="other">Включително %d скрити календара</item>
+    </plurals>
+    <string name="search_leave_out">Изключване</string>
+    <string name="cd_search_leave_out">Изключване на скритите календари</string>
+    <string name="search_hidden_calendar">%1$s · скрит</string>
+    <string name="cd_search_date_this_week">Показване на съвпаденията от тази седмица</string>
+    <string name="cd_search_date_this_month">Показване на съвпаденията от този месец</string>
+    <string name="cd_search_date_pick">Избор на дати за търсене</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d предстоящо</item>
+        <item quantity="other">%d предстоящи</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d минало</item>
+        <item quantity="other">%d минали</item>
+    </plurals>
+    <string name="search_no_past_events">Няма минали събития</string>
+    <string name="search_no_events_in_dates">Няма събития на тези дати</string>
     <string name="label_select_date">Избери дата</string>
     <string name="hint_tap_date_range">Натиснете същата дата за един ден или друга за период</string>
     <string name="cd_clear">Изчисти</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">Година</string>
     <string name="cd_decrease_interval">Намали интервала</string>
     <string name="cd_increase_interval">Увеличи интервала</string>
+    <string name="error_recurrence_interval_range">Въведете число от %1$d до %2$d</string>
     <string name="rrule_starting">%1$s започвайки от %2$s%3$s</string>
     <string name="rrule_since">%1$s · от %2$s</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">Сървърът на този канал отказа достъп.</string>
     <string name="ics_feed_error_too_large">Този календарен канал е твърде голям за изтегляне.</string>
     <string name="ics_feed_error_unreadable">Събитията от този канал не можаха да бъдат показани.</string>
+    <string name="ics_feed_error_event_not_saved">„%1$s“ не беше запазено.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d събитие не беше запазено.</item>
+        <item quantity="other">%1$d събития не бяха запазени.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d събитие не беше запазено, включително „%2$s“.</item>
+        <item quantity="other">%1$d събития не бяха запазени, включително „%2$s“.</item>
+    </plurals>
     <string name="insights_title">Статистика</string>
     <string name="insights_period_this_week">Седмица</string>
     <string name="insights_period_last_week">Мин. седмица</string>
@@ -1590,5 +1683,111 @@
     <string name="print_doc_page_of">Страница %1$s от %2$s</string>
     <string name="print_doc_numbers_note">Номерата съответстват на подробностите, в които всяко събитие е описано изцяло.</string>
     <string name="print_doc_times_in">Часовете са показани по %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">МОЯТА %1$s ГОДИНА</string>
+    <string name="recap_persona_early_bird">Ранобудник</string>
+    <string name="recap_persona_night_owl">Нощна птица</string>
+    <string name="recap_persona_weekend_warrior">Герой на уикенда</string>
+    <string name="recap_persona_creature_of_habit">Човек на навика</string>
+    <string name="recap_persona_juggler">Жонгльор</string>
+    <string name="recap_persona_free_spirit">Свободен дух</string>
+    <string name="recap_persona_sprinter">Спринтьор</string>
+    <string name="recap_persona_steady">Постоянство</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d ден започна преди %2$s</item>
+        <item quantity="other">%1$d дни започнаха преди %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d ден продължи след %2$s</item>
+        <item quantity="other">%1$d дни продължиха след %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% от часовете ви бяха през уикендите</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% от събитията ви бяха повтарящи се</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d ден с %2$d или повече събития</item>
+        <item quantity="other">%1$d дни с %2$d или повече събития</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% от дните ви бяха свободни</string>
+    <string name="recap_persona_sprinter_line">%1$s беше %2$s пъти по-натоварен от обичайния ви месец</string>
+    <string name="recap_persona_steady_line">Всеки месец близо до обичайното</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">час</item>
+        <item quantity="other">часа</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">събитие</item>
+        <item quantity="other">събития</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">основен календар, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">основен календар</string>
+    <string name="recap_tile_busiest_month">най-натоварен месец</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">ден само за вас</item>
+        <item quantity="other">дни само за вас</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">Вашата %1$s година</string>
+    <string name="recap_cover_line">Поглед назад към годината ви</string>
+    <string name="recap_page_label">ВАШАТА %1$s ГОДИНА</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">час в календара ви</item>
+        <item quantity="other">часа в календара ви</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">час от %1$s</item>
+        <item quantity="other">часа от %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">събитие в календара ви</item>
+        <item quantity="other">събития в календара ви</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s събитие</item>
+        <item quantity="other">%1$s събития</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Това е повече от %1$d ден</item>
+        <item quantity="other">Това е повече от %1$d дни</item>
+    </plurals>
+    <string name="recap_hours_december">Включително остатъка от декември.</string>
+    <string name="recap_since_body">Историята на синхронизирането ви започва от %1$s.</string>
+    <string name="recap_keep_full_year">Пазете цяла година</string>
+    <string name="recap_sync_settings">Настройки за синхронизиране</string>
+    <string name="recap_top_calendar_title">Най-много време отделихте за %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">Най-много време отделихте за един календар</string>
+    <string name="recap_top_calendar_next">След него е %1$s с %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s беше най-натовареният ви месец</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Най-натовареният ви ден: %1$s, %2$d събитие.</item>
+        <item quantity="other">Най-натовареният ви ден: %1$s, %2$d събития.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d път</item>
+        <item quantity="other">%1$s, %2$d пъти</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">След това %1$s, %2$d път.</item>
+        <item quantity="other">След това %1$s, %2$d пъти.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d ден</item>
+        <item quantity="other">%1$d дни</item>
+    </plurals>
+    <string name="recap_free_days_unit">без нищо планирано</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d ден само за вас</item>
+        <item quantity="other">%1$d дни само за вас</item>
+    </plurals>
+    <string name="recap_free_run">Най-дългият период: %1$s – %2$s.</string>
+    <string name="recap_last_title">Наздраве за %1$s</string>
+    <string name="recap_support_title">Направено на телефона ви, не на сървър</string>
+    <string name="recap_support_detail">Без реклами, без проследяване. Помогнете KashCal да остане такъв.</string>
+    <string name="recap_cd_calendars">Часове по календар: %1$s</string>
+    <string name="recap_cd_months">Събития по месеци: %1$s</string>
+    <string name="recap_cd_repeats">Най-често повтаряни: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ново</string>
 
 </resources>

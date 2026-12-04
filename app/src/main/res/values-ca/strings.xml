@@ -111,6 +111,11 @@
     <string name="label_event_title">Títol de l\'esdeveniment</string>
     <string name="label_location">Ubicació</string>
     <string name="label_location_hint">Adreça o enllaç</string>
+    <string name="location_shows_as_meeting">Es mostra com a %1$s, amb un botó Uneix-t\'hi</string>
+    <string name="action_join">Uneix-t\'hi</string>
+    <string name="cd_join_meeting">Uneix-te a %1$s</string>
+    <string name="cd_copy_link">Copia l\'enllaç</string>
+    <string name="link_copied">Enllaç copiat</string>
     <string name="label_notes">Notes</string>
     <string name="label_categories">Etiquetes</string>
     <string name="tags_new">Etiqueta nova</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d més</string>
     <string name="tags_autocomplete_create_new">Crea «%1$s»</string>
     <string name="cd_tag">Etiqueta: %1$s</string>
+    <string name="tags_show_events_click_label">Mostra els esdeveniments amb aquesta etiqueta</string>
+    <string name="tags_show_events">Mostra els esdeveniments</string>
     <string name="cd_tags_move_menu">Mou les etiquetes</string>
     <string name="tags_move_above_notes">Mou a sobre de les notes</string>
     <string name="tags_move_below_notes">Mou a sota de les notes</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">Introduïu 6 caràcters hexadecimals (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">Tot</string>
     <string name="view_week">Setmana</string>
     <string name="view_month">Mes</string>
     <string name="label_all_day">Tot el dia</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">Veure sessions de sincronització (últimes 48 hores)</string>
     <string name="settings_import_subtitle">Afegeix esdeveniments d\'un fitxer ICS a qualsevol calendari</string>
     <string name="settings_birthday_reminder">Recordatori d\'aniversari</string>
-    <string name="settings_use_device_timezone">Usar zona horària del dispositiu</string>
     <string name="settings_section_calendars">Calendaris i comptes</string>
     <string name="settings_section_appearance">Aparença</string>
     <string name="settings_section_creating_events">Preferències dels esdeveniments</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">Recurrent</string>
     <string name="cd_enabled">Activat</string>
     <string name="cd_sync_error">Error de sincronització</string>
-    <string name="cd_select_label">Seleccionar %1$s</string>
     <string name="cd_wheel_picker">Selector rotatiu amb %1$d opcions</string>
     <string name="cd_time_entry_keyboard">Introdueix l\'hora exacta</string>
     <string name="time_entry_dialog_title">Introdueix l\'hora</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">Dissabte</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">No s\'han trobat esdeveniments</string>
     <string name="empty_no_upcoming_events">No hi ha esdeveniments propers</string>
     <string name="empty_no_calendars">No hi ha calendaris disponibles</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">Triar mes i any</string>
     <string name="cd_previous_month">Mes anterior</string>
     <string name="cd_next_month">Mes següent</string>
+    <string name="cd_previous_day">Dia anterior</string>
+    <string name="cd_next_day">Dia següent</string>
     <string name="cd_month_year_picker">Selector de mes i any</string>
     <string name="cd_remove_alert">Eliminar alerta</string>
     <string name="cd_warning">Avís</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">Finalitza</string>
     <string name="sheet_hint_change_end">Toca un dia per canviar el final</string>
     <string name="label_timezone">Zona horària</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">Cerca ciutat, país o zona</string>
+    <string name="timezone_section_this_event">Aquest esdeveniment</string>
+    <string name="timezone_section_device">Zona horària del dispositiu</string>
+    <string name="timezone_section_recent">Recents</string>
+    <string name="timezone_section_all">Totes les zones horàries</string>
+    <string name="timezone_offsets_on">Desfasaments el %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">Del calendari: %1$s</string>
+    <string name="timezone_shown_in_device_time">Es mostra a l\'hora del dispositiu</string>
+    <string name="timezone_loading">Carregant zones horàries…</string>
+    <string name="timezone_no_match">Cap zona horària coincideix</string>
+    <string name="timezone_no_match_hint">Prova una ciutat, un país o un desfasament com +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">Alertes</string>
     <string name="label_add_alert">Afegir alerta</string>
     <string name="label_recurrence_never">Mai</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">Els nous esdeveniments es crearan en aquest calendari</string>
     <string name="label_reminders_truncated">%1$d no mostrats (%2$d en total, màxim %3$d editables)</string>
     <string name="label_found_events">Trobats: %1$d esdeveniments</string>
-    <string name="placeholder_search">Cercar…</string>
     <string name="settings_search_placeholder">Cerca a la configuració…</string>
     <string name="settings_search_no_results">No s\'ha trobat res a la configuració per a \"%1$s\"</string>
     <string name="cd_search_settings">Cerca a la configuració</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">Esdeveniment sense títol</string>
     <string name="recurring_this_event">Aquest esdeveniment</string>
     <string name="recurring_all_events">Tots els esdeveniments</string>
+    <string name="recurring_scope_move_not_expressible">La regla de repetició no pot seguir aquest canvi</string>
+    <string name="event_form_move_not_expressible">La regla de repetició no pot seguir aquest canvi. No s\'ha desat res.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">Assistents</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">Estat del calendari: meravellosament buit.</string>
     <string name="empty_no_events_day_5">Res planejat. Gaudeix de la calma.</string>
     <string name="filter_date">Data</string>
+    <string name="search_tab_upcoming">Propers</string>
+    <string name="search_tab_past">Passats</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d esdeveniment</item>
+        <item quantity="other">%1$s, %2$d esdeveniments</item>
+    </plurals>
+    <string name="search_date_this_week">Aquesta setmana</string>
+    <string name="search_date_this_month">Aquest mes</string>
+    <string name="search_date_pick">Tria dates…</string>
+    <string name="search_next">Proper: %1$s</string>
+    <string name="search_last">Últim: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">Ubicació:</string>
+    <string name="search_reason_notes">Notes:</string>
+    <string name="search_reason_guest">Convidat:</string>
+    <string name="search_keep_typing">Continua escrivint per cercar</string>
+    <string name="search_no_matches">Cap esdeveniment coincideix amb «%1$s»</string>
+    <string name="search_no_events_tagged">Cap esdeveniment etiquetat amb «%1$s»</string>
+    <string name="search_lookback_line">Sincronitzar retrospectivament: %1$s</string>
+    <string name="search_sync_settings">Configuració de sincronització</string>
+    <string name="cd_search_sync_settings">Obre la configuració de sincronització retrospectiva</string>
+    <plurals name="search_show_past">
+        <item quantity="one">Mostra %d esdeveniment passat</item>
+        <item quantity="other">Mostra %d esdeveniments passats</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">%d més en un calendari amagat</item>
+        <item quantity="other">%d més en calendaris amagats</item>
+    </plurals>
+    <string name="search_show">Mostra</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Mostra %d coincidència en un calendari amagat</item>
+        <item quantity="other">Mostra %d coincidències en calendaris amagats</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Mostra\'n %d en un calendari amagat</item>
+        <item quantity="other">Mostra\'n %d en calendaris amagats</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">Inclou %d calendari amagat</item>
+        <item quantity="other">Inclou %d calendaris amagats</item>
+    </plurals>
+    <string name="search_leave_out">Omet</string>
+    <string name="cd_search_leave_out">Omet els calendaris amagats</string>
+    <string name="search_hidden_calendar">%1$s · amagat</string>
+    <string name="cd_search_date_this_week">Mostra coincidències d\'aquesta setmana</string>
+    <string name="cd_search_date_this_month">Mostra coincidències d\'aquest mes</string>
+    <string name="cd_search_date_pick">Tria dates per cercar</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d proper</item>
+        <item quantity="other">%d propers</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d passat</item>
+        <item quantity="other">%d passats</item>
+    </plurals>
+    <string name="search_no_past_events">Cap esdeveniment passat</string>
+    <string name="search_no_events_in_dates">Cap esdeveniment en aquestes dates</string>
     <string name="label_select_date">Selecciona una data</string>
     <string name="hint_tap_date_range">Toca la mateixa data per un sol dia, o una altra data per un rang</string>
     <string name="cd_clear">Esborrar</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">Any</string>
     <string name="cd_decrease_interval">Disminueix l\'interval</string>
     <string name="cd_increase_interval">Augmenta l\'interval</string>
+    <string name="error_recurrence_interval_range">Introdueix un nombre de l\'%1$d al %2$d</string>
     <string name="rrule_starting">%1$s des de %2$s%3$s</string>
     <string name="rrule_since">%1$s · des de %2$s</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">El servidor d\'aquest canal ha denegat l\'accés.</string>
     <string name="ics_feed_error_too_large">Aquest canal de calendari és massa gran per baixar-lo.</string>
     <string name="ics_feed_error_unreadable">No s\'han pogut mostrar els esdeveniments d\'aquest canal.</string>
+    <string name="ics_feed_error_event_not_saved">«%1$s» no s\'ha desat.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d esdeveniment no s\'ha desat.</item>
+        <item quantity="other">%1$d esdeveniments no s\'han desat.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d esdeveniment no s\'ha desat, incloent-hi «%2$s».</item>
+        <item quantity="other">%1$d esdeveniments no s\'han desat, incloent-hi «%2$s».</item>
+    </plurals>
     <string name="insights_title">Perspectiva</string>
     <string name="insights_period_this_week">Setmana</string>
     <string name="insights_period_last_week">Setm. passada</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">Pàgina %1$s de %2$s</string>
     <string name="print_doc_numbers_note">Els números coincideixen amb els detalls, que mostren cada esdeveniment al complet.</string>
     <string name="print_doc_times_in">Hores mostrades en %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">EL MEU %1$s</string>
+    <string name="recap_persona_early_bird">Matiner</string>
+    <string name="recap_persona_night_owl">Nocturn</string>
+    <string name="recap_persona_weekend_warrior">Rei del cap de setmana</string>
+    <string name="recap_persona_creature_of_habit">Animal de costums</string>
+    <string name="recap_persona_juggler">Malabarista</string>
+    <string name="recap_persona_free_spirit">Esperit lliure</string>
+    <string name="recap_persona_sprinter">A ratxes</string>
+    <string name="recap_persona_steady">Constant</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d dia va començar abans de les %2$s</item>
+        <item quantity="other">%1$d dies van començar abans de les %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d dia es va allargar més enllà de les %2$s</item>
+        <item quantity="other">%1$d dies es van allargar més enllà de les %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">El %1$d%% de les teves hores van ser en cap de setmana</string>
+    <string name="recap_persona_creature_of_habit_line">El %1$d%% dels teus esdeveniments es repetien</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d dia amb %2$d esdeveniments o més</item>
+        <item quantity="other">%1$d dies amb %2$d esdeveniments o més</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">El %1$d%% dels teus dies van ser lliures</string>
+    <string name="recap_persona_sprinter_line">%1$s va tenir %2$s vegades més que un mes habitual</string>
+    <string name="recap_persona_steady_line">Cada mes, a prop del teu ritme habitual</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">hora</item>
+        <item quantity="other">hores</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">esdeveniment</item>
+        <item quantity="other">esdeveniments</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">calendari principal, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">calendari principal</string>
+    <string name="recap_tile_busiest_month">mes més ocupat</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">dia per a tu</item>
+        <item quantity="other">dies per a tu</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">El teu %1$s</string>
+    <string name="recap_cover_line">Una mirada enrere al teu any</string>
+    <string name="recap_page_label">EL TEU %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">hora al teu calendari</item>
+        <item quantity="other">hores al teu calendari</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">hora des del %1$s</item>
+        <item quantity="other">hores des del %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">esdeveniment al teu calendari</item>
+        <item quantity="other">esdeveniments al teu calendari</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s esdeveniment</item>
+        <item quantity="other">%1$s esdeveniments</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">Això és més de %1$d dia</item>
+        <item quantity="other">Això és més de %1$d dies</item>
+    </plurals>
+    <string name="recap_hours_december">Inclosa la resta de desembre.</string>
+    <string name="recap_since_body">El teu historial de sincronització comença el %1$s.</string>
+    <string name="recap_keep_full_year">Conserva un any sencer</string>
+    <string name="recap_sync_settings">Configuració de sincronització</string>
+    <string name="recap_top_calendar_title">La major part del teu temps va ser per a %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">La major part del teu temps va ser per a un calendari</string>
+    <string name="recap_top_calendar_next">Després venia %1$s, amb el %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s va ser el teu mes més ocupat</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">El teu dia més ocupat: %1$s, %2$d esdeveniment.</item>
+        <item quantity="other">El teu dia més ocupat: %1$s, %2$d esdeveniments.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d vegada</item>
+        <item quantity="other">%1$s, %2$d vegades</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Després, %1$s, %2$d vegada.</item>
+        <item quantity="other">Després, %1$s, %2$d vegades.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dies</item>
+    </plurals>
+    <string name="recap_free_days_unit">sense res programat</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d dia per a tu</item>
+        <item quantity="other">%1$d dies per a tu</item>
+    </plurals>
+    <string name="recap_free_run">La ratxa més llarga: del %1$s al %2$s.</string>
+    <string name="recap_last_title">Per un bon %1$s!</string>
+    <string name="recap_support_title">Fet al teu telèfon, no en un servidor</string>
+    <string name="recap_support_detail">Sense anuncis ni seguiment. Ajuda a mantenir KashCal així.</string>
+    <string name="recap_cd_calendars">Hores per calendari: %1$s</string>
+    <string name="recap_cd_months">Esdeveniments per mes: %1$s</string>
+    <string name="recap_cd_repeats">Més repetits: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, nou</string>
 
 </resources>

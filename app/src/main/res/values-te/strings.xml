@@ -111,6 +111,11 @@
     <string name="label_event_title">ఈవెంట్ శీర్షిక</string>
     <string name="label_location">ప్రదేశం</string>
     <string name="label_location_hint">చిరునామా లేదా లింక్</string>
+    <string name="location_shows_as_meeting">%1$s గా చూపబడుతుంది, చేరండి బటన్‌తో</string>
+    <string name="action_join">చేరండి</string>
+    <string name="cd_join_meeting">%1$s లో చేరండి</string>
+    <string name="cd_copy_link">లింక్ కాపీ చేయండి</string>
+    <string name="link_copied">లింక్ కాపీ అయింది</string>
     <string name="label_notes">నోట్స్</string>
     <string name="label_categories">ట్యాగ్‌లు</string>
     <string name="tags_new">కొత్త ట్యాగ్</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d మరిన్ని</string>
     <string name="tags_autocomplete_create_new">\"%1$s\" సృష్టించండి</string>
     <string name="cd_tag">ట్యాగ్: %1$s</string>
+    <string name="tags_show_events_click_label">ఈ ట్యాగ్‌తో ఉన్న ఈవెంట్‌లను చూపించు</string>
+    <string name="tags_show_events">ఈవెంట్‌లను చూపించు</string>
     <string name="cd_tags_move_menu">ట్యాగ్‌లను తరలించు</string>
     <string name="tags_move_above_notes">నోట్స్ పైన తరలించు</string>
     <string name="tags_move_below_notes">నోట్స్ కింద తరలించు</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">6 hex అక్షరాలు నమోదు చేయండి (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">అన్నీ</string>
     <string name="view_week">వారం</string>
     <string name="view_month">నెల</string>
     <string name="label_all_day">రోజంతా</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">సింక్ సెషన్‌లు చూడు (గత 48 గంటలు)</string>
     <string name="settings_import_subtitle">ICS ఫైల్ నుండి ఈవెంట్‌లను ఏదైనా క్యాలెండర్‌కు జోడించండి</string>
     <string name="settings_birthday_reminder">పుట్టినరోజు రిమైండర్</string>
-    <string name="settings_use_device_timezone">పరికర టైమ్‌జోన్ ఉపయోగించు</string>
     <string name="settings_section_calendars">క్యాలెండర్లు &amp; ఖాతాలు</string>
     <string name="settings_section_appearance">రూపం</string>
     <string name="settings_section_creating_events">ఈవెంట్ ప్రాధాన్యతలు</string>
@@ -463,7 +468,6 @@
     <string name="cd_recurring">పునరావృత</string>
     <string name="cd_enabled">ఆన్ చేయబడింది</string>
     <string name="cd_sync_error">సింక్ లోపం</string>
-    <string name="cd_select_label">%1$s ఎంచుకో</string>
     <string name="cd_wheel_picker">%1$d ఎంపికలతో వీల్ పికర్</string>
     <string name="cd_time_entry_keyboard">ఖచ్చితమైన సమయాన్ని నమోదు చేయండి</string>
     <string name="time_entry_dialog_title">సమయాన్ని నమోదు చేయండి</string>
@@ -516,7 +520,6 @@
     <string name="option_saturday">శనివారం</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">ఈవెంట్‌లు కనుగొనబడలేదు</string>
     <string name="empty_no_upcoming_events">రాబోయే ఈవెంట్‌లు లేవు</string>
     <string name="empty_no_calendars">క్యాలెండర్లు అందుబాటులో లేవు</string>
 
@@ -825,6 +828,8 @@
     <string name="cd_pick_month_year">నెల మరియు సంవత్సరం ఎంచుకో</string>
     <string name="cd_previous_month">గత నెల</string>
     <string name="cd_next_month">వచ్చే నెల</string>
+    <string name="cd_previous_day">మునుపటి రోజు</string>
+    <string name="cd_next_day">తదుపరి రోజు</string>
     <string name="cd_month_year_picker">నెల మరియు సంవత్సరం పికర్</string>
     <string name="cd_remove_alert">హెచ్చరిక తొలగించు</string>
     <string name="cd_warning">హెచ్చరిక</string>
@@ -836,6 +841,23 @@
     <string name="label_ends">ముగింపు</string>
     <string name="sheet_hint_change_end">ముగింపును మార్చడానికి ఒక రోజును నొక్కండి</string>
     <string name="label_timezone">సమయ మండలం</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">నగరం, దేశం లేదా సమయ మండలాన్ని వెతకండి</string>
+    <string name="timezone_section_this_event">ఈ ఈవెంట్</string>
+    <string name="timezone_section_device">పరికర సమయ మండలం</string>
+    <string name="timezone_section_recent">ఇటీవలివి</string>
+    <string name="timezone_section_all">అన్ని సమయ మండలాలు</string>
+    <string name="timezone_offsets_on">%1$s నాటి ఆఫ్‌సెట్‌లు</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">క్యాలెండర్ నుండి: %1$s</string>
+    <string name="timezone_shown_in_device_time">పరికర సమయంలో చూపబడింది</string>
+    <string name="timezone_loading">సమయ మండలాలు లోడ్ అవుతున్నాయి…</string>
+    <string name="timezone_no_match">ఏ సమయ మండలమూ సరిపోలలేదు</string>
+    <string name="timezone_no_match_hint">నగరం, దేశం లేదా +5:30 వంటి ఆఫ్‌సెట్‌ను ప్రయత్నించండి</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">హెచ్చరికలు</string>
     <string name="label_add_alert">హెచ్చరిక జోడించు</string>
     <string name="label_recurrence_never">ఎప్పుడూ కాదు</string>
@@ -845,7 +867,6 @@
     <string name="label_default_calendar_hint">కొత్త ఈవెంట్‌లు ఈ క్యాలెండర్‌లో సృష్టించబడతాయి</string>
     <string name="label_reminders_truncated">%1$d చూపబడలేదు (%2$d మొత్తం, గరిష్టం %3$d మార్చగలవి)</string>
     <string name="label_found_events">కనుగొన్నవి: %1$d ఈవెంట్‌లు</string>
-    <string name="placeholder_search">శోధించు…</string>
     <string name="settings_search_placeholder">సెట్టింగ్‌లను శోధించు…</string>
     <string name="settings_search_no_results">\"%1$s\" కోసం సెట్టింగ్‌లు ఏవీ కనుగొనబడలేదు</string>
     <string name="cd_search_settings">సెట్టింగ్‌లను శోధించు</string>
@@ -1097,6 +1118,8 @@
     <string name="event_untitled">శీర్షిక లేని ఈవెంట్</string>
     <string name="recurring_this_event">ఈ ఈవెంట్</string>
     <string name="recurring_all_events">అన్ని ఈవెంట్‌లు</string>
+    <string name="recurring_scope_move_not_expressible">పునరావృత నియమం ఈ మార్పును అనుసరించలేదు</string>
+    <string name="event_form_move_not_expressible">పునరావృత నియమం ఈ మార్పును అనుసరించలేదు. ఏదీ సేవ్ కాలేదు.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">హాజరయ్యేవారు</string>
@@ -1161,6 +1184,66 @@
     <string name="empty_no_events_day_4">క్యాలెండర్ స్థితి: అద్భుతంగా ఖాళీ.</string>
     <string name="empty_no_events_day_5">ఏమీ షెడ్యూల్ కాలేదు. ప్రశాంతతను ఆస్వాదించండి.</string>
     <string name="filter_date">తేదీ</string>
+    <string name="search_tab_upcoming">రాబోయేవి</string>
+    <string name="search_tab_past">గతం</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d ఈవెంట్</item>
+        <item quantity="other">%1$s, %2$d ఈవెంట్‌లు</item>
+    </plurals>
+    <string name="search_date_this_week">ఈ వారం</string>
+    <string name="search_date_this_month">ఈ నెల</string>
+    <string name="search_date_pick">తేదీలను ఎంచుకోండి…</string>
+    <string name="search_next">తదుపరి: %1$s</string>
+    <string name="search_last">చివరిది: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">ప్రదేశం:</string>
+    <string name="search_reason_notes">నోట్స్:</string>
+    <string name="search_reason_guest">అతిథి:</string>
+    <string name="search_keep_typing">శోధించడానికి టైప్ చేస్తూ ఉండండి</string>
+    <string name="search_no_matches">“%1$s”కు సరిపోలే ఈవెంట్‌లు లేవు</string>
+    <string name="search_no_events_tagged">“%1$s” ట్యాగ్ చేసిన ఈవెంట్‌లు లేవు</string>
+    <string name="search_lookback_line">సింక్ లుక్‌బ్యాక్: %1$s</string>
+    <string name="search_sync_settings">సింక్ సెట్టింగ్‌లు</string>
+    <string name="cd_search_sync_settings">సింక్ లుక్‌బ్యాక్ సెట్టింగ్‌ను తెరవండి</string>
+    <plurals name="search_show_past">
+        <item quantity="one">%d గత ఈవెంట్‌ను చూపించు</item>
+        <item quantity="other">%d గత ఈవెంట్‌లను చూపించు</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="one">దాచిన క్యాలెండర్‌లో మరో %d</item>
+        <item quantity="other">దాచిన క్యాలెండర్‌లలో మరో %d</item>
+    </plurals>
+    <string name="search_show">చూపించు</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">దాచిన క్యాలెండర్‌లో %d సరిపోలికను చూపించు</item>
+        <item quantity="other">దాచిన క్యాలెండర్‌లలో %d సరిపోలికలను చూపించు</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">దాచిన క్యాలెండర్‌లో %d చూపించు</item>
+        <item quantity="other">దాచిన క్యాలెండర్‌లలో %d చూపించు</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="one">%d దాచిన క్యాలెండర్‌తో సహా</item>
+        <item quantity="other">%d దాచిన క్యాలెండర్‌లతో సహా</item>
+    </plurals>
+    <string name="search_leave_out">మినహాయించు</string>
+    <string name="cd_search_leave_out">దాచిన క్యాలెండర్‌లను మినహాయించు</string>
+    <string name="search_hidden_calendar">%1$s · దాచబడింది</string>
+    <string name="cd_search_date_this_week">ఈ వారం సరిపోలికలను చూపించు</string>
+    <string name="cd_search_date_this_month">ఈ నెల సరిపోలికలను చూపించు</string>
+    <string name="cd_search_date_pick">శోధించడానికి తేదీలను ఎంచుకోండి</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d రాబోయేది</item>
+        <item quantity="other">%d రాబోయేవి</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d గతంలో</item>
+        <item quantity="other">%d గతంలో</item>
+    </plurals>
+    <string name="search_no_past_events">గత ఈవెంట్‌లు లేవు</string>
+    <string name="search_no_events_in_dates">ఈ తేదీల్లో ఈవెంట్‌లు లేవు</string>
     <string name="label_select_date">తేదీ ఎంచుకో</string>
     <string name="hint_tap_date_range">ఒక రోజు కోసం అదే తేదీ ట్యాప్ చేయి, లేదా పరిధి కోసం మరొక తేదీ</string>
     <string name="cd_clear">క్లియర్</string>
@@ -1242,6 +1325,7 @@
     <string name="rrule_unit_year">సంవత్సరం</string>
     <string name="cd_decrease_interval">విరామాన్ని తగ్గించండి</string>
     <string name="cd_increase_interval">విరామాన్ని పెంచండి</string>
+    <string name="error_recurrence_interval_range">%1$d నుండి %2$d వరకు ఒక సంఖ్యను నమోదు చేయండి</string>
     <string name="rrule_starting">%1$s %2$s నుండి ప్రారంభమవుతోంది%3$s</string>
     <string name="rrule_since">%1$s · %2$s నుండి</string>
 
@@ -1416,6 +1500,15 @@
     <string name="ics_feed_error_access_denied">ఈ ఫీడ్ సర్వర్ ప్రాప్యతను నిరాకరించింది.</string>
     <string name="ics_feed_error_too_large">ఈ క్యాలెండర్ ఫీడ్ డౌన్‌లోడ్ చేయడానికి చాలా పెద్దదిగా ఉంది.</string>
     <string name="ics_feed_error_unreadable">ఈ ఫీడ్‌లోని ఈవెంట్‌లను చూపించలేకపోయింది.</string>
+    <string name="ics_feed_error_event_not_saved">“%1$s” సేవ్ కాలేదు.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d ఈవెంట్ సేవ్ కాలేదు.</item>
+        <item quantity="other">%1$d ఈవెంట్‌లు సేవ్ కాలేదు.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">“%2$s”తో సహా %1$d ఈవెంట్ సేవ్ కాలేదు.</item>
+        <item quantity="other">“%2$s”తో సహా %1$d ఈవెంట్‌లు సేవ్ కాలేదు.</item>
+    </plurals>
     <string name="insights_title">ఇన్‌సైట్స్</string>
     <string name="insights_period_this_week">వారం</string>
     <string name="insights_period_last_week">గత వారం</string>
@@ -1591,5 +1684,111 @@
     <string name="print_doc_page_of">%2$sలో పేజీ %1$s</string>
     <string name="print_doc_numbers_note">సంఖ్యలు వివరాల పేజీతో సరిపోలుతాయి, అందులో ప్రతి ఈవెంట్ పూర్తిగా ఉంటుంది.</string>
     <string name="print_doc_times_in">సమయాలు %1$sలో చూపబడ్డాయి</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">నా %1$s</string>
+    <string name="recap_persona_early_bird">తెల్లవారే మొదలెట్టేవారు</string>
+    <string name="recap_persona_night_owl">రాత్రి మేలుకునేవారు</string>
+    <string name="recap_persona_weekend_warrior">వీకెండ్ వీరులు</string>
+    <string name="recap_persona_creature_of_habit">అలవాట్ల మనిషి</string>
+    <string name="recap_persona_juggler">బహుముఖ ప్రజ్ఞ</string>
+    <string name="recap_persona_free_spirit">స్వేచ్ఛా జీవి</string>
+    <string name="recap_persona_sprinter">దూకుడు వేగం</string>
+    <string name="recap_persona_steady">స్థిరమైన వేగం</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d రోజు %2$s కంటే ముందే మొదలైంది</item>
+        <item quantity="other">%1$d రోజులు %2$s కంటే ముందే మొదలయ్యాయి</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d రోజు %2$s దాటి సాగింది</item>
+        <item quantity="other">%1$d రోజులు %2$s దాటి సాగాయి</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">మీ గంటల్లో %1$d%% వారాంతాల్లోనే</string>
+    <string name="recap_persona_creature_of_habit_line">మీ ఈవెంట్‌లలో %1$d%% పునరావృతమైనవి</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%2$d లేదా అంతకంటే ఎక్కువ ఈవెంట్‌లతో %1$d రోజు</item>
+        <item quantity="other">%2$d లేదా అంతకంటే ఎక్కువ ఈవెంట్‌లతో %1$d రోజులు</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">మీ రోజుల్లో %1$d%% ఖాళీగా ఉన్నాయి</string>
+    <string name="recap_persona_sprinter_line">%1$s మీ సాధారణ నెల కంటే %2$s రెట్లు</string>
+    <string name="recap_persona_steady_line">ప్రతి నెలా మీ సాధారణానికి దగ్గరగా</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="one">గంట</item>
+        <item quantity="other">గంటలు</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="one">ఈవెంట్</item>
+        <item quantity="other">ఈవెంట్‌లు</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">టాప్ క్యాలెండర్, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">టాప్ క్యాలెండర్</string>
+    <string name="recap_tile_busiest_month">అత్యంత బిజీ నెల</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">మీ కోసం రోజు</item>
+        <item quantity="other">మీ కోసం రోజులు</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">మీ %1$s</string>
+    <string name="recap_cover_line">మీ సంవత్సరాన్ని ఒకసారి చూద్దాం</string>
+    <string name="recap_page_label">మీ %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="one">గంట మీ క్యాలెండర్‌లో</item>
+        <item quantity="other">గంటలు మీ క్యాలెండర్‌లో</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">గంట, %1$s నుండి</item>
+        <item quantity="other">గంటలు, %1$s నుండి</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="one">ఈవెంట్ మీ క్యాలెండర్‌లో</item>
+        <item quantity="other">ఈవెంట్‌లు మీ క్యాలెండర్‌లో</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s ఈవెంట్</item>
+        <item quantity="other">%1$s ఈవెంట్‌లు</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="one">అంటే %1$d రోజు కంటే ఎక్కువ</item>
+        <item quantity="other">అంటే %1$d రోజుల కంటే ఎక్కువ</item>
+    </plurals>
+    <string name="recap_hours_december">డిసెంబర్‌లో మిగిలిన రోజులతో కలిపి.</string>
+    <string name="recap_since_body">మీ సింక్ చరిత్ర %1$s నుండి మొదలవుతుంది.</string>
+    <string name="recap_keep_full_year">పూర్తి సంవత్సరం ఉంచండి</string>
+    <string name="recap_sync_settings">సింక్ సెట్టింగ్‌లు</string>
+    <string name="recap_top_calendar_title">మీ సమయంలో ఎక్కువ భాగం %1$sకి వెళ్లింది</string>
+    <string name="recap_top_calendar_title_unnamed">మీ సమయంలో ఎక్కువ భాగం ఒక క్యాలెండర్‌కి వెళ్లింది</string>
+    <string name="recap_top_calendar_next">తర్వాత %1$s, %2$d%%.</string>
+    <string name="recap_busiest_month_title">%1$s మీ అత్యంత బిజీ నెల</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="one">మీ అత్యంత బిజీ రోజు: %1$s, %2$d ఈవెంట్.</item>
+        <item quantity="other">మీ అత్యంత బిజీ రోజు: %1$s, %2$d ఈవెంట్‌లు.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d సారి</item>
+        <item quantity="other">%1$s, %2$d సార్లు</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="one">తర్వాత %1$s, %2$d సారి.</item>
+        <item quantity="other">తర్వాత %1$s, %2$d సార్లు.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d రోజు</item>
+        <item quantity="other">%1$d రోజులు</item>
+    </plurals>
+    <string name="recap_free_days_unit">ఏ ప్లాన్ లేకుండా</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="one">మీ కోసం %1$d రోజు</item>
+        <item quantity="other">మీ కోసం %1$d రోజులు</item>
+    </plurals>
+    <string name="recap_free_run">అత్యంత పొడవైన విరామం: %1$s నుండి %2$s వరకు.</string>
+    <string name="recap_last_title">%1$sకి శుభాకాంక్షలు!</string>
+    <string name="recap_support_title">మీ ఫోన్‌లో తయారైంది, సర్వర్‌లో కాదు</string>
+    <string name="recap_support_detail">ప్రకటనలు లేవు, ట్రాకింగ్ లేదు. KashCal ఇలాగే ఉండేలా సహాయం చేయండి.</string>
+    <string name="recap_cd_calendars">క్యాలెండర్ వారీగా గంటలు: %1$s</string>
+    <string name="recap_cd_months">నెల వారీగా ఈవెంట్‌లు: %1$s</string>
+    <string name="recap_cd_repeats">ఎక్కువగా పునరావృతమైనవి: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, కొత్తది</string>
 
 </resources>

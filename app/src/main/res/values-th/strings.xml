@@ -111,6 +111,11 @@
     <string name="label_event_title">ชื่อกิจกรรม</string>
     <string name="label_location">สถานที่</string>
     <string name="label_location_hint">ที่อยู่หรือลิงก์</string>
+    <string name="location_shows_as_meeting">แสดงเป็น %1$s พร้อมปุ่มเข้าร่วม</string>
+    <string name="action_join">เข้าร่วม</string>
+    <string name="cd_join_meeting">เข้าร่วม %1$s</string>
+    <string name="cd_copy_link">คัดลอกลิงก์</string>
+    <string name="link_copied">คัดลอกลิงก์แล้ว</string>
     <string name="label_notes">บันทึก</string>
     <string name="label_categories">แท็ก</string>
     <string name="tags_new">แท็กใหม่</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+อีก %1$d</string>
     <string name="tags_autocomplete_create_new">สร้าง \"%1$s\"</string>
     <string name="cd_tag">แท็ก: %1$s</string>
+    <string name="tags_show_events_click_label">แสดงกิจกรรมที่มีแท็กนี้</string>
+    <string name="tags_show_events">แสดงกิจกรรม</string>
     <string name="cd_tags_move_menu">ย้ายแท็ก</string>
     <string name="tags_move_above_notes">ย้ายไว้เหนือบันทึก</string>
     <string name="tags_move_below_notes">ย้ายไว้ใต้บันทึก</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">กรอก 6 ตัวอักษรฐาน 16 (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">ทั้งหมด</string>
     <string name="view_week">สัปดาห์</string>
     <string name="view_month">เดือน</string>
     <string name="label_all_day">ทั้งวัน</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">ดูเซสชันการซิงค์ (48 ชั่วโมงล่าสุด)</string>
     <string name="settings_import_subtitle">เพิ่มกิจกรรมจากไฟล์ ICS ไปยังปฏิทินใดก็ได้</string>
     <string name="settings_birthday_reminder">แจ้งเตือนวันเกิด</string>
-    <string name="settings_use_device_timezone">ใช้เขตเวลาของอุปกรณ์</string>
     <string name="settings_section_calendars">ปฏิทินและบัญชี</string>
     <string name="settings_section_appearance">รูปลักษณ์</string>
     <string name="settings_section_creating_events">การตั้งค่ากิจกรรม</string>
@@ -462,7 +467,6 @@
     <string name="cd_recurring">เกิดซ้ำ</string>
     <string name="cd_enabled">เปิดใช้แล้ว</string>
     <string name="cd_sync_error">ซิงค์ผิดพลาด</string>
-    <string name="cd_select_label">เลือก%1$s</string>
     <string name="cd_wheel_picker">ตัวเลือกแบบวงล้อ %1$d ตัวเลือก</string>
     <string name="cd_time_entry_keyboard">ป้อนเวลาที่แน่นอน</string>
     <string name="time_entry_dialog_title">ป้อนเวลา</string>
@@ -515,7 +519,6 @@
     <string name="option_saturday">วันเสาร์</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">ไม่พบกิจกรรม</string>
     <string name="empty_no_upcoming_events">ไม่มีกิจกรรมที่จะมาถึง</string>
     <string name="empty_no_calendars">ไม่มีปฏิทินที่ใช้ได้</string>
 
@@ -814,6 +817,8 @@
     <string name="cd_pick_month_year">เลือกเดือนและปี</string>
     <string name="cd_previous_month">เดือนก่อน</string>
     <string name="cd_next_month">เดือนถัดไป</string>
+    <string name="cd_previous_day">วันก่อน</string>
+    <string name="cd_next_day">วันถัดไป</string>
     <string name="cd_month_year_picker">ตัวเลือกเดือนและปี</string>
     <string name="cd_remove_alert">ลบแจ้งเตือน</string>
     <string name="cd_warning">คำเตือน</string>
@@ -825,6 +830,23 @@
     <string name="label_ends">สิ้นสุด</string>
     <string name="sheet_hint_change_end">แตะวันเพื่อเปลี่ยนวันสิ้นสุด</string>
     <string name="label_timezone">เขตเวลา</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">ค้นหาเมือง ประเทศ หรือเขตเวลา</string>
+    <string name="timezone_section_this_event">กิจกรรมนี้</string>
+    <string name="timezone_section_device">เขตเวลาของอุปกรณ์</string>
+    <string name="timezone_section_recent">ล่าสุด</string>
+    <string name="timezone_section_all">เขตเวลาทั้งหมด</string>
+    <string name="timezone_offsets_on">ค่าชดเชยเวลา ณ %1$s</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">จากปฏิทิน: %1$s</string>
+    <string name="timezone_shown_in_device_time">แสดงตามเวลาของอุปกรณ์</string>
+    <string name="timezone_loading">กำลังโหลดเขตเวลา…</string>
+    <string name="timezone_no_match">ไม่มีเขตเวลาที่ตรงกัน</string>
+    <string name="timezone_no_match_hint">ลองค้นหาเมือง ประเทศ หรือค่าชดเชยเวลา เช่น +5:30</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">แจ้งเตือน</string>
     <string name="label_add_alert">เพิ่มแจ้งเตือน</string>
     <string name="label_recurrence_never">ไม่มี</string>
@@ -834,7 +856,6 @@
     <string name="label_default_calendar_hint">กิจกรรมใหม่จะถูกสร้างในปฏิทินนี้</string>
     <string name="label_reminders_truncated">%1$d ไม่แสดง (ทั้งหมด %2$d, แก้ไขได้สูงสุด %3$d)</string>
     <string name="label_found_events">พบ: %1$d กิจกรรม</string>
-    <string name="placeholder_search">ค้นหา…</string>
     <string name="settings_search_placeholder">ค้นหาการตั้งค่า…</string>
     <string name="settings_search_no_results">ไม่พบการตั้งค่าสำหรับ \"%1$s\"</string>
     <string name="cd_search_settings">ค้นหาการตั้งค่า</string>
@@ -1046,6 +1067,8 @@
     <string name="event_untitled">กิจกรรมที่ไม่มีชื่อ</string>
     <string name="recurring_this_event">กิจกรรมนี้เท่านั้น</string>
     <string name="recurring_all_events">กิจกรรมทั้งหมด</string>
+    <string name="recurring_scope_move_not_expressible">กฎการเกิดซ้ำไม่รองรับการเปลี่ยนแปลงนี้</string>
+    <string name="event_form_move_not_expressible">กฎการเกิดซ้ำไม่รองรับการเปลี่ยนแปลงนี้ ไม่ได้บันทึกสิ่งใด</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">ผู้เข้าร่วม</string>
@@ -1104,6 +1127,58 @@
     <string name="empty_no_events_day_4">สถานะปฏิทิน: ว่างสุด ๆ อย่างน่ายินดี</string>
     <string name="empty_no_events_day_5">ไม่มีอะไรต้องทำ เพลิดเพลินกับความสงบเถอะ</string>
     <string name="filter_date">วันที่</string>
+    <string name="search_tab_upcoming">ถัดไป</string>
+    <string name="search_tab_past">ที่ผ่านมา</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="other">%1$s, %2$d กิจกรรม</item>
+    </plurals>
+    <string name="search_date_this_week">สัปดาห์นี้</string>
+    <string name="search_date_this_month">เดือนนี้</string>
+    <string name="search_date_pick">เลือกวันที่…</string>
+    <string name="search_next">ครั้งถัดไป: %1$s</string>
+    <string name="search_last">ครั้งล่าสุด: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">สถานที่:</string>
+    <string name="search_reason_notes">บันทึก:</string>
+    <string name="search_reason_guest">ผู้เข้าร่วม:</string>
+    <string name="search_keep_typing">พิมพ์ต่อเพื่อค้นหา</string>
+    <string name="search_no_matches">ไม่มีกิจกรรมที่ตรงกับ “%1$s”</string>
+    <string name="search_no_events_tagged">ไม่มีกิจกรรมที่ติดแท็ก “%1$s”</string>
+    <string name="search_lookback_line">ซิงค์ย้อนหลัง: %1$s</string>
+    <string name="search_sync_settings">การตั้งค่าซิงค์</string>
+    <string name="cd_search_sync_settings">เปิดการตั้งค่าซิงค์ย้อนหลัง</string>
+    <plurals name="search_show_past">
+        <item quantity="other">แสดงกิจกรรมที่ผ่านมา %d รายการ</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="other">อีก %d รายการในปฏิทินที่ซ่อนอยู่</item>
+    </plurals>
+    <string name="search_show">แสดง</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="other">แสดงผลที่ตรงกัน %d รายการในปฏิทินที่ซ่อนอยู่</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="other">แสดง %d รายการในปฏิทินที่ซ่อนอยู่</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="other">รวมปฏิทินที่ซ่อนอยู่ %d ปฏิทิน</item>
+    </plurals>
+    <string name="search_leave_out">ไม่รวม</string>
+    <string name="cd_search_leave_out">ไม่รวมปฏิทินที่ซ่อนอยู่</string>
+    <string name="search_hidden_calendar">%1$s · ซ่อนอยู่</string>
+    <string name="cd_search_date_this_week">แสดงผลที่ตรงกันในสัปดาห์นี้</string>
+    <string name="cd_search_date_this_month">แสดงผลที่ตรงกันในเดือนนี้</string>
+    <string name="cd_search_date_pick">เลือกวันที่ที่จะค้นหา</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="other">ถัดไป %d รายการ</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="other">ที่ผ่านมา %d รายการ</item>
+    </plurals>
+    <string name="search_no_past_events">ไม่มีกิจกรรมที่ผ่านมา</string>
+    <string name="search_no_events_in_dates">ไม่มีกิจกรรมในวันที่เหล่านี้</string>
     <string name="label_select_date">เลือกวันที่</string>
     <string name="hint_tap_date_range">แตะวันเดียวกันสำหรับวันเดียว หรือแตะวันอื่นสำหรับช่วงเวลา</string>
     <string name="cd_clear">ล้าง</string>
@@ -1184,6 +1259,7 @@
     <string name="rrule_unit_year">ปี</string>
     <string name="cd_decrease_interval">ลดช่วงเวลา</string>
     <string name="cd_increase_interval">เพิ่มช่วงเวลา</string>
+    <string name="error_recurrence_interval_range">ป้อนตัวเลขตั้งแต่ %1$d ถึง %2$d</string>
     <string name="rrule_starting">%1$s เริ่ม%2$s%3$s</string>
     <string name="rrule_since">%1$s · ตั้งแต่%2$s</string>
 
@@ -1348,6 +1424,13 @@
     <string name="ics_feed_error_access_denied">เซิร์ฟเวอร์ของฟีดนี้ปฏิเสธการเข้าถึง</string>
     <string name="ics_feed_error_too_large">ฟีดปฏิทินนี้มีขนาดใหญ่เกินกว่าจะดาวน์โหลดได้</string>
     <string name="ics_feed_error_unreadable">ไม่สามารถแสดงกิจกรรมของฟีดนี้ได้</string>
+    <string name="ics_feed_error_event_not_saved">ไม่ได้บันทึก “%1$s”</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="other">ไม่ได้บันทึกกิจกรรม %1$d รายการ</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="other">ไม่ได้บันทึกกิจกรรม %1$d รายการ รวมถึง “%2$s”</item>
+    </plurals>
     <string name="insights_title">วิเคราะห์</string>
     <string name="insights_period_this_week">สัปดาห์</string>
     <string name="insights_period_last_week">สัปดาห์ก่อน</string>
@@ -1515,5 +1598,95 @@
     <string name="print_doc_page_of">หน้า %1$s จาก %2$s</string>
     <string name="print_doc_numbers_note">หมายเลขตรงกับหน้ารายละเอียด ซึ่งแสดงกิจกรรมทุกรายการแบบเต็ม</string>
     <string name="print_doc_times_in">แสดงเวลาตาม %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">ปี %1$s ของฉัน</string>
+    <string name="recap_persona_early_bird">คนตื่นเช้า</string>
+    <string name="recap_persona_night_owl">คนนอนดึก</string>
+    <string name="recap_persona_weekend_warrior">สายลุยวันหยุด</string>
+    <string name="recap_persona_creature_of_habit">สายกิจวัตร</string>
+    <string name="recap_persona_juggler">สายหลายงาน</string>
+    <string name="recap_persona_free_spirit">สายชิล</string>
+    <string name="recap_persona_sprinter">สายเร่งสปีด</string>
+    <string name="recap_persona_steady">สายสม่ำเสมอ</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%1$d วันเริ่มก่อน %2$s</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%1$d วันลากยาวเกิน %2$s</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">%1$d%% ของชั่วโมงอยู่ในวันหยุดสุดสัปดาห์</string>
+    <string name="recap_persona_creature_of_habit_line">%1$d%% ของกิจกรรมเป็นกิจกรรมที่เกิดซ้ำ</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">%1$d วันที่มีกิจกรรม %2$d รายการขึ้นไป</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%% ของวันเป็นวันว่าง</string>
+    <string name="recap_persona_sprinter_line">%1$s ยุ่งเป็น %2$s เท่าของเดือนปกติ</string>
+    <string name="recap_persona_steady_line">ทุกเดือนใกล้เคียงกับปกติ</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">ชั่วโมง</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">กิจกรรม</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">ปฏิทินอันดับหนึ่ง %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">ปฏิทินอันดับหนึ่ง</string>
+    <string name="recap_tile_busiest_month">เดือนที่ยุ่งที่สุด</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">วันสำหรับตัวเอง</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">ปี %1$s ของคุณ</string>
+    <string name="recap_cover_line">ย้อนดูปีของคุณ</string>
+    <string name="recap_page_label">ปี %1$s ของคุณ</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">ชั่วโมงในปฏิทินของคุณ</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">ชั่วโมงตั้งแต่ %1$s</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">กิจกรรมในปฏิทินของคุณ</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">%1$s กิจกรรม</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">มากกว่า %1$d วัน</item>
+    </plurals>
+    <string name="recap_hours_december">รวมช่วงที่เหลือของเดือนธันวาคม</string>
+    <string name="recap_since_body">ประวัติการซิงค์ของคุณเริ่มตั้งแต่ %1$s</string>
+    <string name="recap_keep_full_year">เก็บไว้ทั้งปี</string>
+    <string name="recap_sync_settings">การตั้งค่าการซิงค์</string>
+    <string name="recap_top_calendar_title">เวลาส่วนใหญ่ของคุณอยู่กับ %1$s</string>
+    <string name="recap_top_calendar_title_unnamed">เวลาส่วนใหญ่ของคุณอยู่กับปฏิทินเดียว</string>
+    <string name="recap_top_calendar_next">รองลงมาคือ %1$s ที่ %2$d%%</string>
+    <string name="recap_busiest_month_title">%1$s เป็นเดือนที่ยุ่งที่สุดของคุณ</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">วันที่ยุ่งที่สุด: %1$s, %2$d กิจกรรม</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s, %2$d ครั้ง</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">ตามด้วย %1$s, %2$d ครั้ง</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d วัน</item>
+    </plurals>
+    <string name="recap_free_days_unit">ที่ไม่มีอะไรในตาราง</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">%1$d วันสำหรับตัวเอง</item>
+    </plurals>
+    <string name="recap_free_run">ช่วงที่ยาวที่สุด: %1$s ถึง %2$s</string>
+    <string name="recap_last_title">แด่ปี %1$s</string>
+    <string name="recap_support_title">สร้างบนโทรศัพท์ของคุณ ไม่ใช่บนเซิร์ฟเวอร์</string>
+    <string name="recap_support_detail">ไม่มีโฆษณา ไม่มีการติดตาม ช่วยให้ KashCal เป็นแบบนี้ต่อไป</string>
+    <string name="recap_cd_calendars">ชั่วโมงตามปฏิทิน: %1$s</string>
+    <string name="recap_cd_months">กิจกรรมต่อเดือน: %1$s</string>
+    <string name="recap_cd_repeats">เกิดซ้ำมากที่สุด: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, ใหม่</string>
 
 </resources>

@@ -164,6 +164,16 @@
     <string name="label_location">Location</string>
     <!-- Hint text inside empty location field -->
     <string name="label_location_hint">Address or link</string>
+    <!-- Under the event form's Location field when it holds a video meeting link. %1$s is a platform name such as "Microsoft Teams" or "Zoom". -->
+    <string name="location_shows_as_meeting">Shows as %1$s, with a Join button</string>
+    <!-- Button (verb): opens the event's video meeting. -->
+    <string name="action_join">Join</string>
+    <!-- Screen reader label of the Join button. %1$s is a platform name such as "Microsoft Teams". -->
+    <string name="cd_join_meeting">Join %1$s</string>
+    <!-- Screen reader label of the button that copies the meeting link. -->
+    <string name="cd_copy_link">Copy link</string>
+    <!-- Short confirmation after the meeting link is copied. -->
+    <string name="link_copied">Link copied</string>
     <!-- Form field: event description/notes (noun, not verb) -->
     <string name="label_notes">Notes</string>
     <!-- Form field: event tags/categories (UI says "Tags"; RFC 5545 CATEGORIES under the hood) -->
@@ -182,6 +192,10 @@
     <string name="tags_autocomplete_create_new">Create \"%1$s\"</string>
     <!-- Accessibility label for a tag chip; %1$s is the tag name -->
     <string name="cd_tag">Tag: %1$s</string>
+    <!-- Accessibility action on a tag chip in an event's quick view: tapping it opens search on that tag -->
+    <string name="tags_show_events_click_label">Show events with this tag</string>
+    <!-- Tags settings screen, a tag's menu item: opens search listing every event with that tag -->
+    <string name="tags_show_events">Show events</string>
     <!-- Accessibility label for the overflow button that moves the tag row -->
     <string name="cd_tags_move_menu">Move tags</string>
     <!-- Menu action: move the tag row above the notes and attendees -->
@@ -243,8 +257,6 @@
     <string name="label_enter_hex">Enter 6 hex characters (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <!-- Tab/filter: show all calendars (not "everything") -->
-    <string name="view_all">All</string>
     <string name="view_week">Week</string>
     <string name="view_month">Month</string>
     <!-- Event property: spans entire day, no specific start/end time -->
@@ -311,7 +323,6 @@
     <!-- Keep ".ics" untranslated (file extension) -->
     <string name="settings_import_subtitle">Add events from an ICS file to any calendar</string>
     <string name="settings_birthday_reminder">Birthday Reminder</string>
-    <string name="settings_use_device_timezone">Use device timezone</string>
     <!-- Section headers in Settings screen -->
     <string name="settings_section_calendars">Calendars &amp; accounts</string>
     <string name="settings_section_appearance">Appearance</string>
@@ -722,8 +733,6 @@
     <!-- State: feature is turned on (past participle/adjective) -->
     <string name="cd_enabled">Enabled</string>
     <string name="cd_sync_error">Sync error</string>
-    <!-- %1$s = label name (e.g., "date", "time") -->
-    <string name="cd_select_label">Select %1$s</string>
     <!-- %1$d = number of options -->
     <string name="cd_wheel_picker">Wheel picker with %1$d options</string>
     <string name="cd_time_entry_keyboard">Enter exact time</string>
@@ -802,7 +811,6 @@
     <string name="option_saturday">Saturday</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">No events found</string>
     <string name="empty_no_upcoming_events">No upcoming events</string>
     <string name="empty_no_calendars">No calendars available</string>
 
@@ -1223,11 +1231,12 @@
     <string name="cd_pick_month_year">Pick month and year</string>
     <string name="cd_previous_month">Previous month</string>
     <string name="cd_next_month">Next month</string>
+    <string name="cd_previous_day">Previous day</string>
+    <string name="cd_next_day">Next day</string>
     <string name="cd_month_year_picker">Month and year picker</string>
     <string name="cd_remove_alert">Remove alert</string>
     <string name="cd_warning">Warning</string>
     <string name="cd_refresh_calendars">Refresh calendars</string>
-    <!-- %1$s = timezone abbreviation -->
     <!-- %1$d = day of month, %2$d = event count -->
 
     <!-- ==================== i18n: Pickers / Forms ==================== -->
@@ -1242,7 +1251,40 @@
     <string name="sheet_hint_change_end">Tap a day to change the end</string>
     <!-- Event form: timezone row label -->
     <string name="label_timezone">Time zone</string>
-    <!-- Event form: shown in the timezone row when the event uses the device's default timezone -->
+    <!-- Event form time zone row: %1$s = city, %2$s = zone abbreviation, or the GMT offset when it has none (Berlin (CET), Tokyo (GMT+09:00)) -->
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <!-- Screen reader text of the time zone row: %1$s = city, %2$s = zone name (Central European Time), %3$s = GMT offset -->
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <!-- Screen reader text of the time zone row for a zone with no name: %1$s = city, %2$s = GMT offset -->
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <!-- Time zone sheet: search field placeholder -->
+    <string name="timezone_search_hint">Search city, country or zone</string>
+    <!-- Time zone sheet section: the zone the event uses now -->
+    <string name="timezone_section_this_event">This event</string>
+    <!-- Time zone sheet section: the phone's own time zone -->
+    <string name="timezone_section_device">Device time zone</string>
+    <!-- Time zone sheet section: zones the user picked before -->
+    <string name="timezone_section_recent">Recent</string>
+    <!-- Time zone sheet section: every time zone -->
+    <string name="timezone_section_all">All time zones</string>
+    <!-- Time zone sheet, after the All time zones header: offsets are shown for the event's date. %1$s = date (Jan 15, 2026) -->
+    <string name="timezone_offsets_on">Offsets on %1$s</string>
+    <!-- Time zone sheet row, second line: %1$s = country, %2$s = zone name (Germany · Central European Time) -->
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <!-- Time zone sheet row, trailing text: %1$s = zone abbreviation, %2$s = GMT offset (CET · GMT+01:00) -->
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <!-- Time zone sheet, under the event's zone when the calendar named it differently from the list. %1$s = the calendar's zone name (US/Pacific) -->
+    <string name="timezone_from_calendar">From the calendar: %1$s</string>
+    <!-- Time zone sheet, under a zone name the app can't read: the event is shown in the phone's time zone -->
+    <string name="timezone_shown_in_device_time">Shown in device time</string>
+    <!-- Time zone sheet: shown while the list of time zones is being built -->
+    <string name="timezone_loading">Loading time zones…</string>
+    <!-- Time zone sheet: no zone matches the search -->
+    <string name="timezone_no_match">No time zones match</string>
+    <!-- Time zone sheet: hint under "No time zones match" -->
+    <string name="timezone_no_match_hint">Try a city, a country or an offset like +5:30</string>
+    <!-- Screen reader text of a time zone sheet row: joins two parts of it, e.g. %1$s = "Berlin, Germany", %2$s = "Central European Time" -->
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <!-- Event form section: reminder alerts -->
     <string name="label_alerts">Alerts</string>
     <!-- Button: add another reminder alert to the event -->
@@ -1257,7 +1299,6 @@
     <string name="label_reminders_truncated">%1$d not shown (%2$d total, max %3$d editable)</string>
     <!-- %1$d = event count found from ICS fetch -->
     <string name="label_found_events">Found: %1$d events</string>
-    <string name="placeholder_search">Search…</string>
     <string name="settings_search_placeholder">Search settings…</string>
     <string name="settings_search_no_results">No settings found for \"%1$s\"</string>
     <string name="cd_search_settings">Search settings</string>
@@ -1561,6 +1602,10 @@
     <string name="event_untitled">Untitled event</string>
     <string name="recurring_this_event">This event</string>
     <string name="recurring_all_events">All events</string>
+    <!-- Recurring scope sheet: under All events or This and future when the repeat rule can't express the edit (e.g. a monthly "2nd Tuesday" moved to a Wednesday) -->
+    <string name="recurring_scope_move_not_expressible">The repeat rule can\'t follow this change</string>
+    <!-- Event form: a series edit the repeat rule can't express was refused; nothing was saved -->
+    <string name="event_form_move_not_expressible">The repeat rule can\'t follow this change. Nothing was saved.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <!-- Title of the full attendee list sheet, opened by tapping the caret on the InviteesBlock. -->
@@ -1665,6 +1710,105 @@
     <string name="empty_no_events_day_5">Nothing planned. Enjoy the calm.</string>
     <!-- Search filter chip: filter by date (noun, not verb) -->
     <string name="filter_date">Date</string>
+    <!-- Search chip: events not yet over. The three search chips share one row at equal width, so
+         use the shortest common word (one word if possible). -->
+    <string name="search_tab_upcoming">Upcoming</string>
+    <!-- Search chip: events already over. Shares a narrow chip with Upcoming and Date; use the
+         shortest common word. -->
+    <string name="search_tab_past">Past</string>
+    <!-- Shown in place of a search chip's count before the results arrive -->
+    <string name="search_count_pending" translatable="false">–</string>
+    <!-- Search chip count when there are more than 99 results; %1$s is 99 in the phone's digits -->
+    <string name="search_count_max">%1$s+</string>
+    <!-- Screen reader label of a search chip: %1$s is the chip name (Upcoming or Past), %2$d the
+         number of results, e.g. "Past, 14 events" -->
+    <plurals name="search_chip_events">
+        <item quantity="one">%1$s, %2$d event</item>
+        <item quantity="other">%1$s, %2$d events</item>
+    </plurals>
+    <!-- Search Date menu item: narrow results to the current week -->
+    <string name="search_date_this_week">This week</string>
+    <!-- Search Date menu item: narrow results to the current month -->
+    <string name="search_date_this_month">This month</string>
+    <!-- Search Date menu item: opens the calendar to pick one day or a range -->
+    <string name="search_date_pick">Pick dates…</string>
+    <!-- Search result date of a repeating event under Upcoming: %1$s is its next date -->
+    <string name="search_next">Next: %1$s</string>
+    <!-- Search result date of a repeating event under Past: %1$s is its most recent date -->
+    <string name="search_last">Last: %1$s</string>
+    <!-- Search result date line: %1$s is the date, %2$s how far it is from today ("in 3 weeks",
+         "2 months ago"). Reorder for right-to-left scripts if needed. -->
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <!-- Search result: the words matched in the event's location; followed by the location -->
+    <string name="search_reason_location">Location:</string>
+    <!-- Search result: the words matched in the event's notes; followed by the notes around them -->
+    <string name="search_reason_notes">Notes:</string>
+    <!-- Search result: the words matched a guest; followed by the guest's name or email -->
+    <string name="search_reason_guest">Guest:</string>
+    <!-- Search: one Latin letter (or only spaces) typed; the search starts at two letters -->
+    <string name="search_keep_typing">Keep typing to search</string>
+    <!-- Search: nothing matched at all; %1$s is what the user typed -->
+    <string name="search_no_matches">No events match “%1$s”</string>
+    <!-- Search: a search of tags only (words starting with #) matched nothing; %1$s is what the user typed, for example "#work #kids" -->
+    <string name="search_no_events_tagged">No events tagged “%1$s”</string>
+    <!-- Search, under "No events match": the Sync lookback setting's name and %1$s its value in
+         the Settings wording, e.g. "3 months" or "1 year" -->
+    <string name="search_lookback_line">Sync lookback: %1$s</string>
+    <!-- Search: link that opens the Sync lookback setting -->
+    <string name="search_sync_settings">Sync settings</string>
+    <!-- Screen reader label of the Sync settings link in search -->
+    <string name="cd_search_sync_settings">Open the sync lookback setting</string>
+    <!-- Search: chip under "No upcoming events" that switches to the Past list -->
+    <plurals name="search_show_past">
+        <item quantity="one">Show %d past event</item>
+        <item quantity="other">Show %d past events</item>
+    </plurals>
+    <!-- Search: row under the results; matches in calendars hidden in the app, followed by Show -->
+    <plurals name="search_more_hidden">
+        <item quantity="one">%d more in a hidden calendar</item>
+        <item quantity="other">%d more in hidden calendars</item>
+    </plurals>
+    <!-- Search: button that lists the matches in hidden calendars, for this search only -->
+    <string name="search_show">Show</string>
+    <!-- Screen reader label of the Show button and chip for hidden calendars -->
+    <plurals name="cd_search_show_hidden">
+        <item quantity="one">Show %d match in a hidden calendar</item>
+        <item quantity="other">Show %d matches in hidden calendars</item>
+    </plurals>
+    <!-- Search: chip in the empty state when every match is in a hidden calendar -->
+    <plurals name="search_show_in_hidden">
+        <item quantity="one">Show %d in a hidden calendar</item>
+        <item quantity="other">Show %d in hidden calendars</item>
+    </plurals>
+    <!-- Search: footer while matches in hidden calendars are listed, followed by Leave out -->
+    <plurals name="search_including_hidden">
+        <item quantity="one">Including %d hidden calendar</item>
+        <item quantity="other">Including %d hidden calendars</item>
+    </plurals>
+    <!-- Search: button that stops listing matches in hidden calendars -->
+    <string name="search_leave_out">Leave out</string>
+    <!-- Screen reader label of the Leave out button -->
+    <string name="cd_search_leave_out">Leave out hidden calendars</string>
+    <!-- Search result: the calendar of a match in a hidden calendar; %1$s is the calendar name -->
+    <string name="search_hidden_calendar">%1$s · hidden</string>
+    <!-- Screen reader labels of the Date menu items -->
+    <string name="cd_search_date_this_week">Show matches this week</string>
+    <string name="cd_search_date_this_month">Show matches this month</string>
+    <string name="cd_search_date_pick">Pick dates to search</string>
+    <!-- Announced to screen readers when search results change: %1$s and %2$s are the two counts -->
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="one">%d upcoming</item>
+        <item quantity="other">%d upcoming</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="one">%d past</item>
+        <item quantity="other">%d past</item>
+    </plurals>
+    <!-- Search: the Past list is empty -->
+    <string name="search_no_past_events">No past events</string>
+    <!-- Search: no match has an occurrence in the picked dates -->
+    <string name="search_no_events_in_dates">No events on these dates</string>
     <string name="label_select_date">Select a date</string>
     <string name="hint_tap_date_range">Tap same date for single day, or another date for range</string>
 
@@ -1788,6 +1932,7 @@
     <!-- Content descriptions for the Custom recurrence stepper buttons -->
     <string name="cd_decrease_interval">Decrease interval</string>
     <string name="cd_increase_interval">Increase interval</string>
+    <string name="error_recurrence_interval_range">Enter a number from %1$d to %2$d</string>
     <!-- Series start date composites for quick view — %1$s = freq, %2$s = date, %3$s = end suffix -->
     <string name="rrule_starting">%1$s starting %2$s%3$s</string>
     <!-- "since" variant (no end suffix) — %1$s = freq, %2$s = date -->
@@ -2032,6 +2177,18 @@
     <string name="ics_feed_error_access_denied">This feed\'s server refused access.</string>
     <string name="ics_feed_error_too_large">This calendar feed is too large to download.</string>
     <string name="ics_feed_error_unreadable">This feed\'s events couldn\'t be shown.</string>
+    <!-- A refresh stored the feed except one event; %1$s = that event's title from the feed -->
+    <string name="ics_feed_error_event_not_saved">“%1$s” wasn\'t saved.</string>
+    <!-- A refresh stored the feed except %1$d events, none with a title -->
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="one">%1$d event wasn\'t saved.</item>
+        <item quantity="other">%1$d events weren\'t saved.</item>
+    </plurals>
+    <!-- A refresh stored the feed except %1$d events; %2$s = the title of one of them -->
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="one">%1$d event wasn\'t saved, including “%2$s”.</item>
+        <item quantity="other">%1$d events weren\'t saved, including “%2$s”.</item>
+    </plurals>
     <!-- Insights -->
     <string name="insights_title">Insights</string>
     <string name="insights_period_this_week">Week</string>
@@ -2319,5 +2476,165 @@
     <string name="print_doc_numbers_note">Numbers match the details, which list every event in full.</string>
     <!-- Printed under the week grid: %1$s is the time zone name, e.g. "Eastern Time" -->
     <string name="print_doc_times_in">Times shown in %1$s</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <!-- Small label at the top of the shareable year card: %1$s is the year, e.g. "MY 2026". Uppercase where the language uses it for labels. -->
+    <string name="recap_card_eyebrow">MY %1$s</string>
+    <!-- Year recap persona: most days started early in the morning. Translate the idea (a person who starts the day early), not the bird. -->
+    <string name="recap_persona_early_bird">Early bird</string>
+    <!-- Year recap persona: many days ran late into the evening. Translate the idea (a person active late in the evening). -->
+    <string name="recap_persona_night_owl">Night owl</string>
+    <!-- Year recap persona: a large share of the year's planned hours fell on weekends. Translate the idea, not the words. -->
+    <string name="recap_persona_weekend_warrior">Weekend warrior</string>
+    <!-- Year recap persona: most events came from repeating series (the same things every week). Translate the idea. -->
+    <string name="recap_persona_creature_of_habit">Creature of habit</string>
+    <!-- Year recap persona: many days had five or more events. Translate the idea (someone keeping many things going at once). -->
+    <string name="recap_persona_juggler">Juggler</string>
+    <!-- Year recap persona: many days had nothing planned. Translate the idea (an easygoing, unscheduled person), kindly. -->
+    <string name="recap_persona_free_spirit">Free spirit</string>
+    <!-- Year recap persona: one month was much busier than the rest. Translate the idea (someone who works in bursts). -->
+    <string name="recap_persona_sprinter">Sprinter</string>
+    <!-- Year recap persona: every month was about as busy as the others. Translate the idea (an even, steady pace). -->
+    <string name="recap_persona_steady">Steady</string>
+    <!-- Line under the Early bird persona: %1$d is a number of days, %2$s a time of day, e.g. "64 days started before 8:00 AM" -->
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="one">%1$d day started before %2$s</item>
+        <item quantity="other">%1$d days started before %2$s</item>
+    </plurals>
+    <!-- Line under the Night owl persona: %1$d is a number of days, %2$s a time of day, e.g. "41 days ran past 7:00 PM" -->
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="one">%1$d day ran past %2$s</item>
+        <item quantity="other">%1$d days ran past %2$s</item>
+    </plurals>
+    <!-- Line under the Weekend warrior persona: %1$d is a percentage; keep %% for the percent sign -->
+    <string name="recap_persona_weekend_warrior_line">%1$d%% of your hours were on weekends</string>
+    <!-- Line under the Creature of habit persona: %1$d is a percentage; keep %% for the percent sign -->
+    <string name="recap_persona_creature_of_habit_line">%1$d%% of your events were repeats</string>
+    <!-- Line under the Juggler persona: %1$d is a number of days, %2$d the events per day (5) -->
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="one">%1$d day with %2$d or more events</item>
+        <item quantity="other">%1$d days with %2$d or more events</item>
+    </plurals>
+    <!-- Line under the Free spirit persona: %1$d is a percentage; keep %% for the percent sign -->
+    <string name="recap_persona_free_spirit_line">%1$d%% of your days were free</string>
+    <!-- Line under the Sprinter persona: %1$s is a month name, %2$s a number such as "2" or "1.7", e.g. "March was 2 times your usual month" -->
+    <string name="recap_persona_sprinter_line">%1$s was %2$s times your usual month</string>
+    <!-- Line under the Steady persona: every month had about the same number of events -->
+    <string name="recap_persona_steady_line">Every month close to your usual</string>
+    <!-- Label under the big hours number on the year card -->
+    <plurals name="recap_tile_hours">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+    <!-- Label under the big event count when the year had no timed events -->
+    <plurals name="recap_tile_events">
+        <item quantity="one">event</item>
+        <item quantity="other">events</item>
+    </plurals>
+    <!-- Label under the top calendar's name on the year card: %1$d is its share in percent; keep %% -->
+    <string name="recap_tile_top_calendar_share">top calendar, %1$d%%</string>
+    <!-- A share in percent on the year recap, e.g. "41%": %1$d is the number; keep %% for the percent sign and place it as the language does -->
+    <string name="recap_percent">%1$d%%</string>
+    <!-- Label under the top calendar's share when its name isn't shown (it looks like an account name) -->
+    <string name="recap_tile_top_calendar">top calendar</string>
+    <!-- Label under the busiest month's name on the year card -->
+    <string name="recap_tile_busiest_month">busiest month</string>
+    <!-- Label under the number of days with nothing planned -->
+    <plurals name="recap_tile_free_days">
+        <item quantity="one">day to yourself</item>
+        <item quantity="other">days to yourself</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <!-- Big text on the year recap's first page and its drawer row: %1$s is the year, e.g. "Your 2026" -->
+    <string name="recap_cover_title">Your %1$s</string>
+    <!-- Line under it on the first page -->
+    <string name="recap_cover_line">A look back at your year</string>
+    <!-- Small label at the top of each year recap page: %1$s is the year, e.g. "YOUR 2026". Uppercase where the language uses it for labels. -->
+    <string name="recap_page_label">YOUR %1$s</string>
+    <!-- Under the big number of hours: hours of timed events on the user's calendar this year -->
+    <plurals name="recap_hours_unit">
+        <item quantity="one">hour on your calendar</item>
+        <item quantity="other">hours on your calendar</item>
+    </plurals>
+    <!-- Under the big number of hours when the phone keeps less than the year: %1$s is a date, e.g. "June 4" -->
+    <plurals name="recap_hours_since_unit">
+        <item quantity="one">hour since %1$s</item>
+        <item quantity="other">hours since %1$s</item>
+    </plurals>
+    <!-- Under the big number when the year had only all-day events -->
+    <plurals name="recap_events_unit">
+        <item quantity="one">event on your calendar</item>
+        <item quantity="other">events on your calendar</item>
+    </plurals>
+    <!-- A number of events: %1$s is the count, already formatted -->
+    <plurals name="recap_events_count">
+        <item quantity="one">%1$s event</item>
+        <item quantity="other">%1$s events</item>
+    </plurals>
+    <!-- Hours page title: the hours expressed as whole days, rounded down -->
+    <plurals name="recap_hours_days">
+        <item quantity="one">That\'s more than %1$d day</item>
+        <item quantity="other">That\'s more than %1$d days</item>
+    </plurals>
+    <!-- Hours page line in December: the count includes events already planned for the rest of the month -->
+    <string name="recap_hours_december">Including the rest of December.</string>
+    <!-- Hours page line when the phone keeps less than the year: %1$s is the first day it keeps, e.g. "June 4" -->
+    <string name="recap_since_body">Your sync history starts on %1$s.</string>
+    <!-- Row on the hours page that opens the sync history setting -->
+    <string name="recap_keep_full_year">Keep a full year</string>
+    <!-- Link text in that row -->
+    <string name="recap_sync_settings">Sync settings</string>
+    <!-- Top calendar page title: %1$s is the calendar's name, e.g. "Work" -->
+    <string name="recap_top_calendar_title">Most of your time went to %1$s</string>
+    <!-- Top calendar page title when the calendar's name isn't shown because it looks like an account name -->
+    <string name="recap_top_calendar_title_unnamed">Most of your time went to one calendar</string>
+    <!-- Top calendar page line: %1$s is the second calendar's name, %2$d its share; keep %% -->
+    <string name="recap_top_calendar_next">%1$s was next, at %2$d%%.</string>
+    <!-- Busiest month page title: %1$s is a month name -->
+    <string name="recap_busiest_month_title">%1$s was your busiest month</string>
+    <!-- Busiest month page line: %1$s is a date such as "Tuesday, March 17", %2$d the number of events that day -->
+    <plurals name="recap_busiest_day">
+        <item quantity="one">Your busiest day: %1$s, %2$d event.</item>
+        <item quantity="other">Your busiest day: %1$s, %2$d events.</item>
+    </plurals>
+    <!-- Most repeated event page title: %1$s is an event title, %2$d how many times it was on the calendar -->
+    <plurals name="recap_repeats_title">
+        <item quantity="one">%1$s, %2$d time</item>
+        <item quantity="other">%1$s, %2$d times</item>
+    </plurals>
+    <!-- Most repeated event page line: %1$s is the second most repeated title, %2$d its count -->
+    <plurals name="recap_repeats_next">
+        <item quantity="one">Then %1$s, %2$d time.</item>
+        <item quantity="other">Then %1$s, %2$d times.</item>
+    </plurals>
+    <!-- Big number on the free days page -->
+    <plurals name="recap_free_days_big">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <!-- Under the big number on the free days page -->
+    <string name="recap_free_days_unit">with nothing scheduled</string>
+    <!-- Free days page title: days this year with nothing planned -->
+    <plurals name="recap_free_days_title">
+        <item quantity="one">%1$d day to yourself</item>
+        <item quantity="other">%1$d days to yourself</item>
+    </plurals>
+    <!-- Free days page line: %1$s and %2$s are the first and last day of the longest run of free days, e.g. "Aug 3" and "Aug 11" -->
+    <string name="recap_free_run">The longest stretch: %1$s to %2$s.</string>
+    <!-- Last page title, a toast to the coming year: %1$s is the next year, e.g. "Here's to 2027" -->
+    <string name="recap_last_title">Here\'s to %1$s</string>
+    <!-- Row on the last page that opens the donate page; the recap was worked out on the phone itself -->
+    <string name="recap_support_title">Made on your phone, not a server</string>
+    <!-- Second line of that row -->
+    <string name="recap_support_detail">No ads, no tracking. Help keep KashCal that way.</string>
+    <!-- TalkBack: the bar showing each calendar's share of hours; %1$s lists them, e.g. "Work 41%, Family 27%" -->
+    <string name="recap_cd_calendars">Hours by calendar: %1$s</string>
+    <!-- TalkBack: the bars showing events per month; %1$s lists them, e.g. "January 74, February 81" -->
+    <string name="recap_cd_months">Events per month: %1$s</string>
+    <!-- TalkBack: the list of most repeated events; %1$s lists them, e.g. "Team standup 212, Swim practice 94" -->
+    <string name="recap_cd_repeats">Most repeated: %1$s</string>
+    <!-- TalkBack for the drawer row with its badge: %1$s is the row's label, e.g. "Your 2026, new" -->
+    <string name="recap_drawer_row_new_cd">%1$s, new</string>
 
 </resources>

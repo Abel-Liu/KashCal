@@ -55,6 +55,26 @@ interface CalendarProviderRepository {
     ): List<DeviceCalendarInstance>
 
     /**
+     * Searches the occurrences of [enabledCalendarIds] in a day range for events that carry
+     * every tag in [tags], each equal to one of the event's own tags once both are folded by
+     * [org.onekash.kashcal.domain.search.SearchFold] (the folding the phone's LIKE applies to
+     * app-calendar tags). A non-blank [query] must also match, as [searchInstances] matches it.
+     * An exception is matched by its own tags. With empty [tags] this is [searchInstances].
+     *
+     * @param startDayCode first day, YYYYMMDD, inclusive
+     * @param endDayCode last day, YYYYMMDD, inclusive
+     * @param hideDeclined drops occurrences the user declined
+     */
+    suspend fun searchTaggedInstances(
+        tags: List<String>,
+        query: String,
+        startDayCode: Int,
+        endDayCode: Int,
+        enabledCalendarIds: Set<Long>,
+        hideDeclined: Boolean = false
+    ): List<DeviceCalendarInstance>
+
+    /**
      * Suggests device-event titles starting with [prefix], grouped case-insensitively with use
      * count and last-used time, for the event-form autocomplete.
      *
@@ -220,8 +240,13 @@ interface CalendarProviderRepository {
     suspend fun deleteEvent(eventId: Long): Result<Unit>
 
     /**
-     * Creates an exception row for one occurrence of a series and returns its id. The row points
-     * to the master through ORIGINAL_ID and ORIGINAL_INSTANCE_TIME.
+     * Saves one changed occurrence of a series as a new row and returns its id.
+     *
+     * For a master with a sync id the row is an exception, pointing to the master through
+     * ORIGINAL_ID and ORIGINAL_INSTANCE_TIME. For a master without one (a local calendar's, or one
+     * its sync adapter hasn't uploaded yet) the occurrence is added to the master's EXDATE and the
+     * row is a one-off of its own, both in one batch; when the occurrence is already excluded,
+     * nothing is written and EventNotFound is returned.
      *
      * Guests, organizer, tags and reminders are stored per event row, so the new row gets a copy
      * of the master's guest rows, ORGANIZER and tag value (and, with [reminders] null, its
@@ -255,12 +280,14 @@ interface CalendarProviderRepository {
     ): Result<Long>
 
     /**
-     * Deletes one occurrence of a series: inserts a STATUS_CANCELED exception, or cancels the
-     * occurrence's existing exception row.
+     * Deletes one occurrence of a series: cancels the occurrence's existing exception row, or else
+     * inserts a STATUS_CANCELED exception for a master with a sync id, or adds the occurrence to
+     * the EXDATE of a master without one (see [createException]). An occurrence already in that
+     * EXDATE needs no write.
      *
-     * @param isAllDay used only when the master can't be read; otherwise the master's all-day
-     *   flag names the occurrence (a changed occurrence can show with a different flag than its
-     *   series)
+     * @param isAllDay used only when the master row is gone (a failed read fails the call);
+     *   otherwise the master's all-day flag names the occurrence (a changed occurrence can show
+     *   with a different flag than its series)
      */
     suspend fun deleteSingleOccurrence(
         masterEventId: Long,
@@ -378,6 +405,12 @@ interface CalendarProviderRepository {
      * calendar views don't load attendees, which would cost a query per row.
      */
     suspend fun getAttendees(eventId: Long): List<DeviceAttendee>
+
+    /**
+     * Returns the `Attendees` rows of [eventIds] by event id, in batched queries, for the search
+     * reason line; events with no guests are absent. A failed read returns what it read so far.
+     */
+    suspend fun getAttendeesForEvents(eventIds: Collection<Long>): Map<Long, List<DeviceAttendee>>
 
     /**
      * Sets the user's own RSVP by updating only the `Attendees` row whose `_ID` is

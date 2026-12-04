@@ -111,6 +111,11 @@
     <string name="label_event_title">일정 제목</string>
     <string name="label_location">장소</string>
     <string name="label_location_hint">주소 또는 링크</string>
+    <string name="location_shows_as_meeting">참여 버튼과 함께 %1$s(으)로 표시돼요</string>
+    <string name="action_join">참여</string>
+    <string name="cd_join_meeting">%1$s 참여</string>
+    <string name="cd_copy_link">링크 복사</string>
+    <string name="link_copied">링크를 복사했어요</string>
     <string name="label_notes">메모</string>
     <string name="label_categories">태그</string>
     <string name="tags_new">새 태그</string>
@@ -120,6 +125,8 @@
     <string name="tags_hint_n_more">+%1$d개 더</string>
     <string name="tags_autocomplete_create_new">\"%1$s\" 만들기</string>
     <string name="cd_tag">태그: %1$s</string>
+    <string name="tags_show_events_click_label">이 태그로 일정 보기</string>
+    <string name="tags_show_events">일정 보기</string>
     <string name="cd_tags_move_menu">태그 이동</string>
     <string name="tags_move_above_notes">메모 위로 이동</string>
     <string name="tags_move_below_notes">메모 아래로 이동</string>
@@ -149,7 +156,6 @@
     <string name="label_enter_hex">16진수 6자리 입력 (0–9, A–F)</string>
 
     <!-- ==================== View Labels ==================== -->
-    <string name="view_all">전체</string>
     <string name="view_week">주</string>
     <string name="view_month">월</string>
     <string name="label_all_day">종일</string>
@@ -198,7 +204,6 @@
     <string name="settings_sync_history_subtitle">동기화 세션 보기 (최근 48시간)</string>
     <string name="settings_import_subtitle">ICS 파일의 일정을 원하는 캘린더에 추가해요</string>
     <string name="settings_birthday_reminder">생일 알림</string>
-    <string name="settings_use_device_timezone">기기 시간대 사용</string>
     <string name="settings_section_calendars">캘린더 및 계정</string>
     <string name="settings_section_appearance">표시</string>
     <string name="settings_section_creating_events">일정 환경설정</string>
@@ -462,7 +467,6 @@
     <string name="cd_recurring">반복</string>
     <string name="cd_enabled">활성화됨</string>
     <string name="cd_sync_error">동기화 오류</string>
-    <string name="cd_select_label">%1$s 선택</string>
     <string name="cd_wheel_picker">%1$d개 옵션의 휠 피커</string>
     <string name="cd_time_entry_keyboard">정확한 시간 입력하기</string>
     <string name="time_entry_dialog_title">시간 입력</string>
@@ -515,7 +519,6 @@
     <string name="option_saturday">토요일</string>
 
     <!-- ==================== Empty States ==================== -->
-    <string name="empty_no_events_found">일정을 찾을 수 없어요</string>
     <string name="empty_no_upcoming_events">다가오는 일정이 없어요</string>
     <string name="empty_no_calendars">사용 가능한 캘린더가 없어요</string>
 
@@ -814,6 +817,8 @@
     <string name="cd_pick_month_year">월과 연도 선택</string>
     <string name="cd_previous_month">이전 달</string>
     <string name="cd_next_month">다음 달</string>
+    <string name="cd_previous_day">이전 날</string>
+    <string name="cd_next_day">다음 날</string>
     <string name="cd_month_year_picker">월 및 연도 선택기</string>
     <string name="cd_remove_alert">알림 제거</string>
     <string name="cd_warning">경고</string>
@@ -825,6 +830,23 @@
     <string name="label_ends">종료</string>
     <string name="sheet_hint_change_end">날짜를 탭하여 종료일 변경</string>
     <string name="label_timezone">시간대</string>
+    <string name="timezone_row_city_zone">%1$s (%2$s)</string>
+    <string name="cd_timezone_city_name_offset">%1$s, %2$s, %3$s</string>
+    <string name="cd_timezone_city_offset">%1$s, %2$s</string>
+    <string name="timezone_search_hint">도시, 국가 또는 시간대 검색</string>
+    <string name="timezone_section_this_event">이 일정</string>
+    <string name="timezone_section_device">기기 시간대</string>
+    <string name="timezone_section_recent">최근</string>
+    <string name="timezone_section_all">모든 시간대</string>
+    <string name="timezone_offsets_on">%1$s 기준 시차</string>
+    <string name="timezone_sheet_country_zone">%1$s · %2$s</string>
+    <string name="timezone_sheet_abbr_offset">%1$s · %2$s</string>
+    <string name="timezone_from_calendar">캘린더 표기: %1$s</string>
+    <string name="timezone_shown_in_device_time">기기 시간으로 표시</string>
+    <string name="timezone_loading">시간대 불러오는 중…</string>
+    <string name="timezone_no_match">일치하는 시간대가 없어요</string>
+    <string name="timezone_no_match_hint">도시, 국가 또는 +5:30 같은 시차로 검색해 보세요</string>
+    <string name="cd_timezone_join">%1$s, %2$s</string>
     <string name="label_alerts">알림</string>
     <string name="label_add_alert">알림 추가</string>
     <string name="label_recurrence_never">없음</string>
@@ -834,7 +856,6 @@
     <string name="label_default_calendar_hint">새 일정이 이 캘린더에 만들어져요</string>
     <string name="label_reminders_truncated">%1$d개 미표시 (전체 %2$d개, 최대 %3$d개 편집 가능)</string>
     <string name="label_found_events">발견: 일정 %1$d개</string>
-    <string name="placeholder_search">검색…</string>
     <string name="settings_search_placeholder">설정 검색…</string>
     <string name="settings_search_no_results">\"%1$s\"에 대한 설정이 없어요</string>
     <string name="cd_search_settings">설정 검색</string>
@@ -1046,6 +1067,8 @@
     <string name="event_untitled">제목 없는 일정</string>
     <string name="recurring_this_event">이 일정만</string>
     <string name="recurring_all_events">모든 일정</string>
+    <string name="recurring_scope_move_not_expressible">반복 규칙으로는 이 변경을 반영할 수 없어요</string>
+    <string name="event_form_move_not_expressible">반복 규칙으로는 이 변경을 반영할 수 없어요. 아무것도 저장되지 않았어요.</string>
 
     <!-- ==================== i18n: Invitees + RSVP ==================== -->
     <string name="attendee_sheet_title">참석자</string>
@@ -1104,6 +1127,58 @@
     <string name="empty_no_events_day_4">캘린더 상태: 완벽하게 비었어요.</string>
     <string name="empty_no_events_day_5">예정된 일이 없어요. 여유를 즐기세요.</string>
     <string name="filter_date">날짜</string>
+    <string name="search_tab_upcoming">예정</string>
+    <string name="search_tab_past">지난</string>
+    <string name="search_count_max">%1$s+</string>
+    <plurals name="search_chip_events">
+        <item quantity="other">%1$s, 일정 %2$d개</item>
+    </plurals>
+    <string name="search_date_this_week">이번 주</string>
+    <string name="search_date_this_month">이번 달</string>
+    <string name="search_date_pick">날짜 선택…</string>
+    <string name="search_next">다음: %1$s</string>
+    <string name="search_last">최근: %1$s</string>
+    <string name="search_date_relative">%1$s · %2$s</string>
+    <string name="search_reason_location">장소:</string>
+    <string name="search_reason_notes">메모:</string>
+    <string name="search_reason_guest">게스트:</string>
+    <string name="search_keep_typing">검색하려면 계속 입력하세요</string>
+    <string name="search_no_matches">‘%1$s’와(과) 일치하는 일정이 없어요</string>
+    <string name="search_no_events_tagged">‘%1$s’(으)로 태그된 일정이 없어요</string>
+    <string name="search_lookback_line">동기화 조회 기간: %1$s</string>
+    <string name="search_sync_settings">동기화 설정</string>
+    <string name="cd_search_sync_settings">동기화 조회 기간 설정 열기</string>
+    <plurals name="search_show_past">
+        <item quantity="other">지난 일정 %d개 보기</item>
+    </plurals>
+    <plurals name="search_more_hidden">
+        <item quantity="other">숨긴 캘린더에 %d개 더 있음</item>
+    </plurals>
+    <string name="search_show">보기</string>
+    <plurals name="cd_search_show_hidden">
+        <item quantity="other">숨긴 캘린더의 일치 항목 %d개 보기</item>
+    </plurals>
+    <plurals name="search_show_in_hidden">
+        <item quantity="other">숨긴 캘린더의 %d개 보기</item>
+    </plurals>
+    <plurals name="search_including_hidden">
+        <item quantity="other">숨긴 캘린더 %d개 포함</item>
+    </plurals>
+    <string name="search_leave_out">제외</string>
+    <string name="cd_search_leave_out">숨긴 캘린더 제외</string>
+    <string name="search_hidden_calendar">%1$s · 숨김</string>
+    <string name="cd_search_date_this_week">이번 주 일치 항목 보기</string>
+    <string name="cd_search_date_this_month">이번 달 일치 항목 보기</string>
+    <string name="cd_search_date_pick">검색할 날짜 선택</string>
+    <string name="search_announce">%1$s, %2$s</string>
+    <plurals name="search_announce_upcoming">
+        <item quantity="other">예정 %d개</item>
+    </plurals>
+    <plurals name="search_announce_past">
+        <item quantity="other">지난 %d개</item>
+    </plurals>
+    <string name="search_no_past_events">지난 일정이 없어요</string>
+    <string name="search_no_events_in_dates">이 날짜에 일정이 없어요</string>
     <string name="label_select_date">날짜 선택</string>
     <string name="hint_tap_date_range">같은 날짜를 탭하면 하루, 다른 날짜를 탭하면 범위 선택</string>
     <string name="cd_clear">지우기</string>
@@ -1184,6 +1259,7 @@
     <string name="rrule_unit_year">년</string>
     <string name="cd_decrease_interval">간격 줄이기</string>
     <string name="cd_increase_interval">간격 늘리기</string>
+    <string name="error_recurrence_interval_range">%1$d~%2$d 사이의 숫자를 입력해 주세요</string>
     <string name="rrule_starting">%1$s %2$s부터 시작%3$s</string>
     <string name="rrule_since">%1$s · %2$s부터</string>
 
@@ -1348,6 +1424,13 @@
     <string name="ics_feed_error_access_denied">이 피드의 서버가 접근을 거부했어요.</string>
     <string name="ics_feed_error_too_large">이 캘린더 피드는 너무 커서 다운로드할 수 없어요.</string>
     <string name="ics_feed_error_unreadable">이 피드의 일정을 표시할 수 없었어요.</string>
+    <string name="ics_feed_error_event_not_saved">“%1$s”이(가) 저장되지 않았어요.</string>
+    <plurals name="ics_feed_error_events_not_saved">
+        <item quantity="other">일정 %1$d개가 저장되지 않았어요.</item>
+    </plurals>
+    <plurals name="ics_feed_error_events_not_saved_including">
+        <item quantity="other">“%2$s” 등 일정 %1$d개가 저장되지 않았어요.</item>
+    </plurals>
     <string name="insights_title">분석</string>
     <string name="insights_period_this_week">주</string>
     <string name="insights_period_last_week">지난주</string>
@@ -1515,5 +1598,95 @@
     <string name="print_doc_page_of">%1$s / %2$s페이지</string>
     <string name="print_doc_numbers_note">번호는 모든 일정을 자세히 담은 상세정보 페이지와 일치해요.</string>
     <string name="print_doc_times_in">시간은 %1$s 기준이에요</string>
+
+    <!-- ==================== Year recap ("Your 2026"): share card ==================== -->
+    <string name="recap_card_eyebrow">나의 %1$s</string>
+    <string name="recap_persona_early_bird">아침형</string>
+    <string name="recap_persona_night_owl">저녁형</string>
+    <string name="recap_persona_weekend_warrior">주말 활동파</string>
+    <string name="recap_persona_creature_of_habit">루틴형</string>
+    <string name="recap_persona_juggler">멀티태스커</string>
+    <string name="recap_persona_free_spirit">자유로운 영혼</string>
+    <string name="recap_persona_sprinter">몰아치기형</string>
+    <string name="recap_persona_steady">꾸준형</string>
+    <plurals name="recap_persona_early_bird_line">
+        <item quantity="other">%2$s 전에 시작한 날 %1$d일</item>
+    </plurals>
+    <plurals name="recap_persona_night_owl_line">
+        <item quantity="other">%2$s 넘어서까지 이어진 날 %1$d일</item>
+    </plurals>
+    <string name="recap_persona_weekend_warrior_line">시간의 %1$d%%가 주말이었어요</string>
+    <string name="recap_persona_creature_of_habit_line">일정의 %1$d%%가 반복 일정이었어요</string>
+    <plurals name="recap_persona_juggler_line">
+        <item quantity="other">일정이 %2$d개 이상인 날 %1$d일</item>
+    </plurals>
+    <string name="recap_persona_free_spirit_line">%1$d%%의 날이 비어 있었어요</string>
+    <string name="recap_persona_sprinter_line">%1$s은 평소 달의 %2$s배였어요</string>
+    <string name="recap_persona_steady_line">매달 평소와 비슷했어요</string>
+    <plurals name="recap_tile_hours">
+        <item quantity="other">시간</item>
+    </plurals>
+    <plurals name="recap_tile_events">
+        <item quantity="other">일정</item>
+    </plurals>
+    <string name="recap_tile_top_calendar_share">최다 캘린더, %1$d%%</string>
+    <string name="recap_percent">%1$d%%</string>
+    <string name="recap_tile_top_calendar">최다 캘린더</string>
+    <string name="recap_tile_busiest_month">가장 바쁜 달</string>
+    <plurals name="recap_tile_free_days">
+        <item quantity="other">나만의 날</item>
+    </plurals>
+
+    <!-- ==================== Year recap ("Your 2026"): story pages ==================== -->
+    <string name="recap_cover_title">나의 %1$s</string>
+    <string name="recap_cover_line">한 해를 돌아봐요</string>
+    <string name="recap_page_label">나의 %1$s</string>
+    <plurals name="recap_hours_unit">
+        <item quantity="other">캘린더에 담긴 시간</item>
+    </plurals>
+    <plurals name="recap_hours_since_unit">
+        <item quantity="other">%1$s 이후 시간</item>
+    </plurals>
+    <plurals name="recap_events_unit">
+        <item quantity="other">캘린더에 담긴 일정</item>
+    </plurals>
+    <plurals name="recap_events_count">
+        <item quantity="other">일정 %1$s개</item>
+    </plurals>
+    <plurals name="recap_hours_days">
+        <item quantity="other">%1$d일이 넘어요</item>
+    </plurals>
+    <string name="recap_hours_december">12월 남은 일정도 포함해요.</string>
+    <string name="recap_since_body">동기화 기록은 %1$s부터 시작해요.</string>
+    <string name="recap_keep_full_year">1년 전체 보관</string>
+    <string name="recap_sync_settings">동기화 설정</string>
+    <string name="recap_top_calendar_title">가장 많은 시간을 %1$s에 썼어요</string>
+    <string name="recap_top_calendar_title_unnamed">가장 많은 시간을 한 캘린더에 썼어요</string>
+    <string name="recap_top_calendar_next">다음은 %1$s, %2$d%%였어요.</string>
+    <string name="recap_busiest_month_title">가장 바빴던 달은 %1$s였어요</string>
+    <plurals name="recap_busiest_day">
+        <item quantity="other">가장 바빴던 날: %1$s, 일정 %2$d개.</item>
+    </plurals>
+    <plurals name="recap_repeats_title">
+        <item quantity="other">%1$s, %2$d회</item>
+    </plurals>
+    <plurals name="recap_repeats_next">
+        <item quantity="other">다음은 %1$s, %2$d회.</item>
+    </plurals>
+    <plurals name="recap_free_days_big">
+        <item quantity="other">%1$d일</item>
+    </plurals>
+    <string name="recap_free_days_unit">일정 없는 날</string>
+    <plurals name="recap_free_days_title">
+        <item quantity="other">나만의 %1$d일</item>
+    </plurals>
+    <string name="recap_free_run">가장 긴 기간: %1$s~%2$s.</string>
+    <string name="recap_last_title">%1$s년을 위하여</string>
+    <string name="recap_support_title">서버가 아닌 휴대폰에서 만들었어요</string>
+    <string name="recap_support_detail">광고도 추적도 없어요. KashCal이 계속 이렇게 남도록 도와주세요.</string>
+    <string name="recap_cd_calendars">캘린더별 시간: %1$s</string>
+    <string name="recap_cd_months">월별 일정: %1$s</string>
+    <string name="recap_cd_repeats">가장 많이 반복: %1$s</string>
+    <string name="recap_drawer_row_new_cd">%1$s, 새 항목</string>
 
 </resources>
