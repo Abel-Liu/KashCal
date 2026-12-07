@@ -7,7 +7,6 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.onekash.kashcal.data.calendar_provider.DeviceRoundTripFixture.Companion.DAY
@@ -61,7 +60,6 @@ class DeviceSyncAdapterRowsTest {
         assertEquals(T0 + HOUR, occurrence.endTs)
     }
 
-    @Ignore("The form reads a seconds-only duration such as P3600S as zero, so the series opens with no length")
     @Test
     fun `the edit form opens a seconds-only duration series with its real length`() = runTest {
         val id = syncedSeries(duration = "P3600S")

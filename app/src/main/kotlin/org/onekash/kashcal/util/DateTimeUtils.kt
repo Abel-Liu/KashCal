@@ -549,8 +549,9 @@ object DateTimeUtils {
     /**
      * Parses an RFC 5545 duration ("P1W", "P1D", "P2DT1H", "PT1H30M") to milliseconds.
      *
-     * CalendarProvider stores DURATION instead of an end time for recurring events. Hours,
-     * minutes and seconds are read only after a `T`.
+     * CalendarProvider stores DURATION instead of an end time for recurring events. It also
+     * accepts seconds-only values without T, such as P3600S; sync adapters use that form.
+     * Other hour/minute/second components are read after T.
      *
      * @return the duration, or null when [duration] is null or empty, doesn't start with `P`,
      *   has no digit, or overflows a Long; any other string yields whatever parts matched,
@@ -561,6 +562,11 @@ object DateTimeUtils {
         if (!duration.startsWith("P")) return null
 
         try {
+            val secondsOnly = Regex("P([0-9]+)S").matchEntire(duration)
+            if (secondsOnly != null) {
+                return Math.multiplyExact(secondsOnly.groupValues[1].toLong(), 1000L)
+            }
+
             var totalMs = 0L
             var remaining = duration.substring(1)
 

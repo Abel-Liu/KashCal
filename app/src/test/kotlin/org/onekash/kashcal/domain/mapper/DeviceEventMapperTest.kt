@@ -102,9 +102,27 @@ class DeviceEventMapperTest {
             deviceCalendarGroups = emptyList()
         )
 
-        // The end is start + 1 hour (not asserted here; only the rrule is checked)
         val expectedEndTs = startTs + 3600000L
+        assertEquals(expectedEndTs, formState.endOffsetHintTs)
         assertEquals(event.rrule, formState.rrule)
+    }
+
+    @Test
+    fun `seconds-only recurring duration opens ten to eleven on a later occurrence`() {
+        withDeviceTimeZone("Asia/Shanghai") {
+            val start = java.time.ZonedDateTime.of(2026, 12, 7, 10, 0, 0, 0,
+                java.time.ZoneId.of("Asia/Shanghai")).toInstant().toEpochMilli()
+            val occurrence = start + 7 * 86_400_000L
+            val event = createDeviceEvent(startTs = start, endTs = null, duration = "P3600S",
+                rrule = "FREQ=WEEKLY", timezone = "Asia/Shanghai")
+            val state = event.toFormState(emptyList(), 0, "Work", emptyList(), occurrence)
+            assertEquals(10, state.startHour)
+            assertEquals(0, state.startMinute)
+            assertEquals(11, state.endHour)
+            assertEquals(0, state.endMinute)
+            assertEquals(occurrence, state.startOffsetHintTs)
+            assertEquals(occurrence + 3_600_000L, state.endOffsetHintTs)
+        }
     }
 
     @Test

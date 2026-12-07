@@ -2783,14 +2783,17 @@ internal fun buildEventValues(
 
 /**
  * Parses an RFC 5545 duration to milliseconds: `P<n>W`, `P<n>D`, and time durations such as
- * PT1H30M. A null, empty, unparseable or overflowing value falls back to 1 day for all-day or
+ * PT1H30M, plus CalendarProvider's seconds-only P3600S form. A null, empty,
+ * unparseable or overflowing value falls back to 1 day for all-day or
  * 1 hour for timed; a W or D count that isn't a number reads as 1.
  */
 internal fun parseDurationMs(duration: String?, isAllDay: Boolean): Long {
     val defaultMs = if (isAllDay) 86_400_000L else 3_600_000L
     if (duration.isNullOrEmpty()) return defaultMs
     return try {
-        if (duration.startsWith("P") && !duration.contains("T")) {
+        if (Regex("P[0-9]+S").matches(duration)) {
+            DateTimeUtils.parseDurationToMillis(duration) ?: defaultMs
+        } else if (duration.startsWith("P") && !duration.contains("T")) {
             val cleaned = duration.removePrefix("P")
             when {
                 cleaned.endsWith("W") -> {
