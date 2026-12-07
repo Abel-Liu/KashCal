@@ -14,4 +14,9 @@
     <color name="widget_placeholder_background">@android:color/system_neutral1_50</color>
     <color name="widget_placeholder_text">@android:color/system_neutral2_700</color>
     <color name="widget_placeholder_accent">@android:color/system_accent1_600</color>
+    <!-- Default calendar icon: reference palette with a dark-mode variant. -->
+    <color name="ic_launcher_ios_title">#FF3B40</color>
+    <color name="ic_launcher_ios_body">#FAFAFA</color>
+    <color name="ic_launcher_ios_marks">#505050</color>
+    <color name="ic_launcher_ios_binding">#FAFAFA</color>
 </resources>

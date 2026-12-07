@@ -16,7 +16,7 @@ import org.xmlpull.v1.XmlPullParser
 
 /**
  * Tests [DayIcons]: one launcher icon per day of the month, each an adaptive icon with its own
- * dated themed layer, while the static icons keep the undated [R.drawable.ic_launcher_monochrome].
+ * dated themed layer. Default/round use the flat calendar glyph; supporter keeps its original one.
  */
 @RunWith(RobolectricTestRunner::class)
 // AdaptiveIconDrawable.getMonochrome is API 33.
@@ -110,16 +110,19 @@ class DayIconsTest {
     }
 
     @Test
-    fun `the default round and supporter icons keep the undated themed glyph`() {
-        listOf(R.mipmap.ic_launcher, R.mipmap.ic_launcher_round, R.mipmap.ic_launcher_supporter)
-            .forEach { mipmap ->
-                val name = context.resources.getResourceEntryName(mipmap)
-                assertEquals(
-                    "$name monochrome",
-                    R.drawable.ic_launcher_monochrome,
-                    layerDrawables(mipmap)["monochrome"],
-                )
-            }
+    fun `default and round use the flat themed glyph and supporter keeps its original glyph`() {
+        mapOf(
+            R.mipmap.ic_launcher to R.drawable.ic_launcher_ios_monochrome,
+            R.mipmap.ic_launcher_round to R.drawable.ic_launcher_ios_monochrome,
+            R.mipmap.ic_launcher_supporter to R.drawable.ic_launcher_monochrome,
+        ).forEach { (mipmap, expectedMonochrome) ->
+            val name = context.resources.getResourceEntryName(mipmap)
+            assertEquals(
+                "$name monochrome",
+                expectedMonochrome,
+                layerDrawables(mipmap)["monochrome"],
+            )
+        }
     }
 
     @Test
