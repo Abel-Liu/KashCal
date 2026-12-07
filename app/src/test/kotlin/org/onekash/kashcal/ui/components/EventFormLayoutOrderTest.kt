@@ -237,11 +237,8 @@ class EventFormLayoutOrderTest {
         renderForm()
         // The sticky Save divider is present...
         composeTestRule.onNodeWithTag(TAG_SAVE_DIVIDER, useUnmergedTree = true).assertExists()
-        // ...and the delete-section divider isn't: create mode has no delete
-        // button, so no second line stacks before Save.
-        composeTestRule.onAllNodesWithTag(TAG_DELETE_DIVIDER).fetchSemanticsNodes().let {
-            assertTrue("Create mode must not render the delete-section divider", it.isEmpty())
-        }
+        // New events do not offer the fixed Delete action.
+        composeTestRule.onNodeWithText("Delete Event").assertDoesNotExist()
     }
 
     @Test

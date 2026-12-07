@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +25,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.EventAvailable
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.LocationOn
@@ -47,6 +47,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -153,11 +154,8 @@ private const val TITLE_SUGGEST_DEBOUNCE_MS = 150L
 /** Test tag on the divider between the notes/tags group and the attendees/free-busy group. */
 internal const val TAG_GROUP_DIVIDER = "form_group_divider"
 
-/** Test tag on the sticky Save button's top divider. */
+/** Test tag on the fixed action bar's top divider. */
 internal const val TAG_SAVE_DIVIDER = "form_save_divider"
-
-/** Test tag on the delete section's leading divider (edit mode only). */
-internal const val TAG_DELETE_DIVIDER = "form_delete_divider"
 
 /** Test tag on the title field, so its focus state on open is assertable. */
 internal const val TAG_TITLE_FIELD = "form_title_field"
@@ -2671,13 +2669,38 @@ fun EventFormContent(
                     }
                 }
 
+
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+            }
+
+            // Fixed actions below the scroll content: Delete on the left, a wider Save on
+            // the right. New events only have Save. One divider separates the whole bar.
+            HorizontalDivider(modifier = Modifier.testTag(TAG_SAVE_DIVIDER))
+            if (formSaveError != null) {
+                Text(
+                    formSaveError,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val stickyPrimary = MaterialTheme.colorScheme.primary
+                val stickyCalColor = remember(state.selectedCalendarColor, stickyPrimary) {
+                    state.selectedCalendarColor?.let { Color(it) } ?: stickyPrimary
+                }
+                val stickyContrastColor = remember(stickyCalColor) { contrastForegroundOn(stickyCalColor) }
                 val canDeleteRoom = eventId != null && onDelete != null
                 val canDeleteDevice = state.editingDeviceEventId != null && onDeleteDeviceEvent != null
-                if (state.isEditMode && (canDeleteRoom || canDeleteDevice)) {
-                    // Inside the edit-mode guard, so create mode doesn't draw a
-                    // divider that stacks against the sticky Save divider.
-                    HorizontalDivider(modifier = Modifier.testTag(TAG_DELETE_DIVIDER))
-
+                val showDelete = state.isEditMode && (canDeleteRoom || canDeleteDevice)
+                if (showDelete) {
                     val commitDelete: () -> Unit = {
                         coroutineScope.launch {
                             state = state.copy(isSaving = true)
@@ -2708,52 +2731,28 @@ fun EventFormContent(
                             }
                         }
                     }
-                    EventFormRow(
-                        icon = Icons.Default.DeleteOutline,
-                        iconTint = MaterialTheme.colorScheme.error,
-                        iconContentDescription = stringResource(R.string.action_delete_event),
-                        onToggle = commitDelete,
-                        enabled = !state.isSaving
+                    OutlinedButton(
+                        onClick = commitDelete,
+                        enabled = !state.isSaving,
+                        modifier = Modifier.weight(1f).height(50.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
                     ) {
                         Text(
                             stringResource(R.string.action_delete_event),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.error
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
-            }
-            }
-
-            // Sticky bottom Save. Its own top divider ends the scroll content, so
-            // content sections must not add a trailing divider (it would stack).
-            HorizontalDivider(modifier = Modifier.testTag(TAG_SAVE_DIVIDER))
-            if (formSaveError != null) {
-                Text(
-                    formSaveError,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp),
-                )
-            }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.Center
-            ) {
-                val stickyPrimary = MaterialTheme.colorScheme.primary
-                val stickyCalColor = remember(state.selectedCalendarColor, stickyPrimary) {
-                    state.selectedCalendarColor?.let { Color(it) } ?: stickyPrimary
-                }
-                val stickyContrastColor = remember(stickyCalColor) { contrastForegroundOn(stickyCalColor) }
                 Button(
                     onClick = { performSave() },
                     enabled = saveEnabled,
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .weight(if (showDelete) 1.5f else 1f)
                         .height(50.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(
