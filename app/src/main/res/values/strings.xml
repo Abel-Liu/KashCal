@@ -2637,4 +2637,5 @@
     <!-- TalkBack for the drawer row with its badge: %1$s is the row's label, e.g. "Your 2026, new" -->
     <string name="recap_drawer_row_new_cd">%1$s, new</string>
 
+    <string name="action_edit_html_notes">Edit HTML notes</string>
 </resources>

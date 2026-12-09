@@ -64,7 +64,7 @@ import org.onekash.kashcal.util.ExternalLinks
  * Shows the navigation drawer: view-mode switching and calendar visibility.
  *
  * From the top:
- * - the "KashCal" branding header, the year recap when available, then a compact row
+ * - the "KashCal" branding header, then a compact row
  *   per calendar view, each showing its selected state
  * - Room calendars grouped by account, with leading checkboxes, except the Offline account
  * - birthday and anniversary calendars under one "Contacts" header
@@ -111,16 +111,6 @@ fun CalendarDrawer(
                         .padding(horizontal = 28.dp, vertical = 16.dp)
                         .semantics { heading() }
                 )
-            }
-
-            // ===== Year recap (1 December to 31 January) =====
-            if (yearRecapRow != null) {
-                item(key = "year_recap") {
-                    YearRecapDrawerRow(yearRecapRow, onYearRecapClick)
-                }
-                item(key = "year_recap_divider") {
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-                }
             }
 
             // ===== View Mode Items (compact) =====

@@ -1695,4 +1695,5 @@
     <string name="recap_cd_repeats">重复最多：%1$s</string>
     <string name="recap_drawer_row_new_cd">%1$s，新</string>
 
+    <string name="action_edit_html_notes">编辑 HTML 备注</string>
 </resources>

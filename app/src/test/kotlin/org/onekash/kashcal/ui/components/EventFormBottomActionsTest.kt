@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -27,7 +28,7 @@ class EventFormBottomActionsTest {
     private val event = Event(id = 42L, uid = "footer@test", calendarId = 1L, title = "Meeting",
         startTs = 1_798_192_800_000L, endTs = 1_798_196_400_000L, dtstamp = 0L)
 
-    private fun render(edit: Boolean = true, delete: suspend (Long, Long?) -> Result<Unit> = { _, _ -> Result.success(Unit) }) {
+    private fun render(edit: Boolean = true, source: Event = event, delete: suspend (Long, Long?) -> Result<Unit> = { _, _ -> Result.success(Unit) }) {
         rule.setContent {
             MaterialTheme {
                 EventFormContent(
@@ -36,7 +37,7 @@ class EventFormBottomActionsTest {
                         displayName = "Personal", color = 0xFF2196F3.toInt())),
                     calendarGroups = emptyList(), defaultCalendar = DefaultCalendar.Room(1L),
                     eventId = if (edit) event.id else null,
-                    onLoadEvent = { event }, onDismiss = {}, onSave = { Result.success(event) },
+                    onLoadEvent = { source }, onDismiss = {}, onSave = { Result.success(event) },
                     onDelete = delete,
                 )
             }
@@ -75,4 +76,13 @@ class EventFormBottomActionsTest {
         rule.onNodeWithText("Save Event").assertIsDisplayed()
         rule.onNodeWithText("Delete Event").assertDoesNotExist()
     }
+    @Test fun `Outlook HTML notes render with a meeting join action in the editor`() {
+        val html = "<p>Team discussion</p><a href=\"https://teams.microsoft.com/meet/123456789?p=secret\">Join meeting</a>"
+        render(source = event.copy(description = html))
+        rule.onNodeWithTag(MEETING_JOIN_ROW_TAG).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Team discussion", substring = true)
+            .performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText(html).assertDoesNotExist()
+    }
+
 }

@@ -214,9 +214,9 @@ data class PresetChip(
 
 /** Lists the reminder preset chips for timed events. */
 val TIMED_PRESET_CHIPS = listOf(
+    PresetChip("0m", 0),
+    PresetChip("5m", 5),
     PresetChip("15m", 15),
-    PresetChip("30m", 30),
-    PresetChip("1h", 60),
     PresetChip("1d", 1440)
 )
 

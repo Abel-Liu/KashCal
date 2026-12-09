@@ -105,6 +105,8 @@ import org.onekash.kashcal.domain.identity.matchesAttendee
 import org.onekash.kashcal.data.preferences.DefaultCalendar
 import org.onekash.kashcal.domain.mapper.toFormState
 import org.onekash.kashcal.domain.meeting.resolveMeetingDisplay
+import org.onekash.kashcal.domain.meeting.JoinWindow
+import org.onekash.kashcal.util.text.looksLikeHtml
 import org.onekash.kashcal.domain.model.toEventForDuplicate
 import org.onekash.kashcal.ui.components.pickers.ActiveDateTimeSheet
 import org.onekash.kashcal.ui.components.pickers.CalendarPickerRow
@@ -2282,6 +2284,28 @@ fun EventFormContent(
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = SECTION_DIVIDER_SPACING))
 
+                // Keep the raw notes in state: rendering HTML must not rewrite an invitation
+                // when the user only changes its time or reminder.
+                val formMeeting = remember(state.location, state.description, loadedEvent) {
+                    resolveMeetingDisplay(
+                        state.location, loadedEvent?.url, state.description, loadedEvent?.extraProperties
+                    )
+                }
+                formMeeting.link?.let { link ->
+                    MeetingJoinRow(
+                        link = link,
+                        isJoinNow = {
+                            val (start, end) = state.toStartEndTs()
+                            JoinWindow.isOpen(
+                                startTs = start, endTs = end, nowMs = System.currentTimeMillis(),
+                                isAllDay = state.isAllDay, isDeclinedByMe = false,
+                                isCancelled = loadedEvent?.status == "CANCELLED",
+                            )
+                        },
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
+
                 // Location and notes share the same section.
                 var locationExpanded by remember { mutableStateOf(false) }
                 var locationSuggestions by remember { mutableStateOf<List<AddressSuggestion>>(emptyList()) }
@@ -2396,6 +2420,8 @@ fun EventFormContent(
                 }
                 }
 
+                var editHtmlNotes by remember(eventId, deviceEventId) { mutableStateOf(false) }
+                val renderHtmlNotes = looksLikeHtml(state.description) && !editHtmlNotes
                 if (shouldShowReadOnlyOptionalField(state.description, isReadOnly)) {
                 EventFormRow(
                     icon = Icons.AutoMirrored.Filled.Notes,
@@ -2406,8 +2432,20 @@ fun EventFormContent(
                     verticalAlignment = Alignment.Top,
                     iconTopPadding = 16.dp,
                 ) {
-                    if (isReadOnly) {
-                        Text(
+                    if (renderHtmlNotes) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            LinkifiedText(
+                                text = state.description,
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                            if (!isReadOnly) {
+                                TextButton(onClick = { editHtmlNotes = true }) {
+                                    Text(stringResource(R.string.action_edit_html_notes))
+                                }
+                            }
+                        }
+                    } else if (isReadOnly) {
+                        LinkifiedText(
                             text = state.description,
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.fillMaxWidth(),
