@@ -169,7 +169,7 @@ fun ReminderPickerCard(
                     if (reminders.size < MAX_REMINDERS) {
                         TextButton(
                             onClick = {
-                                val updated = reminders + 15 // Default new reminder: 15 min
+                                val updated = reminders + 5 // Default new reminder: 5 min
                                 onRemindersChange(updated)
                                 // Open the new reminder's picker.
                                 expandedPickerIndex = updated.size - 1
@@ -271,7 +271,7 @@ fun ReminderPickerContent(
         if (reminders.size < MAX_REMINDERS) {
             TextButton(
                 onClick = {
-                    val updated = reminders + 15
+                    val updated = reminders + 5
                     onRemindersChange(updated)
                     expandedPickerIndex = updated.size - 1
                 },

@@ -31,7 +31,7 @@ class UserPreferencesRepositoryTest {
 
     @Test
     fun `KashCalDataStore has correct timed reminder default`() {
-        assertEquals(15, KashCalDataStore.DEFAULT_REMINDER_MINUTES)
+        assertEquals(5, KashCalDataStore.DEFAULT_REMINDER_MINUTES)
     }
 
     @Test

@@ -294,7 +294,7 @@ data class EventFormState(
     val selectedCalendarId: Long? = null,
     val selectedCalendarName: String = "",
     val selectedCalendarColor: Int? = null,
-    val reminders: List<Int> = listOf(15),
+    val reminders: List<Int> = listOf(5),
 
     // Advanced fields
     val isAllDay: Boolean = false,
@@ -933,7 +933,7 @@ fun EventFormSheet(
     onDelete: (suspend (eventId: Long, occurrenceTs: Long?) -> Result<Unit>)? = null,
     onLoadEvent: (suspend (Long) -> Event?)? = null,
     onLoadAttendees: (suspend (Long) -> List<org.onekash.kashcal.data.db.entity.Attendee>)? = null,
-    defaultReminderTimed: Int = 15,
+    defaultReminderTimed: Int = 5,
     defaultReminderAllDay: Int = 1440,
     defaultEventDuration: Int = 30,
     onRequestNotificationPermission: ((onResult: (Boolean) -> Unit) -> Unit)? = null,
@@ -1154,7 +1154,7 @@ fun EventFormContent(
      * device event seeds from the guests in its [DeviceEventEditData] instead.
      */
     onLoadAttendees: (suspend (Long) -> List<org.onekash.kashcal.data.db.entity.Attendee>)? = null,
-    defaultReminderTimed: Int = 15,
+    defaultReminderTimed: Int = 5,
     defaultReminderAllDay: Int = 1440,
     defaultEventDuration: Int = 30,
     onRequestNotificationPermission: ((onResult: (Boolean) -> Unit) -> Unit)? = null,
