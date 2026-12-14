@@ -220,6 +220,31 @@ class CalDavSyncWorkerTest {
         verify { notificationManager.createForegroundInfo(any(), null) }
     }
 
+    @Test
+    fun `no changes sync still repairs alarms from committed event data`() = runTest {
+        val worker = createWorker(CalDavSyncWorker.createFullSyncInput())
+        coEvery { accountRepository.getEnabledAccounts() } returns listOf(createTestAccount())
+        coEvery { syncEngine.syncAccountWithQuirks(any(), any(), any(), any(), any(), any()) } returns
+            SyncResult.Success(calendarsSynced = 1, durationMs = 100)
+
+        worker.doWork()
+
+        coVerify(exactly = 1) { reminderScheduler.scheduleUpcomingReminders() }
+    }
+
+    @Test
+    fun `cancelled sync repairs alarms without swallowing cancellation`() = runTest {
+        val worker = createWorker(CalDavSyncWorker.createFullSyncInput())
+        coEvery { accountRepository.getEnabledAccounts() } returns listOf(createTestAccount())
+        coEvery { syncEngine.syncAccountWithQuirks(any(), any(), any(), any(), any(), any()) } throws
+            kotlinx.coroutines.CancellationException("replaced after pull commit")
+
+        val result = runCatching { worker.doWork() }
+
+        assertTrue(result.exceptionOrNull() is kotlinx.coroutines.CancellationException)
+        coVerify(exactly = 1) { reminderScheduler.scheduleUpcomingReminders() }
+    }
+
     // ==================== Foreground-notification gate ====================
 
     @Test

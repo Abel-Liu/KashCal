@@ -368,6 +368,11 @@ class CalDavSyncWorker @AssistedInject constructor(
                 // renders SyncStatus.Failed.
                 Result.failure(createErrorOutput(errorMessage))
             }
+        } finally {
+            // Pulls commit before returning their change list. A cancelled/replaced sync
+            // can lose that list, and a retry can report no changes. Rebuild missing alarms
+            // from the latest stored occurrences on every exit, including cancellation.
+            recoverRemindersAfterSync { reminderScheduler.scheduleUpcomingReminders() }
         }
     }
 
