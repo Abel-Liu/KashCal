@@ -1020,7 +1020,7 @@ class KashCalDataStore(
         const val MAX_RECENT_TIME_ZONES = 5
 
         const val REMINDER_OFF = -1  // no reminder set
-        const val DEFAULT_REMINDER_MINUTES = 15
+        const val DEFAULT_REMINDER_MINUTES = 5
         // Signed minutes before start (the Android CalendarProvider convention): positive =
         // before, negative = after.
         const val DEFAULT_ALL_DAY_REMINDER_MINUTES = 15 * 60 // 9 AM the day before (-PT15H)
