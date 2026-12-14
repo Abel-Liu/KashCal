@@ -1,5 +1,6 @@
 package org.onekash.kashcal.sync.worker
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
@@ -39,6 +40,10 @@ class PostSyncReminderRecoveryTest {
 
     @Test fun `recovery failure does not replace the sync result`() = runBlocking {
         recoverRemindersAfterSync { error("database temporarily unavailable") }
+    }
+
+    @Test fun `a cancelled recovery does not replace the sync result`() = runBlocking {
+        recoverRemindersAfterSync { throw CancellationException("scan cancelled internally") }
     }
 
     @Test fun `recovery has a bounded cancellation resistant lifetime`() = runBlocking {

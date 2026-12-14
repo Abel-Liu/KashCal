@@ -1,6 +1,5 @@
 package org.onekash.kashcal.sync.worker
 
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -16,14 +15,11 @@ internal suspend fun recoverRemindersAfterSync(
     recover: suspend () -> Unit,
 ) {
     withContext(NonCancellable) {
-        withTimeoutOrNull(timeoutMillis) {
-            try {
-                recover()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                // Foreground and hourly recovery will retry a failed scan.
-            }
+        try {
+            withTimeoutOrNull(timeoutMillis) { recover() }
+        } catch (_: Exception) {
+            // This is best-effort cleanup, including an independently cancelled scan.
+            // Preserve the sync's original result/cancellation; later recovery retries.
         }
     }
 }
