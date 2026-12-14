@@ -1336,9 +1336,9 @@
     </plurals>
 
     <!-- ==================== i18n: Contact Event Titles ==================== -->
-    <string name="contact_birthday_with_age">%1$s的第%2$s個生日</string>
+    <string name="contact_birthday_with_age">%1$s的%2$s個生日</string>
     <string name="contact_birthday">%1$s的生日</string>
-    <string name="contact_anniversary_with_age">%1$s的第%2$s週年紀念日</string>
+    <string name="contact_anniversary_with_age">%1$s的%2$s週年紀念日</string>
     <string name="contact_anniversary">%1$s的紀念日</string>
     <string name="ordinal_suffix_st">第%1$d</string>
     <string name="ordinal_suffix_nd">第%1$d</string>
