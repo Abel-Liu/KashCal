@@ -9,6 +9,23 @@ import org.onekash.kashcal.ui.util.chineseLunarBirthdayDate
 import org.onekash.kashcal.ui.util.chineseLunarDate
 
 class ContactLunarBirthdayTest {
+    @Test fun realmeYearlessBirthdayUsesLunarMonthAndDayWithoutAge() {
+        val birthday = requireNotNull(ContactLunarBirthday.parse("19000906"))
+        assertNull(birthday.year)
+        assertEquals(9, birthday.month)
+        assertEquals(6, birthday.day)
+        assertEquals("lunarBirthday:9-6", birthday.description)
+        assertTrue(birthday.dates.contains(LocalDate.of(2026, 10, 15)))
+        assertEquals(birthday.dates, ContactLunarBirthday.parse("1900-09-06")?.dates)
+        assertNull(ContactLunarBirthday.birthYearForTitle(birthday.description, birthday.startTs, 2026))
+    }
+
+    @Test fun yearlessBirthdayRejectsDaysOutsideLunarMonth() {
+        assertNull(ContactLunarBirthday.parse("19000131"))
+        assertNotNull(ContactLunarBirthday.parse("19000130"))
+        assertNotNull(ContactLunarBirthday.parse("19000230"))
+    }
+
     @Test fun realmeExportStoresConvertedGregorianDate() {
         val birthday = requireNotNull(ContactLunarBirthday.parse("20000912"))
         assertEquals(2000, birthday.year)
