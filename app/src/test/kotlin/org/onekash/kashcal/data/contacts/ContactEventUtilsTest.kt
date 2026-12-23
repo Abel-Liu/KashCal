@@ -21,6 +21,14 @@ import java.util.TimeZone
  * - minutesToIsoDuration and the [ContactEventSyncResult] fields
  */
 class ContactEventUtilsTest {
+    @Test
+    fun `parseContactDate - compact Gregorian dates with and without year`() {
+        assertEquals(ContactEventDate(9, 12, 2000), ContactEventUtils.parseContactDate("20000912"))
+        assertEquals(ContactEventDate(2, 29, null), ContactEventUtils.parseContactDate("--0229"))
+        assertNull(ContactEventUtils.parseContactDate("20230229"))
+        assertNull(ContactEventUtils.parseContactDate("--0230"))
+    }
+
 
     // ---------------------------------------------------------------
     // parseContactDate

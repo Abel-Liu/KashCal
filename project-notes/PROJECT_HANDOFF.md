@@ -98,9 +98,12 @@ GRADLE_USER_HOME=/private/tmp/kashcal-sync-reminder-gradle \
 
 ## 签名与交接时状态
 
+- 2026-12-23 本机使用 `zsh .gradle/local-tools/sign-kashcal.zsh` 从项目根目录的 `kashcal-signing.properties` 逐行读取 DEBUG_KEY_ALIAS、DEBUG_KEYSTORE_PASSWORD、DEBUG_KEY_PASSWORD。等号后直接填写原值，不加引号，私钥密码留空则使用密钥库密码。文件明文保存，权限 600，Git 忽略。脚本仅在本机，执行 assembleDebug、签名验证及复制 KashCal.apk。版本号仍需在脚本外按发布任务提升一次。
+
 - GitHub 构建使用 DEBUG_KEYSTORE_BASE64、DEBUG_KEYSTORE_PASSWORD、DEBUG_KEY_ALIAS、DEBUG_KEY_PASSWORD 四个 Actions secrets；Gradle 接收解码后的 DEBUG_KEYSTORE_FILE 及其余三个环境变量。
 - 用户已提供 GitHub 打包使用的签名文件路径：`/Users/abel/Library/CloudStorage/OneDrive-个人/worksync/filesync/github-build-key/kashcal.keystore`。以后本机构建使用此文件，对应 `DEBUG_KEYSTORE_FILE`；包含中文的路径在 shell 中需正确引用。此为本机路径，不要写死到共享 CI 配置中。
-- 密码和别名尚未配置；路径是用户提供的信息，尚未验证文件可用性或与 GitHub APK 的证书一致。OneDrive 文件使用前需确认已下载到本机。本次本机构建时没有配置这些签名环境变量，APK 使用自动生成的 Android Debug 签名，不能保证覆盖 GitHub 版本；后续本机构建应配置同一密钥并核对证书。不应引导用户卸载应用来掩盖签名不一致。
+- 2026-12-23 已配置本机签名，853 版 APK 使用指定文件构建并通过签名校验，未与 GitHub APK 进行证书比对。
+- 2026-12-16 历史记录：当时密码和别名尚未配置；路径是用户提供的信息，尚未验证文件可用性或与 GitHub APK 的证书一致。OneDrive 文件使用前需确认已下载到本机。本次本机构建时没有配置这些签名环境变量，APK 使用自动生成的 Android Debug 签名，不能保证覆盖 GitHub 版本；后续本机构建应配置同一密钥并核对证书。不应引导用户卸载应用来掩盖签名不一致。
 - 本次本机调试 APK 的签名 SHA-256 为 `9a7e2fa03288d163771b4b5890d292ee685485c16f55032feaae4dbcecebb1f9`（公开证书指纹，不是私钥）。
 - 交接时本机 APK 构建成功、签名校验成功。本次没有运行完整测试套件，也没有安装到手机。
 

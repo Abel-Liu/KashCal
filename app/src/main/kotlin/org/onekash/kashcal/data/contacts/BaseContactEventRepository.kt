@@ -283,6 +283,9 @@ abstract class BaseContactEventRepository(
                         val lunar = if (isLunar) ContactLunarBirthday.parse(dateString) else null
                         val dateInfo = if (isLunar) {
                             lunar?.let { birthday -> ContactEventDate(birthday.month, birthday.day, birthday.year) }
+                        } else if (includeLunar && dateString?.trim()?.matches(Regex("1900[0-9]{4}")) == true) {
+                            // Realme compact birthdays use 1900 for an unspecified year.
+                            ContactEventUtils.parseContactDate("--" + dateString.trim().takeLast(4))
                         } else ContactEventUtils.parseContactDate(dateString)
                         if (dateInfo != null) {
                             entries.add(ContactEventEntry(lookupKey, displayName, dateInfo, lunar))

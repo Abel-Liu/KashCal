@@ -39,8 +39,8 @@ object ContactEventUtils {
      * Parses a Contacts Provider date string, or returns null if it's unparseable or invalid.
      *
      * Accepts:
-     * - `--MM-DD` (no year, RFC 6350)
-     * - `YYYY-MM-DD` or `YYYY/MM/DD`
+     * - `--MM-DD` or `--MMDD` (no year, RFC 6350)
+     * - `YYYYMMDD`, `YYYY-MM-DD` or `YYYY/MM/DD`
      * - `MM/DD/YYYY` or `MM-DD-YYYY`; a day-first date is read as month-first, and rejected
      *   when its day is over 12
      *
@@ -51,7 +51,13 @@ object ContactEventUtils {
     fun parseContactDate(dateString: String?): ContactEventDate? {
         if (dateString.isNullOrBlank()) return null
 
-        val trimmed = dateString.trim()
+        val raw = dateString.trim()
+        // Contacts providers can store basic ISO dates without separators.
+        val trimmed = when {
+            raw.matches(Regex("[0-9]{8}")) -> "${raw.take(4)}-${raw.substring(4, 6)}-${raw.takeLast(2)}"
+            raw.matches(Regex("--[0-9]{4}")) -> "${raw.take(4)}-${raw.takeLast(2)}"
+            else -> raw
+        }
 
         // Format: --MM-DD (no year, RFC 6350)
         if (trimmed.startsWith("--")) {
@@ -291,7 +297,7 @@ object ContactEventUtils {
     }
 
     private fun isValidMonthDay(month: Int, day: Int): Boolean {
-        return month in 1..12 && day in 1..31
+        return isCalendarDate(2000, month, day) // Allow February 29 without a year.
     }
 
     private val EVENT_YEAR_RANGE = 1900..2100

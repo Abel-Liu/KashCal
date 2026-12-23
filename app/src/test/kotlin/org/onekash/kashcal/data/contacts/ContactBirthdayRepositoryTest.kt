@@ -354,6 +354,52 @@ class ContactBirthdayRepositoryTest {
     }
 
     @Test
+    fun `syncEvents imports compact Gregorian and lunar birthdays together`() = runTest {
+        coEvery { accountRepository.getAccountByProviderAndEmail(any(), any()) } returns testAccount
+        coEvery { calendarsDao.getByAccountIdOnce(10L) } returns listOf(testCalendar)
+        coEvery { dataStore.getBirthdayReminder() } returns KashCalDataStore.DEFAULT_BIRTHDAY_REMINDER_MINUTES
+        coEvery { eventReader.getOccurrencesForEventInScheduleWindow(any(), any(), any()) } returns
+            listOf(mockk(relaxed = true))
+        val inserted = mutableListOf<Event>()
+        coEvery { eventsDao.insert(capture(inserted)) } returnsMany listOf(100L, 101L, 102L)
+        every { contentResolver.query(any(), any(), any(), any(), any()) } answers {
+            val args = arg<Array<String>>(3)
+            assertTrue(args.contains("3"))
+            assertTrue(args.contains("1000"))
+            mockk<Cursor>(relaxed = true).also { c ->
+                every { c.getColumnIndex(ContactsContract.Data.LOOKUP_KEY) } returns 0
+                every { c.getColumnIndex(ContactsContract.Data.DISPLAY_NAME) } returns 1
+                every { c.getColumnIndex(ContactsContract.CommonDataKinds.Event.START_DATE) } returns 2
+                every { c.getColumnIndex(ContactsContract.CommonDataKinds.Event.TYPE) } returns 3
+                every { c.moveToNext() } returnsMany listOf(true, true, true, false)
+                every { c.getString(0) } returnsMany listOf("dual", "dual", "yearless")
+                every { c.getString(1) } returns "测试"
+                every { c.getString(2) } returnsMany listOf("20250111", "20250111", "19001129")
+                every { c.getInt(3) } returnsMany listOf(ContactsContract.CommonDataKinds.Event.TYPE_BIRTHDAY, 1000, ContactsContract.CommonDataKinds.Event.TYPE_BIRTHDAY)
+            }
+        }
+        assertEquals(ContactEventSyncResult.Success(3, 0, 0), repository.syncEvents())
+        assertEquals("contact_birthday:dual:1-11", inserted[0].caldavUrl)
+        assertEquals(ContactEventUtils.YEARLY_RRULE, inserted[0].rrule)
+        assertNull(inserted[0].rdate)
+        assertEquals("contact_birthday:dual:12-12:lunar", inserted[1].caldavUrl)
+        assertEquals("birthYear:2025", inserted[0].description)
+        assertEquals("contact_birthday:yearless:11-29", inserted[2].caldavUrl)
+        assertNull(inserted[2].description)
+        assertEquals(ContactEventUtils.YEARLY_RRULE, inserted[2].rrule)
+        for (id in listOf(100L, 101L, 102L)) {
+            coVerify(exactly = 1) {
+                reminderScheduler.scheduleRemindersForEvent(
+                    match { it.id == id && it.isAllDay && it.reminders == listOf("PT9H") },
+                    match { it.isNotEmpty() },
+                    any()
+                )
+            }
+        }
+        coVerify { occurrenceGenerator.generateOccurrences(match { it.id == 100L }, any(), any()) }
+    }
+
+    @Test
     fun `syncEvents imports realme lunar birthday and unchanged resync is idempotent`() = runTest {
         coEvery { accountRepository.getAccountByProviderAndEmail(any(), any()) } returns testAccount
         coEvery { calendarsDao.getByAccountIdOnce(10L) } returns listOf(testCalendar)
